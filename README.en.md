@@ -49,29 +49,34 @@ TRCrypto offers **two surfaces** per exchange:
 ## Status
 
 <table>
-<tr><th>Package</th><th>Scope</th><th>Status</th></tr>
+<tr><th>Package</th><th>Scope</th><th>Status</th><th>NuGet</th></tr>
 <tr>
   <td><code>TRCrypto.BtcTurk</code></td>
   <td>Market data · klines · account · orders · WebSocket · SharedApis</td>
   <td><img src="https://img.shields.io/badge/complete-1B6340?style=flat-square" alt="complete"></td>
+  <td><a href="https://www.nuget.org/packages/TRCrypto.BtcTurk"><img src="https://img.shields.io/nuget/vpre/TRCrypto.BtcTurk?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.BtcTurk on NuGet"></a></td>
 </tr>
 <tr>
   <td><code>TRCrypto.BinanceTR</code></td>
   <td>Market data · account · orders · user stream · WebSocket · SharedApis</td>
   <td><img src="https://img.shields.io/badge/complete-1B6340?style=flat-square" alt="complete"></td>
+  <td><a href="https://www.nuget.org/packages/TRCrypto.BinanceTR"><img src="https://img.shields.io/nuget/vpre/TRCrypto.BinanceTR?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.BinanceTR on NuGet"></a></td>
 </tr>
 <tr>
   <td><code>TRCrypto.CoinTR</code></td>
   <td>Market data · klines · WebSocket · SharedApis</td>
   <td><img src="https://img.shields.io/badge/public%20surface-1B6340?style=flat-square" alt="public surface"></td>
+  <td><a href="https://www.nuget.org/packages/TRCrypto.CoinTR"><img src="https://img.shields.io/nuget/vpre/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.CoinTR on NuGet"></a></td>
 </tr>
 <tr>
   <td><code>TRCrypto.Paribu</code></td><td>Endpoints inventoried</td>
   <td><img src="https://img.shields.io/badge/queued-1F3E8C?style=flat-square" alt="queued"></td>
+  <td>—</td>
 </tr>
 <tr>
   <td><code>TRCrypto.Clients</code></td><td>Bundle package</td>
   <td><img src="https://img.shields.io/badge/planned-9E9E9E?style=flat-square" alt="planned"></td>
+  <td>—</td>
 </tr>
 </table>
 
@@ -110,6 +115,10 @@ dotnet add package TRCrypto.CoinTR    --prerelease
 
 `--prerelease` is required for now: the version is `0.2.0-preview.1`. It is a prerelease
 because two surfaces have not been verified against a live account yet; see below.
+
+NuGet pages: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
+[TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·
+[TRCrypto.CoinTR](https://www.nuget.org/packages/TRCrypto.CoinTR)
 
 ---
 
