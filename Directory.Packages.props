@@ -1,4 +1,4 @@
-<Project>
+﻿<Project>
 
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
@@ -7,23 +7,48 @@
 
   <ItemGroup Label="Temel bagimlilik">
     <!-- Pinli. Yukseltme once compatibility branch'inde test edilir (dokuman Bolum 16.4). -->
-    <PackageVersion Include="CryptoExchange.Net" Version="13.1.0" />
+    <PackageVersion Include="CryptoExchange.Net" Version="13.4.0" />
   </ItemGroup>
 
   <ItemGroup Label="Test">
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.1" />
-    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
-    <PackageVersion Include="Xunit.SkippableFact" Version="1.5.23" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="Xunit.SkippableFact" Version="1.5.85" />
   </ItemGroup>
 
-  <ItemGroup Label="Ornekler">
-    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.1" />
+  <!--
+    Microsoft.Extensions surumleri hedef platforma gore ayrilir.
+
+    CryptoExchange.Net 13.3.0'dan beri net10.0 ve netstandard2.x icin Microsoft.Extensions
+    11.0.0'a, net8.0 ve net9.0 icin 10.0.1'e baglidir. Gecisli sabitleme acik oldugundan
+    burada yazilan surum kutuphanelerin her hedefine de uygulanir:
+
+    - Tek surum 10.x olursa net10.0'da CryptoExchange.Net'in istedigi 11.0.0 asagi cekilir
+      ve restore NU1109 ile durur.
+    - Tek surum 11.0.0 olursa 11 paketleri net8.0/net9.0'i desteklemedigi icin uyari
+      verir; TreatWarningsAsErrors derlemeyi durdurur.
+
+    Uyariyi SuppressTfmSupportBuildWarnings ile susturmak yerine CryptoExchange.Net'in
+    kendi ayrimi aynalanir.
+  -->
+  <ItemGroup Label="Microsoft.Extensions (net8.0, net9.0)"
+             Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'">
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="Microsoft.Extensions (net10.0, netstandard2.x)"
+             Condition="'$(TargetFramework)' != 'net8.0' And '$(TargetFramework)' != 'net9.0'">
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
   </ItemGroup>
 
 </Project>

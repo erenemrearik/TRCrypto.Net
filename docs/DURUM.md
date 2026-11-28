@@ -1,6 +1,6 @@
 # Proje Durumu
 
-> **Son güncelleme:** 8 Eylül 2026
+> **Son güncelleme:** 29 Kasım 2026
 > Bu dosya, projeye ara verip döndüğünüzde ya da yeni biri katıldığında okunacak
 > tek sayfalık özettir. Ayrıntı için ilgili belgelere bakın.
 
@@ -34,6 +34,10 @@ Piyasa panosu artık üç borsayı yan yana gösteriyor ve üçü de tek bir
 (V2) arayüzleri de uyguluyor; V1 arayüzleri değişmeden duruyor. Göç sırasında birim
 testlerinin göremediği bir hata canlı çalıştırmada yakalandı ve sabitlendi; ayrıntı
 aşağıda ve `docs/spec/` ekinde E.13. Geçiş `0.2.0-preview.1` ile yayınlandı.
+
+**CryptoExchange.Net 13.4.0'a yükseltildi (henüz yayınlanmadı).** Kod değişmedi; derleme,
+293 birim testi ve üç borsaya karşı canlı örnek geçti. Tek iş paket tarafındaydı:
+Microsoft.Extensions sürümü artık hedef platforma göre ayrılıyor. Ayrıntı aşağıda.
 
 Sıradaki platform **Paribu**; uç envanteri çıkarıldı, kod yazılmadı.
 
@@ -221,11 +225,12 @@ Bu borsanın diğerlerinden dört farkı var:
 
 ## Doğrulama durumu
 
-Son çalıştırma (6 Ekim 2026, CryptoExchange.Net 13.1.0):
+Son çalıştırma (29 Kasım 2026, CryptoExchange.Net 13.4.0):
 
 ```
-dotnet build -c Release   →  0 error, 5 TFM
-dotnet test  -c Release   →  293/293 birim · 13 canli API · 2 atlandi
+dotnet build -c Release   →  0 uyari, 0 error, 5 TFM
+dotnet test  -c Release   →  293/293 birim · canli: Binance TR 5 gecti, kimlik
+                             isteyen 11 test anahtar tanimli olmadigi icin atlandi
                              birim testler her PR'da, canli testler haftalik iste
 dotnet pack  -c Release   →  .nupkg + .snupkg
 canlı API                 →  BtcTurk, Binance TR ve CoinTR; native == shared
@@ -335,6 +340,28 @@ türeyemediği için listeler boş kalıyordu. Seçenekler artık kurucuda
 `CapabilityRegistration` ile kaydediliyor ve bunu üç ayrı test denetliyor.
 
 Ayrıntı ve bulgular: `docs/spec/` ekinde E.13.
+
+### 13.4.0 yükseltmesi
+
+13.1.0'dan 13.4.0'a geçiş `compat/cryptoexchange-13.4.0` dalında yapıldı. Kaynak kodda
+değişiklik gerekmedi. 13.4.0'da kaldırılan `AllowTopicsOnTheSameConnection` ayarı hiçbir
+adaptörde kullanılmıyordu.
+
+**Paket tarafındaki iş.** CryptoExchange.Net 13.3.0'dan beri net10.0 ve netstandard2.x için
+Microsoft.Extensions 11'e, net8.0 ve net9.0 için 10'a bağlı. Depoda geçişli sabitleme
+açık olduğundan tek bir sürüm iki şekilde de derlemeyi durduruyordu: 10.x seçilince
+restore `NU1109` (sürüm düşürme) verdi, 11.0.0 seçilince 11 paketleri net8.0/net9.0 için
+"desteklenmiyor" uyarısı üretti. `Directory.Packages.props` artık CryptoExchange.Net'in
+kendi ayrımını aynalayan iki koşullu grup taşıyor; uyarı susturulmadı.
+
+**Canlı doğrulama.** Örnek uygulama üç borsada REST ve WebSocket üzerinden çalıştı;
+`Native == Shared`, `Discover()` Spot raporladı, abonelik kapatıldıktan sonra mesaj
+gelmedi. Sonuncusu, 13.4.0'ın abonelik çakışma algılamasını değiştirmesi nedeniyle
+özellikle kontrol edildi.
+
+Aynı dalda test ve örnek bağımlılıkları da güncellendi: Microsoft.NET.Test.Sdk 18.12.0,
+xunit.runner.visualstudio 4.0.1, coverlet.collector 10.1.1, Xunit.SkippableFact 1.5.85.
+`xunit` 2.9.3'te kaldı; v3'e geçiş ayrı bir iştir.
 
 ---
 
