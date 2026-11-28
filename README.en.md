@@ -104,17 +104,19 @@ Detail: [docs/DURUM.md](docs/DURUM.md)
 
 ## Installation
 
-The packages are on NuGet as a prerelease. Install the exchange you need; each one is
-independent.
+The packages are on NuGet as a stable release: `1.0.0`. Install the exchange you need;
+each one is independent.
 
 ```bash
-dotnet add package TRCrypto.BtcTurk   --prerelease
-dotnet add package TRCrypto.BinanceTR --prerelease
-dotnet add package TRCrypto.CoinTR    --prerelease
+dotnet add package TRCrypto.BtcTurk
+dotnet add package TRCrypto.BinanceTR
+dotnet add package TRCrypto.CoinTR
 ```
 
-`--prerelease` is required for now: the version is `0.2.0-preview.1`. It is a prerelease
-because two surfaces have not been verified against a live account yet; see below.
+With `1.0.0` the public API is a promise: a breaking change only ever comes with a major
+version, and every package is checked against the previous release before it ships.
+Binance TR's private endpoints have not yet been verified against a live account; see
+above.
 
 NuGet pages: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
 [TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·

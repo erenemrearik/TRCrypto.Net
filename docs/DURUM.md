@@ -27,8 +27,9 @@ denenene kadar yayımlanmayacak.
 Piyasa panosu artık üç borsayı yan yana gösteriyor ve üçü de tek bir
 `ITickerSocketClient` ile dinleniyor.
 
-**Üç paket de NuGet'te**, `0.2.0-preview.1` sürümüyle. Kurulum ve yayın hattının nasıl
-çalıştığı aşağıda.
+**Üç paket de NuGet'te, ilk kararlı sürüm `1.0.0` ile.** Genel API'ye söz verildi ve her
+paket yayından önce bir önceki sürüme karşı otomatik olarak denetleniyor. Kurulum ve yayın
+hattının nasıl çalıştığı aşağıda.
 
 **CryptoExchange.Net 13.1.0'a geçildi.** Paylaşılan istemciler 13 ile gelen ince taneli
 (V2) arayüzleri de uyguluyor; V1 arayüzleri değişmeden duruyor. Göç sırasında birim
@@ -282,16 +283,21 @@ yanıtında dokümante edilmemiş `side` alanı.
 
 | Sürüm | Tarih | Ne getirdi |
 |---|---|---|
+| `1.0.0` | yayın günü yazılacak | İlk kararlı sürüm, API sözü, CryptoExchange.Net 13.4.0 |
 | `0.2.0-preview.1` | 6 Ekim 2026 | CryptoExchange.Net 13.1.0, `SharedApi` (V2) |
 | `0.1.0-preview.1` | 8 Eylül 2026 | İlk yayın: BtcTurk, Binance TR, CoinTR |
 
 Üç paket de nuget.org'da:
 
 ```bash
-dotnet add package TRCrypto.BtcTurk   --prerelease
-dotnet add package TRCrypto.BinanceTR --prerelease
-dotnet add package TRCrypto.CoinTR    --prerelease
+dotnet add package TRCrypto.BtcTurk
+dotnet add package TRCrypto.BinanceTR
+dotnet add package TRCrypto.CoinTR
 ```
+
+Paket sayfaları: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
+[TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·
+[TRCrypto.CoinTR](https://www.nuget.org/packages/TRCrypto.CoinTR)
 
 Yayın **Trusted Publishing (OIDC)** ile yapılır. Depoda kalıcı bir API anahtarı
 saklanmaz: GitHub kısa ömürlü bir kimlik belgesi üretir, NuGet bunu kayıtlı politikayla
@@ -308,9 +314,17 @@ Yeni bir sürümü adım adım çıkarmak için: [YAYIN.md](YAYIN.md)
 Yayın sonrası doğrulama depoya bakmayan ayrı bir projeyle yapıldı: üç paket
 nuget.org'dan kurulup aynı `SharedSymbol` ile üç borsadan emir defteri okundu.
 
-Ön sürüm olmasının nedeni, iki yüzeyin canlı bir hesapta doğrulanmamış olmasıdır:
-Binance TR private uçları ve CoinTR imzalaması. İkisi de paylaşılan yüzeyde
-bildirilmiyor, dolayısıyla `Discover()` yalnızca kanıtlanmış olanı raporlar.
+**1.0.0'da canlı doğrulanmamış iki yüzey var.** İkisi farklı ele alınır:
+
+| Yüzey | Durum | Paylaşılan yüzeyde |
+|---|---|---|
+| CoinTR private uçları | Yayımlanmadı | Bildirilmez; `Discover()` yalnızca herkese açık işlemleri raporlar |
+| Binance TR hesap ve emir uçları | Yayında, imza canlı hesapta kabul edilmedi (D-45, D-46) | **Bildirilir**: `IBalanceRestClient` ve `ISpotOrderRestClient` |
+
+Önceki sürüm notları "doğrulanmayan hiçbir şey paylaşılan yüzeyde bildirilmiyor" diyordu.
+Bu CoinTR için doğrudur, Binance TR için değildir: `Discover()` Binance TR'nin bakiye ve
+emir işlemlerini de raporlar. Bu uçlar canlı hesapta doğrulanana kadar 1.0.0 belgelerinde
+açıkça "doğrulanmadı" olarak geçer.
 
 ---
 

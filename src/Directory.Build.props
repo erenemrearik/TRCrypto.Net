@@ -21,6 +21,20 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 
+  <!--
+    Paket dogrulamasi. 1.0 ile genel API'ye soz verildi: kirici degisiklik ana surum
+    demektir. Bu soz elle tutulamaz; dotnet pack, uretilen paketi asagidaki yayinlanmis
+    surumle karsilastirir ve kaldirilan ya da imzasi degisen her genel uye icin hata verir.
+    Ayni denetim bes hedef platformun API'lerinin birbiriyle tutarli oldugunu da dogrular.
+
+    Taban surum her yayindan sonra az once yayinlanan surume cekilir (docs/YAYIN.md).
+    1.0.0 icin taban son on surumdur; ona gore kirici degisiklik olmadigi dogrulandi.
+  -->
+  <PropertyGroup>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>0.2.0-preview.1</PackageValidationBaselineVersion>
+  </PropertyGroup>
+
   <PropertyGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'netstandard2.1'))">
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>

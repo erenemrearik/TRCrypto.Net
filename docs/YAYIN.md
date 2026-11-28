@@ -36,25 +36,33 @@ geçerli, tek kullanımlık bir anahtar döndürür.
 
 ### 1. Sürüm numarasına karar verin
 
+1.0.0 ile genel API'ye söz verildi. Sürüm numarası bu sözü taşır:
+
 | Değişiklik | Sürüm | Örnek |
 |---|---|---|
-| Hata düzeltmesi, genel API aynı | yama | `0.2.0` → `0.2.1` |
-| Yeni özellik, mevcut kod kırılmıyor | minör | `0.2.0` → `0.3.0` |
-| Mevcut kod kırılıyor ya da CryptoExchange.Net ana sürümü değişti | minör (1.0 öncesi) | `0.2.0` → `0.3.0` |
+| Hata düzeltmesi, genel API aynı | yama | `1.0.0` → `1.0.1` |
+| Yeni uç ya da özellik, mevcut kod kırılmıyor | minör | `1.0.0` → `1.1.0` |
+| Mevcut kod kırılıyor ya da CryptoExchange.Net ana sürümü değişti | **ana** | `1.0.0` → `2.0.0` |
 
-Ön sürümlerde sona `-preview.N` eklenir. Etiketinde kısa çizgi olan her sürüm NuGet'te ve
-GitHub'da otomatik olarak ön sürüm işaretlenir.
+Kırıcı bir değişikliği gözden kaçırmak mümkün değildir: `dotnet pack` paketi
+`src/Directory.Build.props` içindeki `PackageValidationBaselineVersion` sürümüyle
+karşılaştırır ve kaldırılan ya da imzası değişen her genel üye için `CP` koduyla durur.
+Bu durumda ya değişiklik geri alınır ya da ana sürüm artırılır; denetim susturulmaz.
+
+Bir sürümü kararlı yayından önce denemek için sona `-rc.N` eklenir (`1.1.0-rc.1`).
+Etiketinde kısa çizgi olan her sürüm NuGet'te ve GitHub'da otomatik olarak ön sürüm
+işaretlenir ve `--prerelease` olmadan kurulmaz.
 
 > [!IMPORTANT]
 > NuGet'te yayınlanan bir sürüm **silinemez**, yalnızca listeden kaldırılabilir. Aynı
-> numara bir daha kullanılamaz. Emin değilseniz `-preview.N` ile çıkarın.
+> numara bir daha kullanılamaz. Emin değilseniz önce `-rc.N` ile çıkarın.
 
 ### 2. Değişiklik günlüğünü güncelleyin
 
 `CHANGELOG.md` içindeki ilk başlık yayınlanacak sürüm olur:
 
 ```markdown
-## [0.3.0-preview.1] - 14 Kasım 2026
+## [1.1.0] - 14 Ocak 2027
 ```
 
 Bu başlık önemlidir: sitenin giriş sayfası yayınlanan sürümü buradan okur. Başlık
@@ -92,7 +100,7 @@ reddedildiğini yalnızca bu adım gösterdi.
 
 ```cmd
 git add -A
-git commit -m "Prepare 0.3.0-preview.1"
+git commit -m "Prepare 1.1.0"
 git push origin main
 ```
 
@@ -102,8 +110,8 @@ olmadan etikete geçmeyin. Durum: <https://github.com/erenemrearik/TRCrypto.Net/
 ### 6. Etiketi atın
 
 ```cmd
-git tag -a v0.3.0-preview.1 -m "TRCrypto.Net 0.3.0-preview.1"
-git push origin v0.3.0-preview.1
+git tag -a v1.1.0 -m "TRCrypto.Net 1.1.0"
+git push origin v1.1.0
 ```
 
 Etiketin başında `v` olmalıdır; yayın akışı yalnızca `v*.*.*` biçimindeki etiketlerde
@@ -133,17 +141,26 @@ Yayın tamamlandığında depoya bakmayan ayrı bir klasörde deneyin:
 mkdir %TEMP%\trcrypto-dogrulama
 cd %TEMP%\trcrypto-dogrulama
 dotnet new console
-dotnet add package TRCrypto.BtcTurk --prerelease
-dotnet add package TRCrypto.BinanceTR --prerelease
-dotnet add package TRCrypto.CoinTR --prerelease
+dotnet add package TRCrypto.BtcTurk
+dotnet add package TRCrypto.BinanceTR
+dotnet add package TRCrypto.CoinTR
 ```
+
+Kararlı bir sürümde `--prerelease` **kullanmayın**: bu adımın amacı, kullanıcının yazacağı
+komutun yeni sürümü bulduğunu görmektir. `-rc.N` sürümlerinde `--prerelease` gerekir.
 
 Paketler: <https://www.nuget.org/profiles/arikerenemre>
 
-### 9. Durum belgelerini güncelleyin
+### 9. Durum belgelerini ve doğrulama tabanını güncelleyin
 
-`docs/DURUM.md` ve `CLAUDE.md` içinde sürümün yayında olduğunu yazın, siteyi yeniden
-üretip commit'leyin.
+`docs/DURUM.md` ve `CLAUDE.md` içinde sürümün yayında olduğunu yazın.
+
+`src/Directory.Build.props` içindeki `PackageValidationBaselineVersion` değerini az önce
+yayınlanan sürüme çekin. Unutulursa bir sonraki yayın eski bir sürümle karşılaştırılır ve
+bu sürümde eklenip sonra kaldırılan bir üye fark edilmez. `-rc.N` sürümleri taban
+yapılmaz; taban her zaman kararlı bir sürümdür.
+
+Siteyi yeniden üretip commit'leyin.
 
 ---
 
@@ -151,6 +168,8 @@ Paketler: <https://www.nuget.org/profiles/arikerenemre>
 
 | Belirti | Neden ve çözüm |
 |---|---|
+| İşler 2 saniyede düşüyor, adımların hiçbiri çalışmamış | GitHub hesabı fatura nedeniyle kilitli; iş kaydında "account is locked due to a billing issue" yazar. Yayın da Actions üzerinde çalıştığı için kilit kalkmadan NuGet'e hiçbir şey gitmez. GitHub, Settings, Billing bölümünden çözülür |
+| `dotnet pack` `CP0002`, `CP0009` gibi bir hatayla durdu | Taban sürüme göre kırıcı bir API değişikliği var. Değişikliği geri alın ya da ana sürümü artırın; yukarıdaki 1. adım |
 | CI kod değişmeden kırmızıya döndü, `NU1902` | Bir bağımlılık için yeni güvenlik kaydı açıldı. Önce bağımlılığın gerekli olup olmadığına, sonra yükseltmeye bakılır. Ayrıntı `CLAUDE.md` içinde |
 | **NuGet oturumu (OIDC)** adımı hata verdi | NuGet politikası eşleşmedi. Yukarıdaki tablodaki dört alanı kontrol edin, en sık neden ortam adı |
 | Yayın adımı yeşil ama yeni sürüm yok | Aynı numara daha önce yayınlanmış. Akış `--skip-duplicate` kullanır, bu yüzden hata vermeden atlar. Yeni bir numara seçin |

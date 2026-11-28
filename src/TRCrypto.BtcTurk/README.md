@@ -14,14 +14,13 @@ BtcTurk REST ve WebSocket API'leri için .NET client kütüphanesi.
 ## Kurulum
 
 ```bash
-dotnet add package TRCrypto.BtcTurk --prerelease
+dotnet add package TRCrypto.BtcTurk
 ```
 
 Paket sayfası: <https://www.nuget.org/packages/TRCrypto.BtcTurk>
 
 > [!NOTE]
-> Şu an yalnızca ön sürüm yayında (`0.2.0-preview.1`), bu yüzden `--prerelease`
-> gereklidir.
+> `1.0.0` ile genel API'ye söz verildi: kırıcı bir değişiklik yalnızca ana sürümle gelir.
 
 Hedef platformlar: `net8.0` · `net9.0` · `net10.0` · `netstandard2.0` · `netstandard2.1`
 

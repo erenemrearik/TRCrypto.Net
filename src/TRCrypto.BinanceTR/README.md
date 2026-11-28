@@ -14,14 +14,14 @@ Binance TR REST ve WebSocket API'leri için .NET client kütüphanesi.
 ## Kurulum
 
 ```bash
-dotnet add package TRCrypto.BinanceTR --prerelease
+dotnet add package TRCrypto.BinanceTR
 ```
 
 Paket sayfası: <https://www.nuget.org/packages/TRCrypto.BinanceTR>
 
 > [!NOTE]
-> Şu an yalnızca ön sürüm yayında (`0.2.0-preview.1`), bu yüzden `--prerelease`
-> gereklidir.
+> `1.0.0` ile genel API'ye söz verildi: kırıcı bir değişiklik yalnızca ana sürümle gelir.
+> Hesap ve emir uçları canlı bir hesapta henüz doğrulanmadı; ayrıntı aşağıda.
 
 Hedef platformlar: `net8.0` · `net9.0` · `net10.0` · `netstandard2.0` · `netstandard2.1`
 
