@@ -71,6 +71,11 @@ Canlı testler PR akışında çalıştırılmaz: borsanın istek limitini her P
 derlemeyi borsanın erişilebilirliğine bağımlı kılmamak için. Kimlik bilgisi isteyen canlı
 testler anahtar tanımlı değilse atlanır, başarısız olmaz.
 
+Binance TR Türkiye dışından gelen isteklere `/not-support` sayfası döndürür; GitHub
+runner'ları yurt dışındadır. Ağa çıkan Binance TR testleri bu sayfayı görünce atlanır
+(`RegionAccess`), dolayısıyla haftalık iş Binance TR'yi fiilen denetlemez. Binance TR canlı
+testleri her CryptoExchange.Net yükseltmesinde **lokalde** çalıştırılır.
+
 ```bash
 dotnet test -c Release --filter "FullyQualifiedName!~IntegrationTests"   # yalnizca birim
 dotnet test -c Release --filter "FullyQualifiedName~IntegrationTests"    # yalnizca canli

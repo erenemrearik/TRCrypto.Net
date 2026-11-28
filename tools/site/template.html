@@ -224,6 +224,14 @@ a:hover { color: var(--cobalt-ink); text-decoration-color: currentColor; }
 .icon-btn:hover { color: var(--ink); border-color: var(--cobalt-line); }
 .icon-btn svg { width: 15px; height: 15px; }
 
+/* Ust cubuktaki dis baglantilar. Kod ve paket sitenin disinda yasar; okuyan biri
+   kurulumdan once ikisine de bakmak ister. Dar ekranda arama kutusuna yer acmak icin
+   gizlenirler; ayni baglantilar giris sayfasinda da vardir. */
+a.icon-btn { text-decoration: none; }
+
+/* Paket kimligi tek parcadir; NuGet sutunu eklenince dar ekranda ortasindan kiriliyordu. */
+td.pkg { white-space: nowrap; }
+
 .menu-btn { display: none; }
 
 /* ── Iskelet ──────────────────────────────────────────────────────────────── */
@@ -788,6 +796,7 @@ a:hover { color: var(--cobalt-ink); text-decoration-color: currentColor; }
   .thesis-out { grid-template-columns: 1fr; }
   .search-wrap { width: auto; flex: 1; }
   .search-wrap kbd { display: none; }
+  .ext-link { display: none; }
   body { font-size: 16px; }
 }
 
@@ -815,6 +824,8 @@ a:hover { color: var(--cobalt-ink); text-decoration-color: currentColor; }
     <input id="search" type="search" placeholder="Dokümanlarda ara" aria-label="Dokümanlarda ara" autocomplete="off" spellcheck="false">
     <kbd>/</kbd>
   </div>
+  <a class="icon-btn ext-link" href="https://www.nuget.org/profiles/arikerenemre" target="_blank" rel="noopener noreferrer">NuGet</a>
+  <a class="icon-btn ext-link" href="https://github.com/erenemrearik/TRCrypto.Net" target="_blank" rel="noopener noreferrer">GitHub</a>
   <button class="icon-btn" id="themeBtn" aria-label="Temayı değiştir" title="Temayı değiştir">
     <svg id="themeIcon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
       <circle cx="8" cy="8" r="3.1"/>
@@ -1161,8 +1172,16 @@ function releaseLine() {
   return `NuGet'te ${kind} olarak yayında: <code>${r.version}</code>${r.date ? ' · ' + r.date : ''}.`;
 }
 
+/** Bir paketin nuget.org sayfasi. Adres paket kimliginden uretilir, elle yazilmaz. */
+const nugetUrl = (id) => `https://www.nuget.org/packages/${id}`;
+
 /** Paket tablosunun satirlari: once yayinlanan paketler, sonra yol haritasi. */
 function packageRows() {
+  // NuGet baglantisi yalnizca yayin varsa verilir; yayinlanmamis bir paketin sayfasi 404'tur.
+  const link = (id) => FACTS.release.published
+    ? `<a href="${nugetUrl(id)}" target="_blank" rel="noopener noreferrer">nuget.org</a>`
+    : '—';
+
   const rows = FACTS.packages.map((p) => {
     const name = p.page
       ? `<a href="#/${p.page}"><code>${p.id}</code></a>`
@@ -1170,13 +1189,13 @@ function packageRows() {
     const pill = p.status
       ? `<span class="pill ${p.status.tone}">${p.status.label}</span>`
       : '';
-    return `<tr><td>${name}</td><td>${p.scope}</td><td>${pill}</td></tr>`;
+    return `<tr><td class="pkg">${name}</td><td>${p.scope}</td><td>${pill}</td><td>${link(p.id)}</td></tr>`;
   });
 
   const planned = (FACTS.roadmap ?? []).map((p) => {
     const name = p.page ? `<a href="#/${p.page}"><code>${p.id}</code></a>` : `<code>${p.id}</code>`;
-    return `<tr><td>${name}</td><td>${p.scope}</td>` +
-      `<td><span class="pill ${p.status.tone}">${p.status.label}</span></td></tr>`;
+    return `<tr><td class="pkg">${name}</td><td>${p.scope}</td>` +
+      `<td><span class="pill ${p.status.tone}">${p.status.label}</span></td><td>—</td></tr>`;
   });
 
   return rows.concat(planned).join('\n      ');
@@ -1236,28 +1255,29 @@ foreach (var borsa in borsalar)
     <div class="venue">
       <div class="venue-name">BtcTurk</div>
       <div class="venue-native">native sembol · BTCTRY</div>
-      <div class="venue-price">3.794.897<small>TRY</small></div>
+      <div class="venue-price">3.010.390<small>TRY</small></div>
     </div>
     <div class="venue">
       <div class="venue-name">Binance TR</div>
       <div class="venue-native">native sembol · BTC_TRY</div>
-      <div class="venue-price">3.795.055<small>TRY</small></div>
+      <div class="venue-price">3.010.159<small>TRY</small></div>
     </div>
     <div class="venue">
       <div class="venue-name">CoinTR</div>
       <div class="venue-native">native sembol · BTCTRY</div>
-      <div class="venue-price">3.794.073<small>TRY</small></div>
+      <div class="venue-price">3.009.630<small>TRY</small></div>
     </div>
   </div>
 </div>
 <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">
-  Örnek uygulamanın gerçek çıktısı: <code>examples/TRCrypto.Examples.Console</code>, bölüm 11.
+  Örnek uygulamanın gerçek çıktısı: <code>examples/TRCrypto.Examples.Console</code>, bölüm 11
+  (29 Kasım 2026, CryptoExchange.Net 13.4.0).
 </p>
 
 <h2 id="paketler">Paketler</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Paket</th><th>Kapsam</th><th>Durum</th></tr></thead>
+    <thead><tr><th>Paket</th><th>Kapsam</th><th>Durum</th><th>NuGet</th></tr></thead>
     <tbody>
       ${packageRows()}
     </tbody>
@@ -1316,11 +1336,17 @@ foreach (var borsa in borsalar)
   <div class="code-bar"><span class="code-lang">bash</span><span class="grow"></span><button class="copy" type="button" data-code="${install.replace(/"/g, '&quot;')}">kopyala</button></div>
   <pre><code>${highlight(install, 'bash')}</code></pre>
 </div>
+${FACTS.release.published ? `<p>
+  NuGet sayfaları: ${FACTS.packages
+    .map((p) => `<a href="${nugetUrl(p.id)}" target="_blank" rel="noopener noreferrer">${p.id}</a>`)
+    .join(' · ')}
+</p>` : ''}
 ${FACTS.release.prerelease ? `<p>
   <code>--prerelease</code> şu an gerekli: yayındaki tek sürüm
   <code>${FACTS.release.version}</code>. Ön sürüm olmasının nedeni iki yüzeyin canlı bir
-  hesapta henüz doğrulanmamış olmasıdır. Doğrulanmayan hiçbir şey paylaşılan arayüzde
-  bildirilmiyor, dolayısıyla <code>Discover()</code> yalnızca kanıtlanmış olanı raporlar.
+  hesapta henüz doğrulanmamış olmasıdır. CoinTR'nin private uçları yayımlanmadı. Binance
+  TR'nin hesap ve emir uçları ise yayında ve paylaşılan yüzeyde de bildiriliyor, yani
+  <code>Discover()</code> onları raporlar; imzaları canlı bir hesapta henüz kabul edilmedi.
 </p>` : ''}
 <p>
   Hedef platformlar: ${FACTS.frameworks.map((f) => `<code>${f}</code>`).join(' · ')}
