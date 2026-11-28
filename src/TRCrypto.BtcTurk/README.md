@@ -1,5 +1,7 @@
 # TRCrypto.BtcTurk
 
+[![NuGet](https://img.shields.io/nuget/vpre/TRCrypto.BtcTurk?style=flat-square&logo=nuget&logoColor=white&label=nuget)](https://www.nuget.org/packages/TRCrypto.BtcTurk)
+[![İndirme](https://img.shields.io/nuget/dt/TRCrypto.BtcTurk?style=flat-square&label=indirme)](https://www.nuget.org/packages/TRCrypto.BtcTurk)
 [![License](https://img.shields.io/badge/lisans-MIT-blue?style=flat-square)](https://github.com/erenemrearik/TRCrypto.Net/blob/main/LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-8%20|%209%20|%2010%20|%20standard2.0%20|%20standard2.1-512BD4?style=flat-square&logo=dotnet&logoColor=white)](#kurulum)
 [![CryptoExchange.Net](https://img.shields.io/badge/CryptoExchange.Net-13.4.0-orange?style=flat-square)](https://github.com/JKorf/CryptoExchange.Net)
@@ -12,12 +14,13 @@ BtcTurk REST ve WebSocket API'leri için .NET client kütüphanesi.
 ## Kurulum
 
 ```bash
-dotnet add package TRCrypto.BtcTurk --prerelease
+dotnet add package TRCrypto.BtcTurk
 ```
 
+Paket sayfası: <https://www.nuget.org/packages/TRCrypto.BtcTurk>
+
 > [!NOTE]
-> Şu an yalnızca ön sürüm yayında (`0.2.0-preview.1`), bu yüzden `--prerelease`
-> gereklidir.
+> `1.0.0` ile genel API'ye söz verildi: kırıcı bir değişiklik yalnızca ana sürümle gelir.
 
 Hedef platformlar: `net8.0` · `net9.0` · `net10.0` · `netstandard2.0` · `netstandard2.1`
 

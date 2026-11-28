@@ -71,6 +71,11 @@ Canlı testler PR akışında çalıştırılmaz: borsanın istek limitini her P
 derlemeyi borsanın erişilebilirliğine bağımlı kılmamak için. Kimlik bilgisi isteyen canlı
 testler anahtar tanımlı değilse atlanır, başarısız olmaz.
 
+Binance TR Türkiye dışından gelen isteklere `/not-support` sayfası döndürür; GitHub
+runner'ları yurt dışındadır. Ağa çıkan Binance TR testleri bu sayfayı görünce atlanır
+(`RegionAccess`), dolayısıyla haftalık iş Binance TR'yi fiilen denetlemez. Binance TR canlı
+testleri her CryptoExchange.Net yükseltmesinde **lokalde** çalıştırılır.
+
 ```bash
 dotnet test -c Release --filter "FullyQualifiedName!~IntegrationTests"   # yalnizca birim
 dotnet test -c Release --filter "FullyQualifiedName~IntegrationTests"    # yalnizca canli
@@ -302,8 +307,12 @@ ve 13'ün ince taneli V2 arayüzlerini de uygular; V2 üyeleri V1 uygulamasına 
 V1'e `SharedClient`, V2'ye `SharedApi` üzerinden erişilir.
 Göçün bulguları `docs/spec/` ekinde E.13'te.
 
-Üç paket de NuGet'te ön sürüm olarak yayında: `0.2.0-preview.1` (6 Ekim 2026).
-Önceki sürüm `0.1.0-preview.1` (8 Eylül 2026). Yeni bir sürüm çıkarmanın adımları
-`docs/YAYIN.md` içinde.
+Üç paket de NuGet'te ilk kararlı sürümle yayında: `1.0.0`. Önceki sürümler
+`0.2.0-preview.1` (6 Ekim 2026) ve `0.1.0-preview.1` (8 Eylül 2026). Yeni bir sürüm
+çıkarmanın adımları `docs/YAYIN.md` içinde.
+
+1.0 ile genel API'ye söz verildi: kırıcı değişiklik ana sürüm demektir. `dotnet pack`
+paketi `PackageValidationBaselineVersion` ile karşılaştırır ve kırıcı bir değişiklikte
+`CP` koduyla durur; bu hata susturulmaz. Her yayından sonra taban sürüm güncellenir.
 Yayın Trusted Publishing ile yapılır; depoda API anahtarı saklanmaz ve `nuget`
 environment'ı onay ister. Ayrıntı: `.github/workflows/release.yml`.

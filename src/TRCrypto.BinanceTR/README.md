@@ -1,5 +1,7 @@
 # TRCrypto.BinanceTR
 
+[![NuGet](https://img.shields.io/nuget/vpre/TRCrypto.BinanceTR?style=flat-square&logo=nuget&logoColor=white&label=nuget)](https://www.nuget.org/packages/TRCrypto.BinanceTR)
+[![İndirme](https://img.shields.io/nuget/dt/TRCrypto.BinanceTR?style=flat-square&label=indirme)](https://www.nuget.org/packages/TRCrypto.BinanceTR)
 [![License](https://img.shields.io/badge/lisans-MIT-blue?style=flat-square)](https://github.com/erenemrearik/TRCrypto.Net/blob/main/LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-8%20|%209%20|%2010%20|%20standard2.0%20|%20standard2.1-512BD4?style=flat-square&logo=dotnet&logoColor=white)](#kurulum)
 [![Durum](https://img.shields.io/badge/durum-REST%20+%20WebSocket%20+%20hesap-yellow?style=flat-square)](#desteklenen-uçlar)
@@ -12,12 +14,14 @@ Binance TR REST ve WebSocket API'leri için .NET client kütüphanesi.
 ## Kurulum
 
 ```bash
-dotnet add package TRCrypto.BinanceTR --prerelease
+dotnet add package TRCrypto.BinanceTR
 ```
 
+Paket sayfası: <https://www.nuget.org/packages/TRCrypto.BinanceTR>
+
 > [!NOTE]
-> Şu an yalnızca ön sürüm yayında (`0.2.0-preview.1`), bu yüzden `--prerelease`
-> gereklidir.
+> `1.0.0` ile genel API'ye söz verildi: kırıcı bir değişiklik yalnızca ana sürümle gelir.
+> Hesap ve emir uçları canlı bir hesapta henüz doğrulanmadı; ayrıntı aşağıda.
 
 Hedef platformlar: `net8.0` · `net9.0` · `net10.0` · `netstandard2.0` · `netstandard2.1`
 
