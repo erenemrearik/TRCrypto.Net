@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/lisans-MIT-blue?style=flat-square)](https://github.com/erenemrearik/TRCrypto.Net/blob/main/LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-8%20|%209%20|%2010%20|%20standard2.0%20|%20standard2.1-512BD4?style=flat-square&logo=dotnet&logoColor=white)](#kurulum)
-[![CryptoExchange.Net](https://img.shields.io/badge/CryptoExchange.Net-13.1.0-orange?style=flat-square)](https://github.com/JKorf/CryptoExchange.Net)
+[![CryptoExchange.Net](https://img.shields.io/badge/CryptoExchange.Net-13.4.0-orange?style=flat-square)](https://github.com/JKorf/CryptoExchange.Net)
 
 BtcTurk REST ve WebSocket API'leri için .NET client kütüphanesi.
 [CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) üzerine kuruludur.

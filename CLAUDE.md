@@ -1,7 +1,7 @@
 # TRCrypto.Net
 
 Türkiye'deki lisanslı kripto platformları için .NET client ekosistemi.
-[JKorf/CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) 13.1.0 üzerine kuruludur.
+[JKorf/CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) 13.4.0 üzerine kuruludur.
 
 Her borsa bağımsız bir NuGet paketidir ve iki yüzey sunar: borsanın tüm özelliklerine
 erişen **native** yüzey ve `CryptoExchange.Net.SharedApis` ile borsadan bağımsız kod
@@ -199,6 +199,21 @@ yalnızca canlı çalıştırma gösterir.
 Maliyet de ilk derleme çıktısından tahmin edilmez. Derleyici ilk hata dalgasında durur;
 13.1.0'da ilk deneme "12 dosya, 32 hata" gösterdi, gerçek iş üç dalga sonra ortaya çıktı.
 
+### Microsoft.Extensions sürümü hedef platforma göre ayrılır
+
+CryptoExchange.Net 13.3.0'dan beri net10.0 ve netstandard2.x için Microsoft.Extensions
+11'e, net8.0 ve net9.0 için 10'a bağlıdır. Geçişli sabitleme açık olduğundan
+`Directory.Packages.props` içindeki sürüm kütüphanelerin her hedefine de uygulanır, bu
+yüzden tek bir sürüm yazılamaz:
+
+- Tek sürüm 10.x olursa net10.0'da istenen 11.0.0 aşağı çekilir; restore `NU1109` ile durur.
+- Tek sürüm 11.0.0 olursa 11 paketleri net8.0/net9.0'ı desteklemediği için uyarı verir;
+  `TreatWarningsAsErrors` derlemeyi durdurur.
+
+Dosya bu yüzden iki koşullu grup taşır. Bu, 13.4.0 göçünde yaşandı. Bir sonraki
+CryptoExchange.Net yükseltmesinde ilk bakılacak yer, paketin nuspec'indeki platform
+gruplarının hâlâ aynı ayrımı yapıp yapmadığıdır.
+
 Doküman değiştirip siteyi yeniden üretmezseniz CI derlemeyi durdurur.
 
 ### Sitedeki sayılar elle yazılmaz
@@ -282,7 +297,7 @@ defteri anahtarsız çalışır ve canlı doğrulanmıştır.
 Platform sırası: BtcTurk, Binance TR, CoinTR, Paribu. Önceki planda yer alan Bitexen ve
 ICRYPEX şimdilik kapsam dışıdır.
 
-Temel kütüphane CryptoExchange.Net 13.1.0. Paylaşılan istemciler V1 arayüzlerini korur
+Temel kütüphane CryptoExchange.Net 13.4.0. Paylaşılan istemciler V1 arayüzlerini korur
 ve 13'ün ince taneli V2 arayüzlerini de uygular; V2 üyeleri V1 uygulamasına delege eder.
 V1'e `SharedClient`, V2'ye `SharedApi` üzerinden erişilir.
 Göçün bulguları `docs/spec/` ekinde E.13'te.
