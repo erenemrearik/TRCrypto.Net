@@ -97,17 +97,18 @@ Ayrıntı: [docs/DURUM.md](docs/DURUM.md)
 
 ## Kurulum
 
-Paketler NuGet'te ön sürüm olarak yayında. İhtiyacınız olan borsayı kurun; her biri
-bağımsızdır.
+Paketler NuGet'te kararlı sürüm olarak yayında: `1.0.0`. İhtiyacınız olan borsayı kurun;
+her biri bağımsızdır.
 
 ```bash
-dotnet add package TRCrypto.BtcTurk   --prerelease
-dotnet add package TRCrypto.BinanceTR --prerelease
-dotnet add package TRCrypto.CoinTR    --prerelease
+dotnet add package TRCrypto.BtcTurk
+dotnet add package TRCrypto.BinanceTR
+dotnet add package TRCrypto.CoinTR
 ```
 
-`--prerelease` şu an gerekli: sürüm `0.2.0-preview.1`. Ön sürüm olmasının nedeni iki
-yüzeyin canlı bir hesapta henüz doğrulanmamış olmasıdır; ayrıntı aşağıda.
+`1.0.0` ile genel API'ye söz verildi: kırıcı bir değişiklik yalnızca ana sürümle gelir ve
+her paket yayınlanmadan önce bir önceki sürüme karşı otomatik olarak denetlenir. Binance
+TR'nin private uçları canlı bir hesapta henüz doğrulanmadı; ayrıntı yukarıda.
 
 NuGet sayfaları: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
 [TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·

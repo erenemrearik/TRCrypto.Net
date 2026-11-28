@@ -3,6 +3,55 @@
 Bu dosyanın biçimi [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temel alır ve
 proje [Semantic Versioning](https://semver.org/lang/tr/) kullanır.
 
+## [1.0.0]
+
+İlk kararlı sürüm. Üç paket artık `--prerelease` olmadan kurulur:
+
+```bash
+dotnet add package TRCrypto.BtcTurk
+dotnet add package TRCrypto.BinanceTR
+dotnet add package TRCrypto.CoinTR
+```
+
+`0.2.0-preview.1` kullanan kod değişmeden derlenir. Bu bir varsayım değil: paketler
+yayınlanmadan önce önizleme sürümüne karşı API uyumluluk denetiminden geçti ve kaldırılan
+ya da imzası değişen bir genel üye bulunmadı.
+
+### API sözü
+
+Bu sürümden itibaren [Semantic Versioning](https://semver.org/lang/tr/) uygulanır:
+
+- **Yama** (`1.0.x`): hata düzeltmesi, genel API aynı
+- **Minör** (`1.x.0`): yeni uç ya da özellik, mevcut kod kırılmaz
+- **Ana** (`x.0.0`): kırıcı değişiklik. CryptoExchange.Net'in ana sürümü değiştiğinde de
+  ana sürüm artar, çünkü iki ana sürüm aynı uygulamada birlikte kurulamaz
+
+Söz elle tutulmaz: `dotnet pack` her paketi bir önceki yayınlanmış sürümle karşılaştırır
+ve kırıcı bir değişiklikte paket üretilmez.
+
+### Değişti
+
+- **CryptoExchange.Net 13.4.0.** 13.1.0'dan yükseltildi; abonelik çakışma algılamasındaki
+  düzeltmeler gelir. Kaynak kodda değişiklik gerekmedi.
+- **Microsoft.Extensions bağımlılıkları platforma göre ayrıldı.** net8.0 ve net9.0
+  uygulamalarına 10.0.x, net10.0 ve netstandard2.x uygulamalarına 11.0.0 gider. Bu,
+  CryptoExchange.Net'in kendi ayrımıdır; net8.0 uygulamasına desteklemediği 11 paketleri
+  taşınmaz.
+- **Paket sayfaları.** README'ler ve dokümantasyon sitesi her paketin nuget.org sayfasına
+  bağlanır.
+
+### Bilinen sınırlamalar
+
+- **Binance TR:** hesap ve emir uçları canlı bir hesapta henüz doğrulanmadı. Anahtar
+  borsa tarafından tanınıyor ancak imza kabul edilmedi (D-45, D-46)
+- **BtcTurk:** emir oluşturma ve iptal canlı olarak denenmedi; okuma uçları ve imzalama
+  gerçek bir hesapta doğrulandı. Kullanıcıya özel socket akışları henüz yok
+- **CoinTR:** yalnızca herkese açık uçlar sunulur; private uçlar imzalama canlı bir
+  hesapta doğrulanınca eklenecek
+- Hedef platformlar değişmedi. .NET 8 ve .NET 9'un Microsoft desteği 10 Kasım 2026'da
+  bitti; CryptoExchange.Net onları bıraktığında burada da bir sonraki ana sürümde
+  bırakılır
+
 ## [0.2.0-preview.1] - 6 Ekim 2026
 
 Temel kütüphane CryptoExchange.Net 13.1.0'a geçti. Minör sürüm numarası bu yüzden arttı:
