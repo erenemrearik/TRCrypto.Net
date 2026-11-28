@@ -25,9 +25,10 @@ public class PublicEndpointBehaviourTests
         _output = output;
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Toplulastirilmis_islemler_veri_dondurur()
     {
+        await SkipIfRegionBlockedAsync();
         var client = new BinanceTRRestClient();
 
         var result = await client.SpotApi.ExchangeData.GetAggregatedTradesAsync("BTC_TRY", limit: 10);
@@ -55,9 +56,10 @@ public class PublicEndpointBehaviourTests
         _output.WriteLine(exception.Message);
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Shared_yuzey_desteklenmeyen_kademe_sayisini_yuvarlar()
     {
+        await SkipIfRegionBlockedAsync();
         var shared = (IOrderBookRestClient)new BinanceTRRestClient().SpotApi.SharedClient;
 
         // Borsadan bagimsiz yuzeyde cagiran taraf borsanin sabit degerlerini bilemez;
@@ -70,9 +72,10 @@ public class PublicEndpointBehaviourTests
         _output.WriteLine($"7 kademe istendi, {result.Data.Bids.Length} kademe geldi");
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Pariteler_alt_cizgili_bicimde_gelir()
     {
+        await SkipIfRegionBlockedAsync();
         var client = new BinanceTRRestClient();
 
         var result = await client.SpotApi.ExchangeData.GetSymbolsAsync();
@@ -86,5 +89,13 @@ public class PublicEndpointBehaviourTests
         // Sembol bicimi kutuphanenin FormatSymbol kararinin dayanagidir.
         Assert.All(tryPairs, x => Assert.Contains('_', x.Name));
         _output.WriteLine($"Toplam parite: {result.Data.Symbols.Count}, TRY paritesi: {tryPairs.Count}");
+    }
+
+    // Aga cikmayan test (kademe sayisinin yerelde reddedilmesi) bilerek bu kontrolu
+    // yapmaz: bolgeden bagimsizdir ve her yerde calismalidir.
+    private static async Task SkipIfRegionBlockedAsync()
+    {
+        var blocked = await RegionAccess.SkipReasonAsync();
+        Skip.If(blocked is not null, blocked);
     }
 }

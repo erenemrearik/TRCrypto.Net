@@ -26,9 +26,12 @@ public class ServerTimeIntegrationTests
         _output = output;
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Yerel_saat_kabul_penceresi_icinde()
     {
+        var blocked = await RegionAccess.SkipReasonAsync();
+        Skip.If(blocked is not null, blocked);
+
         var client = new BinanceTRRestClient();
 
         var before = DateTime.UtcNow;
