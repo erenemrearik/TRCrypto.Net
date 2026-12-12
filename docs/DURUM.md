@@ -1,6 +1,6 @@
 # Proje Durumu
 
-> **Son güncelleme:** 29 Kasım 2026
+> **Son güncelleme:** 12 Aralık 2026
 > Bu dosya, projeye ara verip döndüğünüzde ya da yeni biri katıldığında okunacak
 > tek sayfalık özettir. Ayrıntı için ilgili belgelere bakın.
 
@@ -35,9 +35,11 @@ Piyasa panosu artık üç borsayı yan yana gösteriyor ve üçü de tek bir
 testlerinin göremediği bir hata canlı çalıştırmada yakalandı ve sabitlendi; ayrıntı
 aşağıda ve `docs/spec/` ekinde E.13. Geçiş `0.2.0-preview.1` ile yayınlandı.
 
-**CryptoExchange.Net 13.4.0'a yükseltildi (henüz yayınlanmadı).** Kod değişmedi; derleme,
-293 birim testi ve üç borsaya karşı canlı örnek geçti. Tek iş paket tarafındaydı:
-Microsoft.Extensions sürümü artık hedef platforma göre ayrılıyor. Ayrıntı aşağıda.
+**CryptoExchange.Net 13.7.0'a yükseltildi (henüz yayınlanmadı).** 13.4.0'dan sonraki üç
+sürüm emir defteri derinliğini paylaşılan API'ye taşıdı. Göç sırasında BtcTurk'ün
+derinlik tanımının yeni API'de istisna fırlattığı ve borsanın 100 kademenin üzerini
+sessizce kestiği bulundu (D-53); ikisi de testle sabitlendi. Derleme, 296 birim testi ve
+üç borsaya karşı canlı örnek geçti. Ayrıntı aşağıda.
 
 Sıradaki platform **Paribu**; uç envanteri çıkarıldı, kod yazılmadı.
 
@@ -203,7 +205,7 @@ Bu borsanın diğerlerinden dört farkı var:
 | `docs/credentials/binance-tr.md` | Binance TR'de anahtar alma; imzalama şemasının BtcTurk'ten farkları |
 | `docs/credentials/cointr.md` | CoinTR'de anahtar alma; üç parçalı kimlik bilgisi ve dört borsanın imza karşılaştırması |
 | `docs/vendor/` | Üç borsanın resmi kaynaklı uç envanteri, istek limitleri, kline ve işlem geçmişi |
-| `docs/spec/` | Orijinal spesifikasyon + doğrulama ekleri (D-1…D-52) |
+| `docs/spec/` | Orijinal spesifikasyon + doğrulama ekleri (D-1…D-53) |
 
 ---
 
@@ -225,11 +227,11 @@ Bu borsanın diğerlerinden dört farkı var:
 
 ## Doğrulama durumu
 
-Son çalıştırma (29 Kasım 2026, CryptoExchange.Net 13.4.0):
+Son çalıştırma (12 Aralık 2026, CryptoExchange.Net 13.7.0):
 
 ```
 dotnet build -c Release   →  0 uyari, 0 error, 5 TFM
-dotnet test  -c Release   →  293/293 birim · canli: Binance TR 5 gecti, kimlik
+dotnet test  -c Release   →  296/296 birim · canli: Binance TR 10 gecti, kimlik
                              isteyen 11 test anahtar tanimli olmadigi icin atlandi
                              birim testler her PR'da, canli testler haftalik iste
 dotnet pack  -c Release   →  .nupkg + .snupkg
@@ -362,6 +364,40 @@ gelmedi. Sonuncusu, 13.4.0'ın abonelik çakışma algılamasını değiştirmes
 Aynı dalda test ve örnek bağımlılıkları da güncellendi: Microsoft.NET.Test.Sdk 18.12.0,
 xunit.runner.visualstudio 4.0.1, coverlet.collector 10.1.1, Xunit.SkippableFact 1.5.85.
 `xunit` 2.9.3'te kaldı; v3'e geçiş ayrı bir iştir.
+
+### 13.7.0 yükseltmesi
+
+13.4.0'dan 13.7.0'a geçiş `compat/cryptoexchange-13.7.0` dalında yapıldı. Sürüm notlarında
+öne çıkanlar: 13.5.0 emir ve işlem izleyicilerinde farklı sembollerde aynı kimliğin
+karışmasını düzeltti, 13.6.0 emir defteri derinliğini (`SharedDepthSupport`,
+`GetSupportedDepth`) ve `SharedModel` temel sınıfını ekledi, 13.7.0 System.Text.Json
+açığını kapatan .NET paket sürümlerine geçti ve yeniden bağlanma beklerken `CloseAsync`
+çağrısının takılmasını düzeltti.
+
+**Derleme tek dalgada bitti.** İki iş vardı. Önce Microsoft.Extensions sabitlemeleri
+10.0.16 ve 11.0.1'e çekildi; 13.7.0 bunları istiyor ve geride kalan sabitleme `NU1109`
+verdi. Platform ayrımı aynı kaldı. Sonra `SubscribeOrderBookOptions` yapıcısı zorunlu bir
+`fullDepthSupported` parametresi kazandı ve üç adaptörde derleme durdu.
+
+**Derleyicinin göstermediği hata.** Üç adaptöre `false` vermek derlemeyi ve 293 testin
+tamamını yeşile döndürdü. Ama BtcTurk akış seçenekleri boş kademe listesiyle
+tanımlanmıştı ve yeni `GetSupportedDepth` boş listede istisna fırlatıyor. Bu, yeni API'nin
+kaynağı okunarak bulundu. Doğru değer tahmin edilmedi, ölçüldü: BtcTurk REST'te de akışta
+da en fazla 100 kademe döndürüyor ve REST'te fazlasını hata vermeden kesiyor (D-53).
+Paylaşılan yüzey artık REST için üst sınırı 1000 değil 100, akış için sabit 100 kademe
+bildiriyor. Binance TR (5, 10, 20) ve CoinTR (1, 5, 15) için tam derinlik yok olarak
+tanımlandı; Binance TR REST'in 1000 sınırı canlı doğrulandı.
+
+**Canlı doğrulama.** Örnek uygulama üç borsada REST ve WebSocket üzerinden çalıştı;
+`Native == Shared`, `Discover()` Spot raporladı, abonelik kapatıldıktan sonra mesaj
+gelmedi, BtcTurk defteri 100 kademeyle geldi. Binance TR canlı testleri lokalde geçti.
+
+13.7.0 iki yenilik daha getirir: yeni bir bağımlılık olan `NSec.Cryptography` (net8.0 ve
+üzeri, yerel libsodium taşır) ve net11.0 hedefi. TRCrypto henüz net11.0 hedeflemiyor; bu, .NET 11 yayınlandığında
+ayrı bir karar olacak.
+
+Test bağımlılıkları da güncellendi: Microsoft.NET.Test.Sdk 18.13.0,
+xunit.runner.visualstudio 4.0.2.
 
 ---
 

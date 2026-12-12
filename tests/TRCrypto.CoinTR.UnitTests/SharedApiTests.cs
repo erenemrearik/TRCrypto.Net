@@ -179,6 +179,12 @@ public class SharedApiTests
 
         // Kademe sayisi kanal adinin parcasidir; ara degerler icin kanal yoktur.
         Assert.Equal([1, 5, 15], shared.SubscribeOrderBookOptions.SupportedLimits);
+
+        // CryptoExchange.Net 13.6'dan beri derinlik secimi GetSupportedDepth ile yapilir.
+        // Tam derinlik kanali yoktur; daha derin bir istek en derin kanala duser.
+        Assert.False(shared.SubscribeOrderBookOptions.DepthSupport.SupportsFullDepth);
+        Assert.Equal(15, shared.SubscribeOrderBookOptions.GetSupportedDepth(10));
+        Assert.Equal(15, shared.SubscribeOrderBookOptions.GetSupportedDepth(50));
     }
 
     [Fact]

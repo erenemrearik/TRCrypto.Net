@@ -166,6 +166,10 @@ Alan adları tek/iki harfe kısaltılmıştır:
 | `PS` | Parite sembolü |
 | `AO` / `BO` | Satış / alış kademeleri (`A` miktar, `P` fiyat) |
 
+Her anlık görüntü **en fazla 100 kademe** taşır (12 Aralık 2026, BTCTRY ve USDTTRY'de
+100/100 ölçüldü). "Full" adı fark mesajının (432) karşıtı olarak anlık görüntüyü anlatır,
+defterin tamamını değil (D-53). Kanal derinlik parametresi almaz.
+
 > ⚠️ `CS` alanı emir defteri senkronizasyonunun temelidir: 432 (fark) mesajları
 > geldiğinde sıra atlanıp atlanmadığı buradan anlaşılır. Atlama varsa defter
 > geçersiz sayılıp yeni bir tam görüntü alınmalıdır.

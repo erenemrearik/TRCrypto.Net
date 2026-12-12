@@ -178,7 +178,7 @@ internal partial class BinanceTRSocketClientSpotApi : IBinanceTRSocketClientSpot
 
     // Akis sabit kademe sayilari sunar; borsa 5, 10 ve 20 destekler.
     SubscribeOrderBookOptions IOrderBookSocketClient.SubscribeOrderBookOptions { get; }
-        = new(BinanceTRExchange.ExchangeName, false, [5, 10, 20]);
+        = new(BinanceTRExchange.ExchangeName, false, [5, 10, 20], fullDepthSupported: false);
 
     async Task<WebSocketResult<UpdateSubscription>> IOrderBookSocketClient.SubscribeToOrderBookUpdatesAsync(
         SubscribeOrderBookRequest request,

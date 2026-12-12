@@ -14,7 +14,7 @@
 
 [Türkçe](README.md) · **English**
 
-Built on [JKorf/CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) 13.4.0.
+Built on [JKorf/CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) 13.7.0.
 
 </div>
 
