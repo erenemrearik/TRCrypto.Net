@@ -270,9 +270,12 @@ internal partial class BtcTurkRestClientSpotApi : IBtcTurkRestClientSpotApiShare
 
     #region Order Book client
 
-    // Borsa varsayilani 25 kademedir; ust sinir dokumante edilmemistir.
+    // Dokumantasyon varsayilani 25 der ve ust sinir vermez. Canli olcumde limit
+    // verilmediginde de, 1000 istendiginde de 100 kademe dondu; fazlasi hata vermeden
+    // kesilir (D-53). Sinir 100 bildirilir ki 500 isteyen kullanici 100 alip fark
+    // etmemek yerine dogrulama hatasi alsin.
     GetOrderBookOptions IOrderBookRestClient.GetOrderBookOptions { get; }
-        = new(BtcTurkExchange.ExchangeName, 1, 1000, false);
+        = new(BtcTurkExchange.ExchangeName, 1, 100, false);
 
     async Task<HttpResult<SharedOrderBook>> IOrderBookRestClient.GetOrderBookAsync(
         GetOrderBookRequest request,

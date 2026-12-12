@@ -94,6 +94,21 @@ public class SharedApiTests
             CreateSocketClient().SpotApi.SharedClient, SharedTransport.Socket);
 
     [Fact]
+    public void Akis_emir_defteri_derinligi_sabit_kademelerle_sinirlidir()
+    {
+        // Akis yalnizca 5, 10 ve 20 kademe sunar; tam derinlik yoktur. CryptoExchange.Net
+        // 13.6'dan beri derinlik secimi GetSupportedDepth ile yapilir ve daha derin bir
+        // istek en derin akisa duser.
+        var options = ((IOrderBookSocketClient)CreateSocketClient().SpotApi.SharedClient)
+            .SubscribeOrderBookOptions;
+
+        Assert.Equal([5, 10, 20], options.SupportedLimits);
+        Assert.False(options.DepthSupport.SupportsFullDepth);
+        Assert.Equal(10, options.GetSupportedDepth(8));
+        Assert.Equal(20, options.GetSupportedDepth(100));
+    }
+
+    [Fact]
     public void Kullanici_akisi_yetenek_listesi_uygulanan_arayuzlerle_birebir_ortusur()
         => CapabilityAssert.MatchesImplementedInterfaces(
             CreateSocketClient().UserApi.SharedClient, SharedTransport.Socket);

@@ -53,7 +53,7 @@ Tüm endpoint'ler şu yapıyı döndürür:
 | 1 | GET | `/api/v2/server/exchangeinfo` | yok | `ISpotSymbolRestClient` + server time |
 | 2 | GET | `/api/v2/ticker` | `pairSymbol` (ops.) | `ISpotTickerRestClient` |
 | 3 | GET | `/api/v2/ticker/currency` | `symbol` (ör. `usdt`) | native |
-| 4 | GET | `/api/v2/orderbook` | `pairSymbol` (zor.), `limit` (ops., varsayılan **25**) | `IOrderBookRestClient` |
+| 4 | GET | `/api/v2/orderbook` | `pairSymbol` (zor.), `limit` (ops.; dokümantasyon varsayılanı 25, ölçülen varsayılan ve üst sınır **100**, D-53) | `IOrderBookRestClient` |
 | 5 | GET | `/api/v2/trades` | `pairSymbol` (zor.), `last` (ops., **max 50**) | `IRecentTradeRestClient` |
 | 6 | GET | OHLC / kline | ⏳ PR-002'de doğrulanacak | `IKlineRestClient` |
 
@@ -96,6 +96,10 @@ Tüm endpoint'ler şu yapıyı döndürür:
 ### 4: Order Book
 
 `GET /api/v2/orderbook?pairSymbol=BTCTRY&limit=25`
+
+> ⚠️ **Üst sınır 100 kademedir ve aşım sessizdir (D-53).** `limit` verilmediğinde de,
+> 1000 istendiğinde de 100 kademe döner; hata dönmez. Paylaşılan yüzey üst sınırı 100
+> olarak bildirir ve fazlasını ağa çıkmadan reddeder.
 
 ```json
 { "success": true, "message": null, "code": 0,

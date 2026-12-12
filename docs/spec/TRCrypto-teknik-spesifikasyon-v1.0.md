@@ -1559,3 +1559,46 @@ birebir aynıdır.
 
 Ders: "uyumlu" bir iddiadır ve iddialar denenir. Kendi kodumuzun derlenmesi, kullanıcı
 kodunun derlendiğini kanıtlamaz.
+
+### 13.7.0: boş derinlik listesi istisna fırlatır
+
+13.6.0 emir defteri seçeneklerine `SharedDepthSupport` ekledi ve
+`SubscribeOrderBookOptions` yapıcısına zorunlu bir `fullDepthSupported` parametresi
+koydu. Derleyici yalnızca eksik parametreyi gösterdi; üç adaptörde `false` vermek
+derlemeyi ve 293 birim testinin tamamını yeşile döndürdü.
+
+Bu tek başına yanlıştı. BtcTurk akış seçenekleri o güne kadar boş bir kademe listesiyle
+tanımlanmıştı (`[]`, "borsa derinlik seçeneği sunmaz" anlamında). 13.6'nın
+`GetSupportedDepth` metodu listede uygun bir değer bulamazsa ve tam derinlik kapalıysa
+listenin son elemanını döndürür; liste boşsa `InvalidOperationException` fırlatır.
+Derinliği borsadan bağımsız seçmek isteyen her kullanıcı kodu BtcTurk'te çökerdi.
+
+Hatayı derleyici değil, yeni API'nin kaynağını okumak buldu. Doğru değer tahminle
+değil ölçümle seçildi (D-53) ve `Socket_emir_defteri_derinligi_sabit_100_kademedir`
+testiyle sabitlendi. Test düzeltmeden önce aynı istisnayla kırmızıydı.
+
+---
+
+## E.14 BtcTurk Emir Defteri Derinliği
+
+### D-53. Emir defteri en fazla 100 kademe döndürür ve fazlasını sessizce keser
+
+Resmi dokümantasyon REST `GET /api/v2/orderbook` için `limit` varsayılanını 25 olarak
+verir ve üst sınır belirtmez. Canlı ölçüm (12 Aralık 2026, BTCTRY ve USDTTRY):
+
+| İstek | Dönen kademe (satış/alış) |
+|---|---|
+| `limit` yok | 100 / 100 |
+| `limit=100` | 100 / 100 |
+| `limit=101`, `500`, `1000` | 100 / 100 |
+
+Varsayılan 25 değil 100'dür ve 100'ün üzerindeki her istek hata vermeden 100'e indirilir.
+WebSocket kanalı 431 (`OrderBookFull`) da aynı sınırı taşır: her anlık görüntü en fazla
+100 kademedir. "Full" adı fark mesajının (432) karşıtı olarak anlık görüntüyü anlatır,
+defterin tamamını değil.
+
+TRCrypto'nun paylaşılan yüzeyi bu ucu 1 ile 1000 arası kabul ediyordu. 500 kademe isteyen
+kullanıcı 100 alıyor ve fark etmiyordu: yanıt başarılıydı, yalnızca eksikti. Paylaşılan
+yüzey artık REST için üst sınırı 100, akış için sabit `[100]` kademe ve tam derinlik yok
+olarak bildirir; 100'ün üzerindeki istek ağa çıkmadan reddedilir. Native uç değeri olduğu
+gibi iletir.

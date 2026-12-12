@@ -169,6 +169,36 @@ public class SharedApiTests
     }
 
     [Fact]
+    public void REST_emir_defteri_ust_siniri_borsanin_gercek_sinirini_yansitir()
+    {
+        // Borsa limit ne olursa olsun en fazla 100 kademe dondurur ve fazlasini hata
+        // vermeden keser (D-53). Ust sinir 1000 bildirildiginde 500 kademe isteyen
+        // kullanici 100 aliyor ve bunu fark etmiyordu. CryptoExchange.Net 13.6'dan beri
+        // GetSupportedDepth de bu sinira guvenir.
+        IGetOrderBookRest shared = CreateClient().SpotApi.SharedApi;
+
+        Assert.Equal(100, shared.GetOrderBookOptions.MaxLimit);
+        Assert.Equal(100, shared.GetOrderBookOptions.GetSupportedDepth(500));
+        Assert.NotNull(shared.GetOrderBookOptions.ValidateRequest(
+            new GetOrderBookRequest(new SharedSymbol(TradingMode.Spot, "BTC", "TRY"), 101), shared));
+    }
+
+    [Fact]
+    public void Socket_emir_defteri_derinligi_sabit_100_kademedir()
+    {
+        // 431 mesaji en fazla 100 kademe tasir; tam derinlik sunulmaz (D-53). Kademe
+        // listesi bos ve tam derinlik kapali birakildiginda GetSupportedDepth bos dizide
+        // Last() cagirip istisna firlatiyordu. Derleme ve diger testler temizdi.
+        var options = ((IOrderBookSocketClient)new BtcTurkSocketClient().SpotApi.SharedClient)
+            .SubscribeOrderBookOptions;
+
+        Assert.Equal(100, options.GetSupportedDepth(20));
+        Assert.Equal(100, options.GetSupportedDepth(500));
+        Assert.Equal([100], options.SupportedLimits);
+        Assert.False(options.DepthSupport.SupportsFullDepth);
+    }
+
+    [Fact]
     public void Islem_sayisi_secenegi_borsa_sinirini_yansitir()
     {
         var shared = (IRecentTradeRestClient)CreateClient().SpotApi.SharedClient;

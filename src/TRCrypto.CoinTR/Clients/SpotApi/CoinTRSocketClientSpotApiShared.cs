@@ -129,7 +129,7 @@ internal partial class CoinTRSocketClientSpotApi : ICoinTRSocketClientSpotApiSha
 
     // Kademe sayisi kanal adinin parcasidir; borsa yalnizca bu ucunu tanir.
     SubscribeOrderBookOptions IOrderBookSocketClient.SubscribeOrderBookOptions { get; }
-        = new(CoinTRExchange.ExchangeName, false, _orderBookLevels);
+        = new(CoinTRExchange.ExchangeName, false, _orderBookLevels, fullDepthSupported: false);
 
     async Task<WebSocketResult<UpdateSubscription>> IOrderBookSocketClient.SubscribeToOrderBookUpdatesAsync(
         SubscribeOrderBookRequest request,

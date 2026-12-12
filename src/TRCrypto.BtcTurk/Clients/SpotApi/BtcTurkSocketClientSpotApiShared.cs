@@ -153,9 +153,11 @@ internal partial class BtcTurkSocketClientSpotApi : IBtcTurkSocketClientSpotApiS
 
     #region Order book
 
-    // Borsa derinlik secenegi sunmaz; tam goruntu gonderilir.
+    // Borsa derinlik secenegi sunmaz; 431 her zaman en fazla 100 kademelik anlik goruntu
+    // gonderir, tam derinlik yoktur (D-53). Liste bos birakilamaz: CryptoExchange.Net
+    // 13.6'nin GetSupportedDepth'i bos listede istisna firlatir.
     SubscribeOrderBookOptions IOrderBookSocketClient.SubscribeOrderBookOptions { get; }
-        = new(BtcTurkExchange.ExchangeName, false, []);
+        = new(BtcTurkExchange.ExchangeName, false, [100], fullDepthSupported: false);
 
     async Task<WebSocketResult<UpdateSubscription>> IOrderBookSocketClient.SubscribeToOrderBookUpdatesAsync(
         SubscribeOrderBookRequest request,

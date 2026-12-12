@@ -1,7 +1,7 @@
 # TRCrypto.Net
 
 Türkiye'deki lisanslı kripto platformları için .NET client ekosistemi.
-[JKorf/CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) 13.4.0 üzerine kuruludur.
+[JKorf/CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) 13.7.0 üzerine kuruludur.
 
 Her borsa bağımsız bir NuGet paketidir ve iki yüzey sunar: borsanın tüm özelliklerine
 erişen **native** yüzey ve `CryptoExchange.Net.SharedApis` ile borsadan bağımsız kod
@@ -23,8 +23,8 @@ Yalnızca resmi dokümantasyondan ya da canlı denemeden doğrulanmış uçlar y
 Doğrulanamayan bir uç, tahmin edilerek yazılmak yerine `docs/vendor/` altında
 "dondurulmamış" olarak işaretlenir.
 
-Borsaların dokümantasyonu eksik ve zaman zaman yanlıştır. Şimdiye kadar 52 sapma tespit
-edildi ve `docs/spec/` ekinde D-1 ile D-52 arasında numaralanarak belgelendi. Bir davranışı
+Borsaların dokümantasyonu eksik ve zaman zaman yanlıştır. Şimdiye kadar 53 sapma tespit
+edildi ve `docs/spec/` ekinde D-1 ile D-53 arasında numaralanarak belgelendi. Bir davranışı
 doğrulamadan koda yazmak, bu listenin uzamasına değil, sessiz hatalara yol açar.
 
 ### 2. Sessiz başarısızlıklar en tehlikelisidir
@@ -49,6 +49,10 @@ Bu borsalarda en sık karşılaşılan sorun, hata dönmeyen ama yanlış çalı
   reddedilir ve socket'ten veri gelmez. Derleme temizdi, birim testlerinin tamamı
   geçiyordu; hatayı canlı çalıştırma yakaladı. `CapabilityRegistration` bunu kurucuda
   yapar ve `CapabilityAssert` denetler.
+- BtcTurk emir defteri `limit` ne olursa olsun en fazla 100 kademe döndürür; fazlası hata
+  vermeden kesilir (D-53). 13.6'dan beri `GetSupportedDepth` bildirilen derinliğe güvenir;
+  bildirilen derinlik listesi boş kalırsa istisna fırlatır. 13.7.0 göçünde derleme ve
+  testlerin tamamı yeşilken bunu yeni API'nin kaynağını okumak buldu.
 
 Böyle bir davranış bulunduğunda testle sabitlenir ve testin gerçekten yakaladığı,
 düzeltme geri alınarak kanıtlanır.
@@ -126,7 +130,7 @@ examples/TRCrypto.Examples.Dashboard/  Uc borsali canli piyasa panosu
 docs/DURUM.md                  Nerede kaldık, ne kaldı
 docs/credentials/              Borsa başına API anahtarı rehberi
 docs/vendor/                   Doğrulanmış uç envanteri
-docs/spec/                     Teknik spesifikasyon ve D-1..D-52 doğrulama ekleri
+docs/spec/                     Teknik spesifikasyon ve D-1..D-53 doğrulama ekleri
 docs/index.html                Üretilen dokümantasyon sitesi
 tools/lib/facts.mjs            Depodan türetilen sayılar; site ve denetim buradan okur
 tools/site/                    Siteyi üreten betikler
@@ -302,7 +306,7 @@ defteri anahtarsız çalışır ve canlı doğrulanmıştır.
 Platform sırası: BtcTurk, Binance TR, CoinTR, Paribu. Önceki planda yer alan Bitexen ve
 ICRYPEX şimdilik kapsam dışıdır.
 
-Temel kütüphane CryptoExchange.Net 13.4.0. Paylaşılan istemciler V1 arayüzlerini korur
+Temel kütüphane CryptoExchange.Net 13.7.0. Paylaşılan istemciler V1 arayüzlerini korur
 ve 13'ün ince taneli V2 arayüzlerini de uygular; V2 üyeleri V1 uygulamasına delege eder.
 V1'e `SharedClient`, V2'ye `SharedApi` üzerinden erişilir.
 Göçün bulguları `docs/spec/` ekinde E.13'te.
