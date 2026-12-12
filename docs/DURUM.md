@@ -379,6 +379,22 @@ Aynı dalda test ve örnek bağımlılıkları da güncellendi: Microsoft.NET.Te
 xunit.runner.visualstudio 4.0.1, coverlet.collector 10.1.1, Xunit.SkippableFact 1.5.85.
 `xunit` 2.9.3'te kaldı; v3'e geçiş ayrı bir iştir.
 
+### System.Text.Json güvenlik danışması (10 Aralık 2026)
+
+GHSA-jhxf-6qff-p2jg (CVE-2026-128145, hizmet reddi) System.Text.Json 10.0.0 ile 10.0.15
+arasını ve 11.0.0'ı kapsıyor. Paket CryptoExchange.Net üzerinden geçişli geldiği için depoda
+hiçbir şey değişmeden restore her projede `NU1903` ile durdu; `main` ve açık PR'lar aynı gün
+kırmızıya döndü. Bu, `NU1902` olayından sonra ikinci örnek.
+
+Önce bağımlılığa gerçekten ihtiyaç olup olmadığına bakıldı: System.Text.Json
+CryptoExchange.Net'in çalışması için zorunlu, kaldırılamaz. Bu yüzden yükseltme yapıldı.
+`Directory.Packages.props` içindeki iki koşullu gruba yamalı sürüm eklendi: net8.0/net9.0
+için 10.0.16, net10.0/netstandard2.x için 11.0.1. Geçişli sabitleme açık olduğundan
+sabitleme yayınlanan paketlere de doğrudan bağımlılık olarak yansır; bu paketleri kuran
+bir uygulama açıklı sürümü kendiliğinden almaz. Denetim susturulmadı.
+Üç gün sonra CryptoExchange.Net 13.7.0 aynı sürümlere kendisi geçti; sabitleme yine de
+duruyor, çünkü bir sonraki danışmada ilk müdahale noktası orası.
+
 ### 13.7.0 yükseltmesi
 
 13.4.0'dan 13.7.0'a geçiş `compat/cryptoexchange-13.7.0` dalında yapıldı. Sürüm notlarında

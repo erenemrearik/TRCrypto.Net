@@ -29,6 +29,15 @@ Bu sürümden itibaren [Semantic Versioning](https://semver.org/lang/tr/) uygula
 Söz elle tutulmaz: `dotnet pack` her paketi bir önceki yayınlanmış sürümle karşılaştırır
 ve kırıcı bir değişiklikte paket üretilmez.
 
+### Güvenlik
+
+- **System.Text.Json yamalı sürüme sabitlendi.** 10 Aralık 2026'da yayımlanan
+  GHSA-jhxf-6qff-p2jg (CVE-2026-128145, hizmet reddi) 10.0.0 ile 10.0.15 arasını ve
+  11.0.0'ı kapsıyor. Paket CryptoExchange.Net üzerinden geçişli gelir. Paketler artık
+  düzeltilmiş sürümü doğrudan bağımlılık olarak taşır: net8.0 ve net9.0 için 10.0.16,
+  net10.0 ve netstandard2.x için 11.0.1. Böylece bu paketleri kuran bir uygulama açıklı
+  sürümü kendiliğinden almaz.
+
 ### Değişti
 
 - **CryptoExchange.Net 13.4.0.** 13.1.0'dan yükseltildi; abonelik çakışma algılamasındaki
