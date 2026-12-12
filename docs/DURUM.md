@@ -285,7 +285,7 @@ yanıtında dokümante edilmemiş `side` alanı.
 
 | Sürüm | Tarih | Ne getirdi |
 |---|---|---|
-| `1.0.0` | yayın günü yazılacak | İlk kararlı sürüm, API sözü, CryptoExchange.Net 13.4.0 |
+| `1.0.0` | yayın günü yazılacak | İlk kararlı sürüm, API sözü, CryptoExchange.Net 13.7.0 |
 | `0.2.0-preview.1` | 6 Ekim 2026 | CryptoExchange.Net 13.1.0, `SharedApi` (V2) |
 | `0.1.0-preview.1` | 8 Eylül 2026 | İlk yayın: BtcTurk, Binance TR, CoinTR |
 

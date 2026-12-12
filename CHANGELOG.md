@@ -40,14 +40,25 @@ ve kırıcı bir değişiklikte paket üretilmez.
 
 ### Değişti
 
-- **CryptoExchange.Net 13.4.0.** 13.1.0'dan yükseltildi; abonelik çakışma algılamasındaki
-  düzeltmeler gelir. Kaynak kodda değişiklik gerekmedi.
+- **CryptoExchange.Net 13.7.0.** 13.1.0'dan yükseltildi. Abonelik çakışma algılamasındaki
+  ve izleyicilerde farklı sembollerde aynı kimliğin karışmasındaki düzeltmeler gelir;
+  paylaşılan emir defteri seçenekleri artık `DepthSupport` ve `GetSupportedDepth` sunar.
+  13.7.0 net8.0 ve üzeri için `NSec.Cryptography` bağımlılığını getirir.
 - **Microsoft.Extensions bağımlılıkları platforma göre ayrıldı.** net8.0 ve net9.0
-  uygulamalarına 10.0.x, net10.0 ve netstandard2.x uygulamalarına 11.0.0 gider. Bu,
+  uygulamalarına 10.0.16, net10.0 ve netstandard2.x uygulamalarına 11.0.1 gider. Bu,
   CryptoExchange.Net'in kendi ayrımıdır; net8.0 uygulamasına desteklemediği 11 paketleri
   taşınmaz.
 - **Paket sayfaları.** README'ler ve dokümantasyon sitesi her paketin nuget.org sayfasına
   bağlanır.
+
+### Düzeltildi
+
+- **BtcTurk paylaşılan emir defteri derinliği gerçeği bildirir.** Borsa REST'te de akışta
+  da en fazla 100 kademe döndürür ve REST'te fazlasını hata vermeden keser (D-53). REST
+  seçenekleri üst sınırı 1000 olarak bildiriyordu; 500 kademe isteyen kod 100 alıyor ve
+  fark etmiyordu. Sınır artık 100'dür ve daha büyük bir istek ağa çıkmadan
+  `ArgumentError` ile reddedilir. Akış seçenekleri sabit 100 kademe bildirir; boş liste
+  `GetSupportedDepth` çağrısında istisna fırlatıyordu. Native uç değişmedi.
 
 ### Bilinen sınırlamalar
 
