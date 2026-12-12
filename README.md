@@ -43,29 +43,34 @@ TRCrypto her borsa için **iki yüzey** sunar:
 ## Durum
 
 <table>
-<tr><th>Paket</th><th>Kapsam</th><th>Durum</th></tr>
+<tr><th>Paket</th><th>Kapsam</th><th>Durum</th><th>NuGet</th></tr>
 <tr>
   <td><code>TRCrypto.BtcTurk</code></td>
   <td>Piyasa verisi · mum · hesap · emirler · WebSocket · SharedApis</td>
   <td><img src="https://img.shields.io/badge/tamamland%C4%B1-1B6340?style=flat-square" alt="tamamlandı"></td>
+  <td><a href="https://www.nuget.org/packages/TRCrypto.BtcTurk"><img src="https://img.shields.io/nuget/vpre/TRCrypto.BtcTurk?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.BtcTurk NuGet"></a></td>
 </tr>
 <tr>
   <td><code>TRCrypto.BinanceTR</code></td>
   <td>Piyasa verisi · hesap · emirler · kullanıcı akışı · WebSocket · SharedApis</td>
   <td><img src="https://img.shields.io/badge/tamamland%C4%B1-1B6340?style=flat-square" alt="tamamlandı"></td>
+  <td><a href="https://www.nuget.org/packages/TRCrypto.BinanceTR"><img src="https://img.shields.io/nuget/vpre/TRCrypto.BinanceTR?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.BinanceTR NuGet"></a></td>
 </tr>
 <tr>
   <td><code>TRCrypto.CoinTR</code></td>
   <td>Piyasa verisi · mum · WebSocket · SharedApis</td>
   <td><img src="https://img.shields.io/badge/herkese%20a%C3%A7%C4%B1k%20y%C3%BCzey-1B6340?style=flat-square" alt="herkese açık yüzey"></td>
+  <td><a href="https://www.nuget.org/packages/TRCrypto.CoinTR"><img src="https://img.shields.io/nuget/vpre/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.CoinTR NuGet"></a></td>
 </tr>
 <tr>
   <td><code>TRCrypto.Paribu</code></td><td>Uç envanteri çıkarıldı</td>
   <td><img src="https://img.shields.io/badge/s%C4%B1rada-1F3E8C?style=flat-square" alt="sırada"></td>
+  <td>—</td>
 </tr>
 <tr>
   <td><code>TRCrypto.Clients</code></td><td>Toplu paket</td>
   <td><img src="https://img.shields.io/badge/planland%C4%B1-9E9E9E?style=flat-square" alt="planlandı"></td>
+  <td>—</td>
 </tr>
 </table>
 
@@ -103,6 +108,10 @@ dotnet add package TRCrypto.CoinTR    --prerelease
 
 `--prerelease` şu an gerekli: sürüm `0.2.0-preview.1`. Ön sürüm olmasının nedeni iki
 yüzeyin canlı bir hesapta henüz doğrulanmamış olmasıdır; ayrıntı aşağıda.
+
+NuGet sayfaları: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
+[TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·
+[TRCrypto.CoinTR](https://www.nuget.org/packages/TRCrypto.CoinTR)
 
 ---
 

@@ -386,7 +386,7 @@ hesapta kabul edildiğinde açılacak.
 **4. Toplu paket**
 
 `TRCrypto.Clients`, üç adaptörü tek bağımlılıkla getiren paket olarak planlanıyor.
-Ön sürüm yayınlandı; ayrıntı aşağıda.
+Henüz kodu yazılmadı ve NuGet'te yok.
 
 **5. Paylaşılan katmanı JKorf yapısına hizalamak (isteğe bağlı)**
 
@@ -441,6 +441,24 @@ Hazır olduğunda iki yol var:
 |---|---|---|
 | Piyasadan uzak limit emri + iptal | ,  | Emir asla eşleşmez, para el değiştirmez. *Al-Sat* izni gerekir |
 | Gerçek eşleşen emir | + ,  | Gerçek para hareket eder, komisyon ödenir. Ayrı ve düşük bakiyeli hesap şart |
+
+---
+
+## ⚠️ Açık konu: haftalık canlı iş Binance TR'ye ulaşamıyor
+
+Binance TR, Türkiye dışından gelen isteklere JSON yerine `/not-support` sayfasını
+döndürüyor. GitHub'ın barındırdığı runner'lar yurt dışında olduğu için haftalık "Canli API"
+işi 21 Eylül 2026'dan 29 Kasım 2026'ya kadar her hafta bu yüzden kırmızı kaldı ve fark
+edilmedi. Sürekli kırmızı olan bir iş, gerçek bir değişikliği de görünmez kılar.
+
+Binance TR'nin ağa çıkan canlı testleri artık bu sayfayı tanıyınca **gerekçesiyle
+atlanıyor** (`RegionAccess`). Tanıyıcı bilerek dar tutuldu: yalnızca `/not-support` içeren
+HTML engel sayılır; zaman aşımı, 5xx ya da başka bir gövde testi eskisi gibi kırar.
+`RegionAccessTests` bunu sabitler. Lokalde, Türkiye'den çalıştırıldığında testler atlanmaz.
+
+Sonuç olarak haftalık iş Binance TR'yi fiilen denetlemiyor. Kalıcı çözüm, işi Türkiye'de
+çalışan bir self-hosted runner'a taşımaktır; o zamana kadar Binance TR canlı testleri her
+yükseltmede lokalde çalıştırılır.
 
 ---
 

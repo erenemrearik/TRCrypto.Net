@@ -40,6 +40,8 @@ public class AuthenticationProbeTests
     public async Task Anahtar_borsa_tarafindan_taniniyor()
     {
         Skip.IfNot(TestCredentials.Available, TestCredentials.SkipReason);
+        var blocked = await RegionAccess.SkipReasonAsync();
+        Skip.If(blocked is not null, blocked);
 
         var (_, code, message) = await SendSignedAsync(recvWindowMs: 5000);
 
@@ -61,6 +63,8 @@ public class AuthenticationProbeTests
     public async Task Imzali_hesap_istegi_kabul_ediliyor_mu()
     {
         Skip.IfNot(TestCredentials.Available, TestCredentials.SkipReason);
+        var blocked = await RegionAccess.SkipReasonAsync();
+        Skip.If(blocked is not null, blocked);
 
         var (statusCode, code, message) = await SendSignedAsync(recvWindowMs: 5000);
 
@@ -75,6 +79,8 @@ public class AuthenticationProbeTests
     public async Task Genis_pencere_ile_de_ayni_sonuc_aliniyor()
     {
         Skip.IfNot(TestCredentials.Available, TestCredentials.SkipReason);
+        var blocked = await RegionAccess.SkipReasonAsync();
+        Skip.If(blocked is not null, blocked);
 
         // Dar pencereyle reddedilen bir istek genis pencereyle gecerse sorun imzada degil
         // saat kaymasindadir; bu iki nedeni birbirinden ayirir.
