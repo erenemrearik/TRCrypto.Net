@@ -3,6 +3,75 @@
 Bu dosyanın biçimi [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temel alır ve
 proje [Semantic Versioning](https://semver.org/lang/tr/) kullanır.
 
+## [1.0.0]
+
+İlk kararlı sürüm. Üç paket artık `--prerelease` olmadan kurulur:
+
+```bash
+dotnet add package TRCrypto.BtcTurk
+dotnet add package TRCrypto.BinanceTR
+dotnet add package TRCrypto.CoinTR
+```
+
+`0.2.0-preview.1` kullanan kod değişmeden derlenir. Bu bir varsayım değil: paketler
+yayınlanmadan önce önizleme sürümüne karşı API uyumluluk denetiminden geçti ve kaldırılan
+ya da imzası değişen bir genel üye bulunmadı.
+
+### API sözü
+
+Bu sürümden itibaren [Semantic Versioning](https://semver.org/lang/tr/) uygulanır:
+
+- **Yama** (`1.0.x`): hata düzeltmesi, genel API aynı
+- **Minör** (`1.x.0`): yeni uç ya da özellik, mevcut kod kırılmaz
+- **Ana** (`x.0.0`): kırıcı değişiklik. CryptoExchange.Net'in ana sürümü değiştiğinde de
+  ana sürüm artar, çünkü iki ana sürüm aynı uygulamada birlikte kurulamaz
+
+Söz elle tutulmaz: `dotnet pack` her paketi bir önceki yayınlanmış sürümle karşılaştırır
+ve kırıcı bir değişiklikte paket üretilmez.
+
+### Güvenlik
+
+- **System.Text.Json yamalı sürüme sabitlendi.** 10 Aralık 2026'da yayımlanan
+  GHSA-jhxf-6qff-p2jg (CVE-2026-128145, hizmet reddi) 10.0.0 ile 10.0.15 arasını ve
+  11.0.0'ı kapsıyor. Paket CryptoExchange.Net üzerinden geçişli gelir. Paketler artık
+  düzeltilmiş sürümü doğrudan bağımlılık olarak taşır: net8.0 ve net9.0 için 10.0.16,
+  net10.0 ve netstandard2.x için 11.0.1. Böylece bu paketleri kuran bir uygulama açıklı
+  sürümü kendiliğinden almaz.
+
+### Değişti
+
+- **CryptoExchange.Net 13.7.0.** 13.1.0'dan yükseltildi. Abonelik çakışma algılamasındaki
+  ve izleyicilerde farklı sembollerde aynı kimliğin karışmasındaki düzeltmeler gelir;
+  paylaşılan emir defteri seçenekleri artık `DepthSupport` ve `GetSupportedDepth` sunar.
+  13.7.0 net8.0 ve üzeri için `NSec.Cryptography` bağımlılığını getirir.
+- **Microsoft.Extensions bağımlılıkları platforma göre ayrıldı.** net8.0 ve net9.0
+  uygulamalarına 10.0.16, net10.0 ve netstandard2.x uygulamalarına 11.0.1 gider. Bu,
+  CryptoExchange.Net'in kendi ayrımıdır; net8.0 uygulamasına desteklemediği 11 paketleri
+  taşınmaz.
+- **Paket sayfaları.** README'ler ve dokümantasyon sitesi her paketin nuget.org sayfasına
+  bağlanır.
+
+### Düzeltildi
+
+- **BtcTurk paylaşılan emir defteri derinliği gerçeği bildirir.** Borsa REST'te de akışta
+  da en fazla 100 kademe döndürür ve REST'te fazlasını hata vermeden keser (D-53). REST
+  seçenekleri üst sınırı 1000 olarak bildiriyordu; 500 kademe isteyen kod 100 alıyor ve
+  fark etmiyordu. Sınır artık 100'dür ve daha büyük bir istek ağa çıkmadan
+  `ArgumentError` ile reddedilir. Akış seçenekleri sabit 100 kademe bildirir; boş liste
+  `GetSupportedDepth` çağrısında istisna fırlatıyordu. Native uç değişmedi.
+
+### Bilinen sınırlamalar
+
+- **Binance TR:** hesap ve emir uçları canlı bir hesapta henüz doğrulanmadı. Anahtar
+  borsa tarafından tanınıyor ancak imza kabul edilmedi (D-45, D-46)
+- **BtcTurk:** emir oluşturma ve iptal canlı olarak denenmedi; okuma uçları ve imzalama
+  gerçek bir hesapta doğrulandı. Kullanıcıya özel socket akışları henüz yok
+- **CoinTR:** yalnızca herkese açık uçlar sunulur; private uçlar imzalama canlı bir
+  hesapta doğrulanınca eklenecek
+- Hedef platformlar değişmedi. .NET 8 ve .NET 9'un Microsoft desteği 10 Kasım 2026'da
+  bitti; CryptoExchange.Net onları bıraktığında burada da bir sonraki ana sürümde
+  bırakılır
+
 ## [0.2.0-preview.1] - 6 Ekim 2026
 
 Temel kütüphane CryptoExchange.Net 13.1.0'a geçti. Minör sürüm numarası bu yüzden arttı:
