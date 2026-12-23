@@ -70,22 +70,27 @@ public interface IBinanceTRRestClientSpotApiTrading
     /// </summary>
     /// <param name="symbol">Native parite adi.</param>
     /// <param name="side">Yalnizca bu yondeki emirler.</param>
-    /// <param name="type">Yalnizca bu turdeki emirler.</param>
+    /// <param name="scope">
+    /// Acik emirler, gecmis emirler ya da tumu. Borsa bu deger gonderilmediginde gecmis
+    /// emirleri hata vermeden disarida biraktigi icin her zaman gonderilir.
+    /// </param>
     /// <param name="startTime">Bu andan sonraki emirler.</param>
     /// <param name="endTime">Bu andan onceki emirler.</param>
-    /// <param name="fromId">Bu emir kimliginden itibaren.</param>
+    /// <param name="fromId">Bu emir kimliginden itibaren; <paramref name="direction"/> ile birlikte verilir.</param>
+    /// <param name="direction">Aramanin yonu; <paramref name="fromId"/> verildiginde zorunludur.</param>
     /// <param name="limit">Dondurulecek en fazla emir sayisi.</param>
     /// <param name="receiveWindow">Istegin gecerli sayilacagi sure (ms).</param>
     /// <param name="ct">Iptal belirteci.</param>
     /// <returns>Emirler.</returns>
-    /// <exception cref="ArgumentException">Sembol bos ise firlatilir.</exception>
+    /// <exception cref="ArgumentException">Sembol bos ise ya da yon verilmeden <paramref name="fromId"/> verildiyse firlatilir.</exception>
     Task<HttpResult<BinanceTROrderList>> GetOrdersAsync(
         string symbol,
         OrderSide? side = null,
-        OrderType? type = null,
+        OrderQueryScope scope = OrderQueryScope.All,
         DateTime? startTime = null,
         DateTime? endTime = null,
         long? fromId = null,
+        QueryDirection? direction = null,
         int? limit = null,
         long? receiveWindow = null,
         CancellationToken ct = default);
@@ -112,18 +117,20 @@ public interface IBinanceTRRestClientSpotApiTrading
     /// <param name="orderId">Yalnizca bu emre ait islemler.</param>
     /// <param name="startTime">Bu andan sonraki islemler.</param>
     /// <param name="endTime">Bu andan onceki islemler.</param>
-    /// <param name="fromId">Bu islem kimliginden itibaren.</param>
+    /// <param name="fromId">Bu islem kimliginden itibaren; <paramref name="direction"/> ile birlikte verilir.</param>
+    /// <param name="direction">Aramanin yonu; <paramref name="fromId"/> verildiginde zorunludur.</param>
     /// <param name="limit">Dondurulecek en fazla islem sayisi; varsayilan 500, en fazla 1000.</param>
     /// <param name="receiveWindow">Istegin gecerli sayilacagi sure (ms).</param>
     /// <param name="ct">Iptal belirteci.</param>
     /// <returns>Islemler.</returns>
-    /// <exception cref="ArgumentException">Sembol bos ise firlatilir.</exception>
+    /// <exception cref="ArgumentException">Sembol bos ise ya da yon verilmeden <paramref name="fromId"/> verildiyse firlatilir.</exception>
     Task<HttpResult<BinanceTRUserTradeList>> GetUserTradesAsync(
         string symbol,
         long? orderId = null,
         DateTime? startTime = null,
         DateTime? endTime = null,
         long? fromId = null,
+        QueryDirection? direction = null,
         int? limit = null,
         long? receiveWindow = null,
         CancellationToken ct = default);

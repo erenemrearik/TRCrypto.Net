@@ -95,9 +95,16 @@ var account = await client.SpotApi.Account.GetAccountAsync();
 ```
 
 > [!NOTE]
-> Private uçlar henüz **canlı bir hesaba karşı çalıştırılmadı.** Şema doğru kabul
-> ediliyor ancak bunun kanıtı bir anahtar bağlandığında elde edilecek; hazır bekleyen
-> sonda testleri (`AuthenticationProbeTests`) bunu ilk çalıştırmada bildirir.
+> İmzalama, hesap, emir sorgulama ve işlem geçmişi uçları canlı bir hesapta doğrulandı
+> (24 Aralık 2026). Emir verme, iptal ve kullanıcı akışı **henüz canlı denenmedi**.
+
+`GetOrdersAsync` varsayılan olarak açık ve geçmiş emirlerin tümünü getirir; `scope` ile
+daraltılır. `fromId` verildiğinde `direction` da zorunludur:
+
+```csharp
+var history = await client.SpotApi.Trading.GetOrdersAsync(
+    "BTC_TRY", scope: OrderQueryScope.History);
+```
 
 > [!WARNING]
 > Sistem saatiniz sunucuyla uyumlu olmalıdır. Borsa imzalı istekleri yalnızca

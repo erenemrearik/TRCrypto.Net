@@ -8,10 +8,9 @@
 
 ## 0. Önce: anahtara ihtiyacınız var mı?
 
-**Bu sürümde anahtar hiçbir işe yaramaz.** `TRCrypto.BinanceTR` şu an yalnızca kimlik
-doğrulama gerektirmeyen uçları sunuyor; imzalama yazıldı ama **canlı doğrulanmadığı için
-bilinçli olarak devre dışıydı.** Doğrulanmamış bir imzalama, isteklerin nedeni belirsiz
-şekilde reddedilmesine yol açardı.
+**Yalnızca piyasa verisi kullanacaksanız gerekmez.** Anahtar; hesap, emir ve kullanıcı
+akışı uçları için gerekir. İmzalama ve okuma uçları canlı bir hesapta doğrulandı
+(24 Aralık 2026). Piyasa verisi anahtarsız çalışır:
 
 ```csharp
 var rest   = new BinanceTRRestClient();     // kimlik bilgisi yok

@@ -193,10 +193,11 @@ kullandığı için oradan taşınan kod burada sessizce yanlış çözümlenir.
 | Alan | Değerler |
 |---|---|
 | `side` | 0 alış · 1 satış |
-| `type` | 1 limit · 2 piyasa · 3 stop loss · 4 stop loss limit · 5 take profit · 6 take profit limit · 7 limit maker |
+| `type` (emir türü) | 1 limit · 2 piyasa · 3 stop loss · 4 stop loss limit · 5 take profit · 6 take profit limit · 7 limit maker |
 | `status` | -2 sistem işliyor · 0 yeni · 1 kısmen doldu · 2 doldu · 3 iptal · 4 iptal bekliyor · 5 reddedildi · 6 süresi doldu |
 | `timeInForce` | 1 GTC · 2 IOC · 3 FOK · 4 GTX |
 | `symbolType` | 1 ana · 2 sonraki |
+| `type` (yalnızca `GET /open/v1/orders` isteğinde) | 1 açık · 2 geçmiş · -1 tümü |
 | `direct` | `prev` artan · `next` azalan |
 
 ### Zarf alan adı tutarsız
@@ -217,6 +218,13 @@ kütüphane her ikisini de okur.
 `side`, `type`, `price`, `origQty`, `origQuoteQty`, `executedQty`, `executedPrice`,
 `executedQuoteQty`, `timeInForce`, `stopPrice`, `icebergQty`, `status`, `isWorking`,
 `createTime`.
+
+> ⚠️ **İstekteki `type` emir türü değildir, listenin kapsamıdır.** Yanıttaki aynı adlı alan
+> ise emir türüdür. `type` gönderilmezse geçmiş emirler hata dönmeden dışarıda kalır (D-54).
+> Kütüphane bu değeri her zaman gönderir.
+
+`fromId` verildiğinde `direct` zorunludur; eksikse borsa `1109 Incorrect Query Direction`
+döndürür. Aynı kural `GET /open/v1/orders/trades` için de geçerlidir.
 
 `GET /open/v1/orders/detail` ve `POST /open/v1/orders/cancel` → `orderId`, `orderListId`,
 `clientId`, `symbol`, `side`, `type`, `price`, `status`, `origQty`, `origQuoteQty`,
