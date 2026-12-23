@@ -3,7 +3,7 @@
 Bu dosyanın biçimi [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temel alır ve
 proje [Semantic Versioning](https://semver.org/lang/tr/) kullanır.
 
-## [1.0.0]
+## [1.0.0] - 24 Aralık 2026
 
 İlk kararlı sürüm. Üç paket artık `--prerelease` olmadan kurulur:
 
@@ -13,9 +13,18 @@ dotnet add package TRCrypto.BinanceTR
 dotnet add package TRCrypto.CoinTR
 ```
 
-`0.2.0-preview.1` kullanan kod değişmeden derlenir. Bu bir varsayım değil: paketler
-yayınlanmadan önce önizleme sürümüne karşı API uyumluluk denetiminden geçti ve kaldırılan
-ya da imzası değişen bir genel üye bulunmadı.
+`0.2.0-preview.1` kullanan kod, Binance TR'nin aşağıdaki iki metodu dışında değişmeden
+derlenir. Paketler yayınlanmadan önce önizleme sürümüne karşı API uyumluluk denetiminden
+geçti; bulunan tek fark budur ve bilinçli olarak 1.0'dan önce yapıldı.
+
+### Kırıcı değişiklik
+
+- **Binance TR `GetOrdersAsync`:** `OrderType? type` yerine `OrderQueryScope scope` geldi.
+  Borsanın bu parametresi emir türü değil listenin kapsamıdır; eski haliyle yanlış emirleri
+  getiriyordu. Varsayılan `All`, açık ve geçmiş emirlerin tümünü döndürür.
+- **Binance TR `GetOrdersAsync` ve `GetUserTradesAsync`:** `fromId`'den sonra
+  `QueryDirection? direction` eklendi. `fromId` verildiğinde zorunludur; borsa yönsüz isteği
+  reddediyor. Sonraki parametreleri konumla veren çağrılar güncellenmelidir.
 
 ### API sözü
 
@@ -53,6 +62,8 @@ ve kırıcı bir değişiklikte paket üretilmez.
 
 ### Düzeltildi
 
+- **Binance TR geçmiş emirleri artık listelenir.** Paylaşılan kapalı emir sorgusu kapsamı
+  göndermediği için borsa hata vermeden boş liste döndürüyordu (D-54).
 - **BtcTurk paylaşılan emir defteri derinliği gerçeği bildirir.** Borsa REST'te de akışta
   da en fazla 100 kademe döndürür ve REST'te fazlasını hata vermeden keser (D-53). REST
   seçenekleri üst sınırı 1000 olarak bildiriyordu; 500 kademe isteyen kod 100 alıyor ve
@@ -62,8 +73,8 @@ ve kırıcı bir değişiklikte paket üretilmez.
 
 ### Bilinen sınırlamalar
 
-- **Binance TR:** hesap ve emir uçları canlı bir hesapta henüz doğrulanmadı. Anahtar
-  borsa tarafından tanınıyor ancak imza kabul edilmedi (D-45, D-46)
+- **Binance TR:** imzalama ve okuma uçları canlı bir hesapta doğrulandı. Emir verme, iptal
+  ve kullanıcı akışı henüz canlı denenmedi
 - **BtcTurk:** emir oluşturma ve iptal canlı olarak denenmedi; okuma uçları ve imzalama
   gerçek bir hesapta doğrulandı. Kullanıcıya özel socket akışları henüz yok
 - **CoinTR:** yalnızca herkese açık uçlar sunulur; private uçlar imzalama canlı bir

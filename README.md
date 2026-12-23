@@ -87,8 +87,8 @@ akışlar. Hepsi anahtarsız çalışır ve canlı doğrulandı.
 Üçünün de sunduğu yüzeyler hem native hem SharedApis üzerinden kullanılabilir.
 
 **Henüz yok.** BtcTurk'te kullanıcıya özel WebSocket akışları, Paribu adaptörü. Binance
-TR private uçları yazıldı ancak canlı bir hesapta henüz kabul edilmedi. CoinTR'nin
-private uçları, imzalama gerçek bir hesapta doğrulanana kadar yayımlanmayacak.
+TR'nin imzalaması ve okuma uçları canlı bir hesapta doğrulandı; emir verme, iptal ve
+kullanıcı akışı henüz canlı denenmedi. CoinTR'nin private uçları, imzalama gerçek bir hesapta doğrulanana kadar yayımlanmayacak.
 
 Çekim ve yatırma uçları bilinçli olarak kapsam dışıdır (ADR-007).
 Ayrıntı: [docs/DURUM.md](docs/DURUM.md)
@@ -108,7 +108,7 @@ dotnet add package TRCrypto.CoinTR
 
 `1.0.0` ile genel API'ye söz verildi: kırıcı bir değişiklik yalnızca ana sürümle gelir ve
 her paket yayınlanmadan önce bir önceki sürüme karşı otomatik olarak denetlenir. Binance
-TR'nin private uçları canlı bir hesapta henüz doğrulanmadı; ayrıntı yukarıda.
+TR'de emir verme, iptal ve kullanıcı akışı henüz canlı denenmedi; ayrıntı yukarıda.
 
 NuGet sayfaları: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
 [TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·

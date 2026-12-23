@@ -160,6 +160,10 @@ yayınlanan sürüme çekin. Unutulursa bir sonraki yayın eski bir sürümle ka
 bu sürümde eklenip sonra kaldırılan bir üye fark edilmez. `-rc.N` sürümleri taban
 yapılmaz; taban her zaman kararlı bir sürümdür.
 
+1.0.0 yayınından sonra `src/TRCrypto.BinanceTR/CompatibilitySuppressions.xml` de silinir.
+Dosya yalnızca 1.0'dan önce bilerek yapılan `GetOrdersAsync` ve `GetUserTradesAsync`
+değişikliğini kaydeder (D-54); taban 1.0.0 olunca gerekçesi kalmaz.
+
 Siteyi yeniden üretip commit'leyin.
 
 ---

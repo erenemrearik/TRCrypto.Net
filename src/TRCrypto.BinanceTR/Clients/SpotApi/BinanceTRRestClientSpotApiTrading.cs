@@ -79,15 +79,17 @@ internal class BinanceTRRestClientSpotApiTrading : IBinanceTRRestClientSpotApiTr
     public async Task<HttpResult<BinanceTROrderList>> GetOrdersAsync(
         string symbol,
         OrderSide? side = null,
-        OrderType? type = null,
+        OrderQueryScope scope = OrderQueryScope.All,
         DateTime? startTime = null,
         DateTime? endTime = null,
         long? fromId = null,
+        QueryDirection? direction = null,
         int? limit = null,
         long? receiveWindow = null,
         CancellationToken ct = default)
     {
         ValidateSymbol(symbol);
+        ValidateDirection(fromId, direction);
 
         var request = _definitions.GetOrCreate(
             HttpMethod.Get, _baseClient.BaseAddress, "/open/v1/orders",
@@ -96,10 +98,12 @@ internal class BinanceTRRestClientSpotApiTrading : IBinanceTRRestClientSpotApiTr
         var parameters = new Parameters(BinanceTRExchange.ParameterSettings);
         parameters.Add("symbol", symbol);
         parameters.Add("side", side);
-        parameters.Add("type", type);
+        // Buradaki type emir turu degil listenin kapsamidir (D-54).
+        parameters.Add("type", scope);
         parameters.Add("startTime", startTime, DateTimeSerialization.MillisecondsNumber);
         parameters.Add("endTime", endTime, DateTimeSerialization.MillisecondsNumber);
         parameters.Add("fromId", fromId);
+        parameters.Add("direct", direction);
         parameters.Add("limit", limit);
         parameters.Add("recvWindow", receiveWindow);
 
@@ -135,11 +139,13 @@ internal class BinanceTRRestClientSpotApiTrading : IBinanceTRRestClientSpotApiTr
         DateTime? startTime = null,
         DateTime? endTime = null,
         long? fromId = null,
+        QueryDirection? direction = null,
         int? limit = null,
         long? receiveWindow = null,
         CancellationToken ct = default)
     {
         ValidateSymbol(symbol);
+        ValidateDirection(fromId, direction);
 
         var request = _definitions.GetOrCreate(
             HttpMethod.Get, _baseClient.BaseAddress, "/open/v1/orders/trades",
@@ -151,6 +157,7 @@ internal class BinanceTRRestClientSpotApiTrading : IBinanceTRRestClientSpotApiTr
         parameters.Add("startTime", startTime, DateTimeSerialization.MillisecondsNumber);
         parameters.Add("endTime", endTime, DateTimeSerialization.MillisecondsNumber);
         parameters.Add("fromId", fromId);
+        parameters.Add("direct", direction);
         parameters.Add("limit", limit);
         parameters.Add("recvWindow", receiveWindow);
 
@@ -228,6 +235,17 @@ internal class BinanceTRRestClientSpotApiTrading : IBinanceTRRestClientSpotApiTr
             .SendAsync<BinanceTRPlacedOrder>(request, parameters, ct)
             .ConfigureAwait(false);
     }
+
+    /// <summary>
+    /// Baslangic kimligi verildiginde arama yonunun de verildigini dogrular.
+    /// </summary>
+    /// <remarks>Borsa eksik yonu 1109 (Incorrect Query Direction) ile reddeder.</remarks>
+    private static void ValidateDirection(long? fromId, QueryDirection? direction)
+    {
+        if (fromId != null && direction == null)
+            throw new ArgumentException("fromId verildiginde arama yonu de verilmelidir.", nameof(direction));
+    }
+
     private static void ValidateSymbol(string symbol)
     {
         if (string.IsNullOrWhiteSpace(symbol))
