@@ -1343,10 +1343,10 @@ ${FACTS.release.published ? `<p>
 </p>` : ''}
 ${FACTS.release.prerelease ? `<p>
   <code>--prerelease</code> şu an gerekli: yayındaki tek sürüm
-  <code>${FACTS.release.version}</code>. Ön sürüm olmasının nedeni iki yüzeyin canlı bir
+  <code>${FACTS.release.version}</code>. Ön sürüm olmasının nedeni bazı yüzeylerin canlı bir
   hesapta henüz doğrulanmamış olmasıdır. CoinTR'nin private uçları yayımlanmadı. Binance
-  TR'nin hesap ve emir uçları ise yayında ve paylaşılan yüzeyde de bildiriliyor, yani
-  <code>Discover()</code> onları raporlar; imzaları canlı bir hesapta henüz kabul edilmedi.
+  TR'nin imzalaması ve okuma uçları doğrulandı; emir verme ve iptal ise
+  <code>Discover()</code> çıktısında yer alır ama canlı denenmedi.
 </p>` : ''}
 <p>
   Hedef platformlar: ${FACTS.frameworks.map((f) => `<code>${f}</code>`).join(' · ')}

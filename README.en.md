@@ -93,8 +93,8 @@ works without a key and is verified live.
 All three are usable through the native and the shared surface.
 
 **Not there yet.** User specific WebSocket streams on BtcTurk, and the Paribu adapter.
-Binance TR's private endpoints are written but have not yet been accepted by a live
-account. CoinTR's private endpoints stay unpublished until the signing scheme is verified
+Binance TR's signing and read endpoints are verified against a live account; placing and
+cancelling orders and the user stream are not yet. CoinTR's private endpoints stay unpublished until the signing scheme is verified
 against a real account.
 
 Deposit and withdrawal endpoints are deliberately out of scope (ADR-007).
@@ -114,7 +114,7 @@ dotnet add package TRCrypto.CoinTR    --prerelease
 ```
 
 `--prerelease` is required for now: the version is `0.2.0-preview.1`. It is a prerelease
-because two surfaces have not been verified against a live account yet; see below.
+because some surfaces have not been verified against a live account yet; see below.
 
 NuGet pages: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
 [TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·

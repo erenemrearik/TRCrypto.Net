@@ -134,7 +134,7 @@ internal partial class BinanceTRRestClientSpotApi
         }
 
         var result = await Trading
-            .GetOrdersAsync(request.Symbol.GetSymbol(FormatSymbol), ct: ct)
+            .GetOrdersAsync(request.Symbol.GetSymbol(FormatSymbol), scope: Enums.OrderQueryScope.Open, ct: ct)
             .ConfigureAwait(false);
 
         if (!result.Success)
@@ -165,6 +165,7 @@ internal partial class BinanceTRRestClientSpotApi
 
         var result = await Trading.GetOrdersAsync(
             request.Symbol!.GetSymbol(FormatSymbol),
+            scope: Enums.OrderQueryScope.History,
             startTime: request.StartTime,
             endTime: request.EndTime,
             limit: request.Limit,

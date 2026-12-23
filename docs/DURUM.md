@@ -1,6 +1,6 @@
 # Proje Durumu
 
-> **Son güncelleme:** 12 Aralık 2026
+> **Son güncelleme:** 24 Aralık 2026
 > Bu dosya, projeye ara verip döndüğünüzde ya da yeni biri katıldığında okunacak
 > tek sayfalık özettir. Ayrıntı için ilgili belgelere bakın.
 
@@ -17,8 +17,9 @@ kullanıcı akışı hazır. Dokümante edilmiş 24 uçtan 14'ü uygulandı; kal
 ve yatırma olduğu için kapsam dışı (ADR-007), 3'ü kaldırılmak üzere deprecated edilmiş
 eski kullanıcı akışı uçları, 1'i de borsa boş döndürdüğü için atlandı.
 
-Kalan tek iş, private uçları gerçek bir hesapta çalıştırmak. Anahtar tanınıyor ancak imza
-henüz kabul edilmiyor (D-45, D-46).
+İmzalama ve okuma uçları 24 Aralık 2026'da gerçek bir hesapta doğrulandı. Doğrulama, geçmiş
+emirlerin listede sessizce eksik kaldığını da buldu; düzeltildi (D-54). Emir verme, iptal
+ve kullanıcı akışı henüz canlı denenmedi.
 
 **CoinTR'nin herkese açık yüzeyi tamamlandı.** Altı REST ucu, üç WebSocket kanalı ve
 paylaşılan okuma yüzeyi canlı doğrulandı. Private uçlar, imzalama gerçek bir hesapta
@@ -205,7 +206,7 @@ Bu borsanın diğerlerinden dört farkı var:
 | `docs/credentials/binance-tr.md` | Binance TR'de anahtar alma; imzalama şemasının BtcTurk'ten farkları |
 | `docs/credentials/cointr.md` | CoinTR'de anahtar alma; üç parçalı kimlik bilgisi ve dört borsanın imza karşılaştırması |
 | `docs/vendor/` | Üç borsanın resmi kaynaklı uç envanteri, istek limitleri, kline ve işlem geçmişi |
-| `docs/spec/` | Orijinal spesifikasyon + doğrulama ekleri (D-1…D-53) |
+| `docs/spec/` | Orijinal spesifikasyon + doğrulama ekleri (D-1…D-54) |
 
 ---
 
@@ -216,7 +217,7 @@ Bu borsanın diğerlerinden dört farkı var:
 | **Kullanıcıya özel socket akışları** | Giriş çalışıyor, ama mesaj gövdeleri (423/441/451/452/453) hesapta **hareket olmadan gelmiyor** ve hiçbir yerde belgelenmemiş. Modelleri yazmak için gerçek emir hareketi gerekiyor |
 | **`tax` alanının shared karşılığı** | BtcTurk işlem başına vergi bildiriyor; `SharedUserTrade` bunu temsil edemiyor. Native modelde korunur, shared yüzeyde yalnızca komisyon aktarılır |
 | **Emir uçlarının canlı doğrulaması** | Gerçek emir vermeyi gerektirir; bilinçli olarak ertelendi. İmzalama ve okuma uçları canlı doğrulandı |
-| **Binance TR: private uçların canlı doğrulaması** | Anahtar bağlandı ve **borsa tarafından tanındığı doğrulandı**: dönen kod `3702`, `3701` değil. İmzalı istek henüz kabul edilmiyor; sekiz farklı şema denendi ve hepsi aynı kodu aldı. Kalan en olası neden, secret ile anahtarın aynı çiftten gelmemesidir (D-45, D-46) |
+| **Binance TR: emir verme, iptal ve kullanıcı akışı** | Kod hazır, canlı denenmedi; gerçek emir vermeyi gerektirir. İmzalama ve okuma uçları doğrulandı |
 | **Binance TR: REST ticker** | Borsa anahtarsız REST ticker sunmuyor; **socket üzerinden çalışıyor** |
 | **Paribu adaptörü** | Uç envanteri çıkarıldı, kod yazılmadı. Borsanın resmi API'si var; public ticker ve emir defteri canlı doğrulandı |
 | **BtcTurk: kullanıcıya özel socket akışları** | Giriş çalışıyor ama mesaj gövdeleri hesapta hareket olmadan gelmiyor. Binance TR'de bu boşluk kapandı |
@@ -227,12 +228,12 @@ Bu borsanın diğerlerinden dört farkı var:
 
 ## Doğrulama durumu
 
-Son çalıştırma (12 Aralık 2026, CryptoExchange.Net 13.7.0):
+Son çalıştırma (24 Aralık 2026, CryptoExchange.Net 13.7.0):
 
 ```
 dotnet build -c Release   →  0 uyari, 0 error, 5 TFM
-dotnet test  -c Release   →  296/296 birim · canli: Binance TR 10 gecti, kimlik
-                             isteyen 11 test anahtar tanimli olmadigi icin atlandi
+dotnet test  -c Release   →  302/302 birim · canli: Binance TR 16 gecti; BtcTurk'un
+                             kimlik isteyen 8 testi bu kosuda calistirilmadi
                              birim testler her PR'da, canli testler haftalik iste
 dotnet pack  -c Release   →  .nupkg + .snupkg
 canlı API                 →  BtcTurk, Binance TR ve CoinTR; native == shared
@@ -311,8 +312,9 @@ Yayın sonrası doğrulama depoya bakmayan ayrı bir projeyle yapıldı: üç pa
 nuget.org'dan kurulup aynı `SharedSymbol` ile üç borsadan emir defteri okundu.
 
 Ön sürüm olmasının nedeni, iki yüzeyin canlı bir hesapta doğrulanmamış olmasıdır:
-Binance TR private uçları ve CoinTR imzalaması. İkisi de paylaşılan yüzeyde
-bildirilmiyor, dolayısıyla `Discover()` yalnızca kanıtlanmış olanı raporlar.
+Binance TR private uçları ve CoinTR imzalaması. Binance TR'nin imzalaması ve okuma uçları
+sonradan doğrulandı; emir verme ve iptal paylaşılan yüzeyde bildiriliyor ama canlı
+denenmedi. CoinTR'nin private uçları bildirilmiyor.
 
 ---
 
@@ -403,11 +405,11 @@ xunit.runner.visualstudio 4.0.2.
 
 ## Sonraki adım
 
-**1. Binance TR private uçlarının canlı doğrulaması**
+**1. 1.0.0 yayını**
 
-Anahtar bağlandı ve tanındığı doğrulandı. İmza henüz kabul edilmiyor; anahtar ile
-secret'ın aynı çiftten geldiği teyit edilip tekrar denenecek. Kabul edildiğinde hesap ve
-emir uçları gerçek yanıtlarla doğrulanır.
+Binance TR okuma uçları doğrulandı. `release/1.0.0` dalı `GetOrdersAsync` değişikliğiyle
+güncellenip yayınlanır; bu değişiklik ön sürüme göre kırıcıdır ve 1.0 öncesinde yapılması
+bilinçli bir karardır.
 
 **2. Paribu adaptörü (M6)**
 
@@ -440,7 +442,7 @@ gündeme gelir.
 | Sıra | Platform | Durum |
 |---|---|---|
 | 1 | BtcTurk | ✅ Tamamlandı |
-| 2 | Binance TR | ✅ Tamamlandı; canlı hesap doğrulaması bekliyor |
+| 2 | Binance TR | ✅ Tamamlandı; okuma uçları canlı doğrulandı, emir verme denenmedi |
 | 3 | CoinTR | ✅ Herkese açık yüzey tamamlandı; private uçlar imza doğrulamasını bekliyor |
 | 4 | Paribu | Uç envanteri çıkarıldı |
 
@@ -484,13 +486,16 @@ Hazır olduğunda iki yol var:
 
 Binance TR, Türkiye dışından gelen isteklere JSON yerine `/not-support` sayfasını
 döndürüyor. GitHub'ın barındırdığı runner'lar yurt dışında olduğu için haftalık "Canli API"
-işi 21 Eylül 2026'dan 29 Kasım 2026'ya kadar her hafta bu yüzden kırmızı kaldı ve fark
-edilmedi. Sürekli kırmızı olan bir iş, gerçek bir değişikliği de görünmez kılar.
+işi bu yüzden kırmızı kaldı ve fark edilmedi: 14 Eylül ile 19 Ekim 2026 arasındaki altı
+çalışmanın altısı da başarısız. Sürekli kırmızı olan bir iş, gerçek bir değişikliği de görünmez kılar.
 
 Binance TR'nin ağa çıkan canlı testleri artık bu sayfayı tanıyınca **gerekçesiyle
 atlanıyor** (`RegionAccess`). Tanıyıcı bilerek dar tutuldu: yalnızca `/not-support` içeren
 HTML engel sayılır; zaman aşımı, 5xx ya da başka bir gövde testi eskisi gibi kırar.
 `RegionAccessTests` bunu sabitler. Lokalde, Türkiye'den çalıştırıldığında testler atlanmaz.
+
+İş 19 Ekim'den beri **hiç çalışmadı**; GitHub'da etkin görünüyor ve nedeni bilinmiyor.
+Bu yüzden atlama davranışı runner üzerinde henüz görülmedi.
 
 Sonuç olarak haftalık iş Binance TR'yi fiilen denetlemiyor. Kalıcı çözüm, işi Türkiye'de
 çalışan bir self-hosted runner'a taşımaktır; o zamana kadar Binance TR canlı testleri her

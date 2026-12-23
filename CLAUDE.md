@@ -23,8 +23,8 @@ Yalnızca resmi dokümantasyondan ya da canlı denemeden doğrulanmış uçlar y
 Doğrulanamayan bir uç, tahmin edilerek yazılmak yerine `docs/vendor/` altında
 "dondurulmamış" olarak işaretlenir.
 
-Borsaların dokümantasyonu eksik ve zaman zaman yanlıştır. Şimdiye kadar 53 sapma tespit
-edildi ve `docs/spec/` ekinde D-1 ile D-53 arasında numaralanarak belgelendi. Bir davranışı
+Borsaların dokümantasyonu eksik ve zaman zaman yanlıştır. Şimdiye kadar 54 sapma tespit
+edildi ve `docs/spec/` ekinde D-1 ile D-54 arasında numaralanarak belgelendi. Bir davranışı
 doğrulamadan koda yazmak, bu listenin uzamasına değil, sessiz hatalara yol açar.
 
 ### 2. Sessiz başarısızlıklar en tehlikelisidir
@@ -53,6 +53,9 @@ Bu borsalarda en sık karşılaşılan sorun, hata dönmeyen ama yanlış çalı
   vermeden kesilir (D-53). 13.6'dan beri `GetSupportedDepth` bildirilen derinliğe güvenir;
   bildirilen derinlik listesi boş kalırsa istisna fırlatır. 13.7.0 göçünde derleme ve
   testlerin tamamı yeşilken bunu yeni API'nin kaynağını okumak buldu.
+- Binance TR emir listesi `type` gönderilmezse geçmiş emirleri hata vermeden dışarıda
+  bırakır (D-54). İstekteki `type` emir türü değil kapsamdır. Yanıt çözümleme testleri
+  bunu göremez; gönderilen isteği de denetlemek gerekir.
 
 Böyle bir davranış bulunduğunda testle sabitlenir ve testin gerçekten yakaladığı,
 düzeltme geri alınarak kanıtlanır.
@@ -130,7 +133,7 @@ examples/TRCrypto.Examples.Dashboard/  Uc borsali canli piyasa panosu
 docs/DURUM.md                  Nerede kaldık, ne kaldı
 docs/credentials/              Borsa başına API anahtarı rehberi
 docs/vendor/                   Doğrulanmış uç envanteri
-docs/spec/                     Teknik spesifikasyon ve D-1..D-53 doğrulama ekleri
+docs/spec/                     Teknik spesifikasyon ve D-1..D-54 doğrulama ekleri
 docs/index.html                Üretilen dokümantasyon sitesi
 tools/lib/facts.mjs            Depodan türetilen sayılar; site ve denetim buradan okur
 tools/site/                    Siteyi üreten betikler
@@ -290,9 +293,9 @@ kullanıcı akışı. Dokümante edilmiş 24 uçtan 14'ü uygulandı. Kalan 10'u
 yatırma (ADR-007), 3'ü kaldırılmak üzere deprecated edilmiş eski kullanıcı akışı uçları,
 1'i borsanın boş döndürdüğü işlem ucu.
 
-Private uçlar canlı bir hesapta henüz kabul edilmedi. Anahtar tanınıyor (`3702`, `3701`
-değil) ancak imza eşleşmiyor; en olası neden secret'ın anahtarla aynı çiftten gelmemesi
-(D-45, D-46).
+İmzalama ve okuma uçları (hesap, emir sorgulama, işlem geçmişi) 24 Aralık 2026'da canlı bir
+hesapta doğrulandı. Önceki `3702` reddinin nedeni şema değil anahtar çiftiydi (D-46). Emir
+verme, iptal ve kullanıcı akışı canlı denenmedi.
 
 **CoinTR** herkese açık yüzeyi tamamlandı: altı REST ucu, üç WebSocket kanalı ve
 paylaşılan okuma yüzeyi, hepsi canlı doğrulandı. Private uçlar yayımlanmadı; resmi

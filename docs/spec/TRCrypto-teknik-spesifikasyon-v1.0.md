@@ -1358,6 +1358,9 @@ bırakıldı. Canlı kabul, aynı çiftten gelen bir anahtar ve secret ile tekra
 `AuthenticationProbeTests` içindeki `Anahtar_borsa_tarafindan_taniniyor` testi anahtar
 tarafını ayrı ölçer ve şu an **geçiyor.**
 
+**Güncelleme (24 Aralık 2026):** birlikte üretilmiş yeni bir anahtar ve secret ile aynı şema
+ilk denemede kabul edildi (`code=0`). Şema baştan doğruydu.
+
 ---
 
 ## E.12 CoinTR Bulguları
@@ -1602,3 +1605,33 @@ kullanıcı 100 alıyor ve fark etmiyordu: yanıt başarılıydı, yalnızca eks
 yüzey artık REST için üst sınırı 100, akış için sabit `[100]` kademe ve tam derinlik yok
 olarak bildirir; 100'ün üzerindeki istek ağa çıkmadan reddedilir. Native uç değeri olduğu
 gibi iletir.
+
+---
+
+## E.15 Binance TR Emir Listesi
+
+### D-54. `type` gönderilmezse geçmiş emirler sessizce eksik kalır
+
+`GET /open/v1/orders` resmi dokümantasyonda "tüm emirler; açık, iptal edilmiş ya da
+gerçekleşmiş" diye tanımlanır ve `type` zorunlu değildir. Canlı ölçüm (24 Aralık 2026,
+75 gün önce gerçekleşmiş bir limit emri olan hesap):
+
+| `type` | Dokümandaki anlamı | Gerçekleşmiş emir döndü mü |
+|---|---|---|
+| gönderilmedi | belirtilmemiş | **Hayır**, `code=0` ve boş liste |
+| `1` | açık | Hayır |
+| `2` | geçmiş | Evet |
+| `-1` | tümü | Evet |
+
+Tarih aralığı vermek ya da `limit` artırmak sonucu değiştirmez; belirleyici olan yalnızca
+`type`'tır.
+
+Bunun üzerine kütüphanenin kendi hatası biniyordu ve o borsanın değil bizimdi: dokümanda
+kapsam olarak tanımlanan `type`, native uçta emir türü (`OrderType`) olarak sunulmuştu.
+Limit emirleri isteyen kod açık emirleri alıyordu. Paylaşılan kapalı emir sorgusu ise
+parametreyi hiç göndermediği için her zaman boş dönüyordu.
+
+Birim testleri bunu göremedi, çünkü sabit bir yanıtın çözümlenmesini denetliyorlardı,
+gönderilen isteği değil. Hatayı, işlem geçmişinde kaydı olan bir emrin listede bulunmaması
+gösterdi. `OrderQueryRequestTests` artık isteğin kendisini, `PrivateReadTests` ise canlı
+hesapta her işlemin emrinin listede olduğunu denetler.
