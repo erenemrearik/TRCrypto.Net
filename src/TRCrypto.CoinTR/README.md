@@ -14,14 +14,15 @@ CoinTR REST ve WebSocket API'leri için .NET client kütüphanesi.
 ## Kurulum
 
 ```bash
-dotnet add package TRCrypto.CoinTR --prerelease
+dotnet add package TRCrypto.CoinTR
 ```
 
 Paket sayfası: <https://www.nuget.org/packages/TRCrypto.CoinTR>
 
 > [!NOTE]
-> Şu an yalnızca ön sürüm yayında (`0.2.0-preview.1`), bu yüzden `--prerelease`
-> gereklidir.
+> `1.0.0` ile genel API'ye söz verildi: kırıcı bir değişiklik yalnızca ana sürümle gelir.
+> Bu paket yalnızca herkese açık uçları sunar; private uçlar imzalama canlı bir hesapta
+> doğrulanınca eklenecek.
 
 Hedef platformlar: `net8.0` · `net9.0` · `net10.0` · `netstandard2.0` · `netstandard2.1`
 

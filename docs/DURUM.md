@@ -28,15 +28,16 @@ denenene kadar yayımlanmayacak.
 Piyasa panosu artık üç borsayı yan yana gösteriyor ve üçü de tek bir
 `ITickerSocketClient` ile dinleniyor.
 
-**Üç paket de NuGet'te**, `0.2.0-preview.1` sürümüyle. Kurulum ve yayın hattının nasıl
-çalıştığı aşağıda.
+**Üç paket de NuGet'te, ilk kararlı sürüm `1.0.0` ile.** Genel API'ye söz verildi ve her
+paket yayından önce bir önceki sürüme karşı otomatik olarak denetleniyor. Kurulum ve yayın
+hattının nasıl çalıştığı aşağıda.
 
 **CryptoExchange.Net 13.1.0'a geçildi.** Paylaşılan istemciler 13 ile gelen ince taneli
 (V2) arayüzleri de uyguluyor; V1 arayüzleri değişmeden duruyor. Göç sırasında birim
 testlerinin göremediği bir hata canlı çalıştırmada yakalandı ve sabitlendi; ayrıntı
 aşağıda ve `docs/spec/` ekinde E.13. Geçiş `0.2.0-preview.1` ile yayınlandı.
 
-**CryptoExchange.Net 13.7.0'a yükseltildi (henüz yayınlanmadı).** 13.4.0'dan sonraki üç
+**CryptoExchange.Net 13.7.0'a yükseltildi; `1.0.0` ile yayınlandı.** 13.4.0'dan sonraki üç
 sürüm emir defteri derinliğini paylaşılan API'ye taşıdı. Göç sırasında BtcTurk'ün
 derinlik tanımının yeni API'de istisna fırlattığı ve borsanın 100 kademenin üzerini
 sessizce kestiği bulundu (D-53); ikisi de testle sabitlendi. Derleme, 296 birim testi ve
@@ -285,16 +286,21 @@ yanıtında dokümante edilmemiş `side` alanı.
 
 | Sürüm | Tarih | Ne getirdi |
 |---|---|---|
+| `1.0.0` | 24 Aralık 2026 | İlk kararlı sürüm, API sözü, CryptoExchange.Net 13.7.0 |
 | `0.2.0-preview.1` | 6 Ekim 2026 | CryptoExchange.Net 13.1.0, `SharedApi` (V2) |
 | `0.1.0-preview.1` | 8 Eylül 2026 | İlk yayın: BtcTurk, Binance TR, CoinTR |
 
 Üç paket de nuget.org'da:
 
 ```bash
-dotnet add package TRCrypto.BtcTurk   --prerelease
-dotnet add package TRCrypto.BinanceTR --prerelease
-dotnet add package TRCrypto.CoinTR    --prerelease
+dotnet add package TRCrypto.BtcTurk
+dotnet add package TRCrypto.BinanceTR
+dotnet add package TRCrypto.CoinTR
 ```
+
+Paket sayfaları: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
+[TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·
+[TRCrypto.CoinTR](https://www.nuget.org/packages/TRCrypto.CoinTR)
 
 Yayın **Trusted Publishing (OIDC)** ile yapılır. Depoda kalıcı bir API anahtarı
 saklanmaz: GitHub kısa ömürlü bir kimlik belgesi üretir, NuGet bunu kayıtlı politikayla
@@ -311,10 +317,17 @@ Yeni bir sürümü adım adım çıkarmak için: [YAYIN.md](YAYIN.md)
 Yayın sonrası doğrulama depoya bakmayan ayrı bir projeyle yapıldı: üç paket
 nuget.org'dan kurulup aynı `SharedSymbol` ile üç borsadan emir defteri okundu.
 
-Ön sürüm olmasının nedeni, iki yüzeyin canlı bir hesapta doğrulanmamış olmasıdır:
-Binance TR private uçları ve CoinTR imzalaması. Binance TR'nin imzalaması ve okuma uçları
-sonradan doğrulandı; emir verme ve iptal paylaşılan yüzeyde bildiriliyor ama canlı
-denenmedi. CoinTR'nin private uçları bildirilmiyor.
+**1.0.0'da canlı doğrulanmamış iki yüzey var.** İkisi farklı ele alınır:
+
+| Yüzey | Durum | Paylaşılan yüzeyde |
+|---|---|---|
+| CoinTR private uçları | Yayımlanmadı | Bildirilmez; `Discover()` yalnızca herkese açık işlemleri raporlar |
+| Binance TR emir verme, iptal ve kullanıcı akışı | Yayında, canlı denenmedi. İmzalama ve okuma uçları doğrulandı | **Bildirilir**: `ISpotOrderRestClient`, `IBalanceSocketClient`, `ISpotOrderSocketClient` |
+
+Önceki sürüm notları "doğrulanmayan hiçbir şey paylaşılan yüzeyde bildirilmiyor" diyordu.
+Bu CoinTR için doğrudur, Binance TR için değildir: `Discover()` Binance TR'nin emir
+verme ve iptal işlemlerini de raporlar. Bunlar canlı denenene kadar 1.0.0 belgelerinde
+açıkça "denenmedi" olarak geçer.
 
 ---
 
@@ -367,6 +380,22 @@ Aynı dalda test ve örnek bağımlılıkları da güncellendi: Microsoft.NET.Te
 xunit.runner.visualstudio 4.0.1, coverlet.collector 10.1.1, Xunit.SkippableFact 1.5.85.
 `xunit` 2.9.3'te kaldı; v3'e geçiş ayrı bir iştir.
 
+### System.Text.Json güvenlik danışması (10 Aralık 2026)
+
+GHSA-jhxf-6qff-p2jg (CVE-2026-128145, hizmet reddi) System.Text.Json 10.0.0 ile 10.0.15
+arasını ve 11.0.0'ı kapsıyor. Paket CryptoExchange.Net üzerinden geçişli geldiği için depoda
+hiçbir şey değişmeden restore her projede `NU1903` ile durdu; `main` ve açık PR'lar aynı gün
+kırmızıya döndü. Bu, `NU1902` olayından sonra ikinci örnek.
+
+Önce bağımlılığa gerçekten ihtiyaç olup olmadığına bakıldı: System.Text.Json
+CryptoExchange.Net'in çalışması için zorunlu, kaldırılamaz. Bu yüzden yükseltme yapıldı.
+`Directory.Packages.props` içindeki iki koşullu gruba yamalı sürüm eklendi: net8.0/net9.0
+için 10.0.16, net10.0/netstandard2.x için 11.0.1. Geçişli sabitleme açık olduğundan
+sabitleme yayınlanan paketlere de doğrudan bağımlılık olarak yansır; bu paketleri kuran
+bir uygulama açıklı sürümü kendiliğinden almaz. Denetim susturulmadı.
+Üç gün sonra CryptoExchange.Net 13.7.0 aynı sürümlere kendisi geçti; sabitleme yine de
+duruyor, çünkü bir sonraki danışmada ilk müdahale noktası orası.
+
 ### 13.7.0 yükseltmesi
 
 13.4.0'dan 13.7.0'a geçiş `compat/cryptoexchange-13.7.0` dalında yapıldı. Sürüm notlarında
@@ -405,11 +434,10 @@ xunit.runner.visualstudio 4.0.2.
 
 ## Sonraki adım
 
-**1. 1.0.0 yayını**
+**1. 1.0.0 sonrası temizlik**
 
-Binance TR okuma uçları doğrulandı. `release/1.0.0` dalı `GetOrdersAsync` değişikliğiyle
-güncellenip yayınlanır; bu değişiklik ön sürüme göre kırıcıdır ve 1.0 öncesinde yapılması
-bilinçli bir karardır.
+Paket doğrulama tabanı 1.0.0'a çekilir ve Binance TR'nin istisna dosyası silinir. Adımlar:
+[YAYIN.md](YAYIN.md).
 
 **2. Paribu adaptörü (M6)**
 

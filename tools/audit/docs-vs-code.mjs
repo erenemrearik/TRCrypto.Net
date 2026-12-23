@@ -207,6 +207,13 @@ if (facts.release.published) {
         note('Surum', `${file} ${found} diyor, yayinlanan surum ${facts.release.version}`);
       }
     }
+
+    // Stabil surumde kurulum komutu --prerelease tasimamalidir. Kalirsa komut calisir ve
+    // hata vermez, ama kullaniciyi ileride cikacak ilk on surume sessizce tasir; stabil
+    // yayinla birlikte gozden kacmasi en kolay satir budur.
+    if (!facts.release.prerelease && /--prerelease\b/.test(read(file))) {
+      note('Surum', `${file} hala --prerelease diyor, yayinlanan surum ${facts.release.version} stabil`);
+    }
   }
 }
 
