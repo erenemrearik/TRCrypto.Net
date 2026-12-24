@@ -1,8 +1,12 @@
 using System.Collections.Concurrent;
-using System.Net;
-using System.Net.Sockets;
 using System.Net.WebSockets;
 using System.Text;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Connections;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using TRCrypto.Bitlo.Clients;
 
 namespace TRCrypto.Bitlo.UnitTests;
@@ -11,12 +15,15 @@ namespace TRCrypto.Bitlo.UnitTests;
 /// <remarks>
 /// Canlida olculen iki sessiz davranisi uygular: oturum acilmadan gelen abonelik yok sayilir ve
 /// hicbir abonelik onaylanmaz. Yeniden baglanma, borsayi rahatsiz etmeden yalnizca boyle denenir.
+/// <c>HttpListener</c> kullanilmaz: Linux'ta WebSocket'i <c>Abort</c> etmek TCP baglantisini
+/// kapatmaz ve istemci kopmayi hic gormez.
 /// </remarks>
 internal sealed class FakeStompServer : IDisposable
 {
-    private readonly HttpListener _listener = new();
-    private readonly int _port = FreePort();
+    private readonly WebApplication _app;
+    private readonly string _host;
     private volatile WebSocket? _socket;
+    private volatile HttpContext? _socketContext;
 
     /// <summary>Emir defteri istegine donecek govde.</summary>
     public string OrderBook { get; set; } = Book(100);
@@ -30,16 +37,21 @@ internal sealed class FakeStompServer : IDisposable
 
     public FakeStompServer()
     {
-        _listener.Prefixes.Add($"http://localhost:{_port}/");
-        _listener.Start();
-        _ = AcceptAsync();
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.Logging.ClearProviders();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        _app = builder.Build();
+        _app.UseWebSockets();
+        _app.Run(ServeAsync);
+        _app.Start();
+        _host = new Uri(_app.Urls.Single()).Authority;
     }
 
     public BitloSocketClient CreateClient()
         => new(o =>
         {
             o.Environment = BitloEnvironment.CreateCustom(
-                "test", $"http://localhost:{_port}", $"http://localhost:{_port}", $"ws://localhost:{_port}/ws");
+                "test", $"http://{_host}", $"http://{_host}", $"ws://{_host}/ws");
             o.ReconnectInterval = TimeSpan.FromMilliseconds(100);
         });
 
@@ -54,36 +66,23 @@ internal sealed class FakeStompServer : IDisposable
         => WriteAsync($"MESSAGE\ndestination:{destination}\ncontent-type:application/json\nsubscription:0\n\n{body}\0");
 
     /// <summary>Baglantiyi el sikismadan koparir.</summary>
-    public void Drop() => _socket!.Abort();
+    public void Drop() => _socketContext!.Abort();
 
-    public void Dispose() => _listener.Close();
+    public void Dispose() => ((IDisposable)_app).Dispose();
 
-    private async Task AcceptAsync()
+    private async Task ServeAsync(HttpContext context)
     {
-        try
+        if (context.WebSockets.IsWebSocketRequest)
         {
-            while (true)
-            {
-                var context = await _listener.GetContextAsync();
-                if (context.Request.IsWebSocketRequest)
-                {
-                    var socket = (await context.AcceptWebSocketAsync(null)).WebSocket;
-                    _socket = socket;
-                    _ = ReceiveAsync(socket);
-                    continue;
-                }
+            var socket = await context.WebSockets.AcceptWebSocketAsync();
+            _socketContext = context;
+            _socket = socket;
+            await ReceiveAsync(socket);
+            return;
+        }
 
-                Interlocked.Increment(ref SnapshotRequests);
-                var body = Encoding.UTF8.GetBytes(OrderBook);
-                context.Response.ContentLength64 = body.Length;
-                await context.Response.OutputStream.WriteAsync(body);
-                context.Response.Close();
-            }
-        }
-        catch (Exception exception) when (exception is HttpListenerException or ObjectDisposedException)
-        {
-            // Sunucu kapatildi.
-        }
+        Interlocked.Increment(ref SnapshotRequests);
+        await context.Response.WriteAsync(OrderBook);
     }
 
     private async Task ReceiveAsync(WebSocket socket)
@@ -110,7 +109,7 @@ internal sealed class FakeStompServer : IDisposable
                 }
             }
         }
-        catch (Exception exception) when (exception is WebSocketException or ObjectDisposedException or HttpListenerException)
+        catch (Exception exception) when (exception is WebSocketException or ConnectionAbortedException or OperationCanceledException)
         {
             // Baglanti koptu.
         }
@@ -119,11 +118,4 @@ internal sealed class FakeStompServer : IDisposable
     private Task WriteAsync(string frame)
         => _socket!.SendAsync(
             Encoding.UTF8.GetBytes(frame), WebSocketMessageType.Text, true, CancellationToken.None);
-
-    private static int FreePort()
-    {
-        using var listener = new TcpListener(IPAddress.Loopback, 0);
-        listener.Start();
-        return ((IPEndPoint)listener.LocalEndpoint).Port;
-    }
 }
