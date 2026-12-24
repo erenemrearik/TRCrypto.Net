@@ -14,7 +14,7 @@
 
 **Türkçe** · [English](README.en.md)
 
-[JKorf/CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) 13.7.0 üzerine kuruludur.
+[JKorf/CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) 13.10.0 üzerine kuruludur.
 
 </div>
 

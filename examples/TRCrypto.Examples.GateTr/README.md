@@ -94,7 +94,7 @@ Türkiye'den yanıt verir.
 | İki kütüphanenin birlikte kurulması | Çalıştı; net8.0 ve net10.0'da denendi |
 | Hesap ve emir uçları | **Denenmedi**; Gate TR anahtarı gerektirir |
 
-- **CryptoExchange.Net sürümü yükselir.** TRCrypto 13.7.0 ile derlenir, `GateIo.Net` 4.14.0 ise
+- **CryptoExchange.Net sürümü yükselir.** TRCrypto 1.0.1, 13.7.0 ile derlenmiştir; `GateIo.Net` 4.14.0 ise
   13.10.0 ister; NuGet ikisi için yeni olanı kurar. TRCrypto'nun birim testleri bu sürümle de
   geçti. Sürümü projenizde kendiniz sabitliyorsanız 13.10.0'a yükseltin, yoksa restore
   `NU1605` ile durur.

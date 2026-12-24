@@ -81,7 +81,7 @@ Binance TR yalnızca Türkiye'den yanıt verir.
 | İki kütüphanenin birlikte kurulması | Çalıştı; net8.0 ve net10.0'da denendi |
 | Hesap ve emir uçları | **Denenmedi**; OKX TR anahtarı gerektirir |
 
-- **CryptoExchange.Net sürümü yükselir.** TRCrypto 13.7.0 ile derlenir, `JK.OKX.Net` 5.12.0 ise
+- **CryptoExchange.Net sürümü yükselir.** TRCrypto 1.0.1, 13.7.0 ile derlenmiştir; `JK.OKX.Net` 5.12.0 ise
   13.9.0 ister; NuGet ikisi için yeni olanı kurar. TRCrypto'nun birim testleri bu sürümle de
   geçti. Sürümü projenizde kendiniz sabitliyorsanız 13.9.0'a yükseltin, yoksa restore
   `NU1605` ile durur.
