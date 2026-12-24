@@ -23,6 +23,21 @@ Temel kütüphane CryptoExchange.Net 13.7.0. Bitexen ve ICRYPEX şimdilik kapsam
 
 ---
 
+## Adaptör yazılmayan borsalar
+
+24 Aralık 2026'da herkese açık uçlarına bakıldı. Karar değişirse önce bu tablo yeniden ölçülür.
+
+| Borsa | Bulgu | Karar |
+|---|---|---|
+| OKX TR | Global OKX ile aynı API; `JK.OKX.Net` ile çalıştı | Adaptör yerine [rehber ve örnek](../examples/TRCrypto.Examples.OkxTr/README.md) |
+| Bybit TR | `Bybit.Net` içinde Türkiye ortamı var; adres TLS hatası verdi, çalıştığı görülmedi | Adaptör gerekmez |
+| Gate TR | 437 TRY paritesi; uç yolları global Gate ile aynı biçimde. Hazır paketle denenmedi | Önce `GateIo.Net` denenir |
+| KuCoin TR | Tek TRY paritesi, 24 saatlik hacmi sıfır | Yazılmaz |
+| Bitexen | Ticker ucunda tek parite (USDT-TRY) | Yazılmaz |
+| ICRYPEX | Kendi API'si var, TRY paritesi yok; belgesi 2023'ten beri güncellenmedi | Yazılmaz |
+
+---
+
 ## Neler canlı doğrulandı
 
 "Tamamlandı" ile "canlı denendi" aynı şey değildir. Ayrım aşağıdadır.
