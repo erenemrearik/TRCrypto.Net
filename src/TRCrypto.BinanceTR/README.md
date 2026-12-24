@@ -58,8 +58,9 @@ Yanıtlarda base/quote ayrı alanlarda gelir; sembol adını ayrıştırmanız g
 ## Bilinmesi gereken sınırlar
 
 > [!WARNING]
-> **Ticker verisi anahtarsız alınamıyor.** Global Binance'te herkese açık olan
-> `/api/v3/*` uçları burada API anahtarı ister. Bu nedenle bu sürümde ticker desteği yok.
+> **REST ticker yoktur.** Global Binance'te herkese açık olan
+> `/api/v3/*` uçları burada API anahtarı ister. Fiyat takibi için `SubscribeToTickerUpdatesAsync`
+> akışını kullanın; anahtar istemez.
 
 Ayrıca borsanın `market/trades` ve `market/klines` uçları şu an **başarılı görünüp boş
 liste** döndürüyor (denenen tüm paritelerde). İşlem verisi için toplu işlemler ucu,

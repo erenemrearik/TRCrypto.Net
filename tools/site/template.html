@@ -1320,9 +1320,13 @@ foreach (var borsa in borsalar)
     <div class="card-title">API anahtarı bağlama</div>
     <div class="card-desc">En az yetki, IP kısıtlaması ve anahtarı sızdırmadan saklama.</div>
   </a>
+  <a class="card" href="#/mimari">
+    <div class="card-title">Mimari ve borsa farkları</div>
+    <div class="card-desc">Hata vermeden yanlış çalışan davranışlar ve tasarım kararları.</div>
+  </a>
   <a class="card" href="#/spesifikasyon">
     <div class="card-title">Teknik spesifikasyon</div>
-    <div class="card-desc">Mimari kararlar ve canlı doğrulamayla bulunan ${FACTS.deviations} sapma.</div>
+    <div class="card-desc">Başlangıç tasarımı ve canlı doğrulamayla bulunan ${FACTS.deviations} sapma.</div>
   </a>
   <a class="card" href="#/katki">
     <div class="card-title">Katkı rehberi</div>
@@ -1429,7 +1433,7 @@ function showPage(id, anchor) {
   if (id === 'giris') {
     docEl.innerHTML = homePage() + footer(id);
     buildToc([
-      { id: 'tez', text: 'Aynı kod, iki borsa', level: 2 },
+      { id: 'tez', text: 'Aynı kod, üç borsa', level: 2 },
       { id: 'paketler', text: 'Paketler', level: 2 },
       { id: 'nereden', text: 'Nereden başlamalı', level: 2 },
       { id: 'kurulum', text: 'Kurulum', level: 2 },

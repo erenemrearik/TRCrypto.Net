@@ -18,87 +18,44 @@
 
 </div>
 
-> [!IMPORTANT]
-> **Bu proje resmi değildir.** Bağımsız bir çalışmadır; BtcTurk, Binance TR, Paribu,
-> CoinTR veya JKorf ile resmi bir bağlantısı yoktur. Borsaların API'lerinde yapacağı
-> değişikliklerden veya hizmet kesintilerinden sorumlu değildir.
-
----
-
-## Neden?
-
-Türkiye borsalarının API yüzeyleri, kimlik doğrulama şemaları, sembol formatları ve
-WebSocket protokolleri birbirinden farklıdır. Her geliştirici HttpClient, HMAC imzalama,
-yeniden bağlanma ve model eşleme kodunu yeniden yazmak zorunda kalır.
-
-TRCrypto her borsa için **iki yüzey** sunar:
+Türkiye'deki borsaların API'leri birbirine benzemez: imzalama şemaları, sembol biçimleri,
+yanıt zarfları ve WebSocket protokolleri farklıdır. TRCrypto.Net bu farkları kapatır. Her
+borsa bağımsız bir pakettir ve iki yüzey sunar:
 
 | Yüzey | Ne işe yarar |
 |---|---|
-| **Native API** | Borsanın tüm özelliklerine ve özgün alanlarına erişim |
-| **Shared API** | `CryptoExchange.Net.SharedApis` ile borsadan bağımsız kod |
+| **Native** | Borsanın kendi uçları, alanları ve sembol biçimi |
+| **Shared** | `CryptoExchange.Net.SharedApis` ile, aynı kodu her borsada çalıştırmak |
+
+> [!IMPORTANT]
+> **Bu proje resmi değildir.** BtcTurk, Binance TR, CoinTR, Paribu ya da JKorf ile bir
+> bağlantısı yoktur; borsaların API değişikliklerinden ve kesintilerinden sorumlu değildir.
 
 ---
 
-## Durum
+## Desteklenen borsalar
 
-<table>
-<tr><th>Paket</th><th>Kapsam</th><th>Durum</th><th>NuGet</th></tr>
-<tr>
-  <td><code>TRCrypto.BtcTurk</code></td>
-  <td>Piyasa verisi · mum · hesap · emirler · WebSocket · SharedApis</td>
-  <td><img src="https://img.shields.io/badge/tamamland%C4%B1-1B6340?style=flat-square" alt="tamamlandı"></td>
-  <td><a href="https://www.nuget.org/packages/TRCrypto.BtcTurk"><img src="https://img.shields.io/nuget/vpre/TRCrypto.BtcTurk?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.BtcTurk NuGet"></a></td>
-</tr>
-<tr>
-  <td><code>TRCrypto.BinanceTR</code></td>
-  <td>Piyasa verisi · hesap · emirler · kullanıcı akışı · WebSocket · SharedApis</td>
-  <td><img src="https://img.shields.io/badge/tamamland%C4%B1-1B6340?style=flat-square" alt="tamamlandı"></td>
-  <td><a href="https://www.nuget.org/packages/TRCrypto.BinanceTR"><img src="https://img.shields.io/nuget/vpre/TRCrypto.BinanceTR?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.BinanceTR NuGet"></a></td>
-</tr>
-<tr>
-  <td><code>TRCrypto.CoinTR</code></td>
-  <td>Piyasa verisi · mum · WebSocket · SharedApis</td>
-  <td><img src="https://img.shields.io/badge/herkese%20a%C3%A7%C4%B1k%20y%C3%BCzey-1B6340?style=flat-square" alt="herkese açık yüzey"></td>
-  <td><a href="https://www.nuget.org/packages/TRCrypto.CoinTR"><img src="https://img.shields.io/nuget/vpre/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.CoinTR NuGet"></a></td>
-</tr>
-<tr>
-  <td><code>TRCrypto.Paribu</code></td><td>Piyasa verisi · WebSocket · SharedApis</td>
-  <td><img src="https://img.shields.io/badge/geli%C5%9Ftiriliyor-1F3E8C?style=flat-square" alt="geliştiriliyor"></td>
-  <td>—</td>
-</tr>
-<tr>
-  <td><code>TRCrypto.Clients</code></td><td>Toplu paket</td>
-  <td><img src="https://img.shields.io/badge/planland%C4%B1-9E9E9E?style=flat-square" alt="planlandı"></td>
-  <td>—</td>
-</tr>
-</table>
+| Paket | Piyasa verisi | WebSocket | Hesap ve emir | NuGet |
+|---|---|---|---|---|
+| [`TRCrypto.BtcTurk`](src/TRCrypto.BtcTurk/README.md) | ✅ | ✅ | ✅ | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.BtcTurk?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.BtcTurk) |
+| [`TRCrypto.BinanceTR`](src/TRCrypto.BinanceTR/README.md) | ✅ | ✅ | ✅ | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.BinanceTR?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.BinanceTR) |
+| [`TRCrypto.CoinTR`](src/TRCrypto.CoinTR/README.md) | ✅ | ✅ | henüz yok | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.CoinTR) |
+| [`TRCrypto.Paribu`](src/TRCrypto.Paribu/README.md) | ✅ | ✅ | henüz yok | geliştiriliyor |
 
-**BtcTurk:** piyasa verisi, mum verisi, bakiye, emir işlemleri, işlem geçmişi ve gerçek
-zamanlı akışlar. Okuma uçları gerçek bir hesaba karşı doğrulandı.
+> [!WARNING]
+> **Emir verme ve iptal henüz canlı denenmedi.** BtcTurk ve Binance TR'de imzalama ile okuma
+> uçları gerçek hesaplarda doğrulandı; gerçek emir vermeyi gerektiren uçlar doğrulanmadı.
+> Kullanmadan önce düşük bakiyeli bir hesapta deneyin.
 
-**Binance TR:** pariteler, emir defteri, işlemler, hesap ve emir uçları ile gerçek zamanlı
-akışlar. Ticker yalnızca WebSocket üzerinden gelir, çünkü borsa REST tarafında anahtarsız
-ticker sunmuyor.
-
-**CoinTR:** pariteler, ticker, emir defteri, işlemler, mum verisi ve gerçek zamanlı
-akışlar. Hepsi anahtarsız çalışır ve canlı doğrulandı.
-
-Üçünün de sunduğu yüzeyler hem native hem SharedApis üzerinden kullanılabilir.
-
-**Henüz yok.** BtcTurk'te kullanıcıya özel WebSocket akışları, Paribu adaptörü. Binance
-TR'nin imzalaması ve okuma uçları canlı bir hesapta doğrulandı; emir verme, iptal ve
-kullanıcı akışı henüz canlı denenmedi. CoinTR'nin private uçları, imzalama gerçek bir hesapta doğrulanana kadar yayımlanmayacak.
-
-Çekim ve yatırma uçları bilinçli olarak kapsam dışıdır (ADR-007).
-Ayrıntı: [docs/DURUM.md](docs/DURUM.md)
+Binance TR'de ticker yalnızca WebSocket üzerinden gelir, çünkü borsa bu veriyi REST'te
+anahtarsız sunmaz. BtcTurk'ün kullanıcıya özel akışları henüz yoktur. Çekim ve yatırma uçları
+bilinçli olarak kapsam dışıdır. Neyin nasıl doğrulandığı: [docs/DURUM.md](docs/DURUM.md)
 
 ---
 
 ## Kurulum
 
-Paketler NuGet'te kararlı sürüm olarak yayında: `1.0.0`. İhtiyacınız olan borsayı kurun;
-her biri bağımsızdır.
+İhtiyacınız olan borsayı kurun; paketler birbirine bağımlı değildir.
 
 ```bash
 dotnet add package TRCrypto.BtcTurk
@@ -106,19 +63,14 @@ dotnet add package TRCrypto.BinanceTR
 dotnet add package TRCrypto.CoinTR
 ```
 
-`1.0.0` ile genel API'ye söz verildi: kırıcı bir değişiklik yalnızca ana sürümle gelir ve
-her paket yayınlanmadan önce bir önceki sürüme karşı otomatik olarak denetlenir. Binance
-TR'de emir verme, iptal ve kullanıcı akışı henüz canlı denenmedi; ayrıntı yukarıda.
-
-NuGet sayfaları: [TRCrypto.BtcTurk](https://www.nuget.org/packages/TRCrypto.BtcTurk) ·
-[TRCrypto.BinanceTR](https://www.nuget.org/packages/TRCrypto.BinanceTR) ·
-[TRCrypto.CoinTR](https://www.nuget.org/packages/TRCrypto.CoinTR)
+Yayındaki sürüm `1.0.0`. Kırıcı bir değişiklik yalnızca ana sürümle gelir; her paket
+yayından önce bir önceki sürüme karşı otomatik olarak denetlenir.
 
 ---
 
 ## Hızlı başlangıç
 
-Piyasa verisi için kimlik bilgisi gerekmez.
+Piyasa verisi için API anahtarı gerekmez.
 
 ```csharp
 using TRCrypto.BtcTurk.Clients;
@@ -135,95 +87,93 @@ if (!result.Success)
 Console.WriteLine($"BTC/TRY: {result.Data.LastPrice:N0}");
 ```
 
-### Gerçek zamanlı
+### Gerçek zamanlı veri
 
 ```csharp
 var socket = new BtcTurkSocketClient();
 
 var sub = await socket.SpotApi.SubscribeToTickerUpdatesAsync("BTCTRY",
     update => Console.WriteLine(update.Data.LastPrice));
+if (!sub.Success)
+{
+    Console.WriteLine(sub.Error);
+    return;
+}
 
-// ...
+// Isiniz bitince aboneligi kapatin
 await sub.Data.CloseAsync();
 ```
 
-### Borsadan bağımsız
+Bağlantı koptuğunda kütüphane yeniden bağlanır ve abonelikleri kendiliğinden kurar.
 
-Bu kodun hiçbir yerinde native sembol biçimi geçmez:
+### Aynı kod, üç borsa
+
+Aşağıdaki kodun hiçbir yerinde borsaya özgü bir sembol biçimi yoktur:
 
 ```csharp
 using CryptoExchange.Net.SharedApis;
 
-ISpotTickerRestClient tickers = client.SpotApi.SharedClient;
 var symbol = new SharedSymbol(TradingMode.Spot, "BTC", "TRY");
 
-var ticker = await tickers.GetSpotTickerAsync(new GetTickerRequest(symbol));
+IGetOrderBookRest[] exchanges =
+[
+    new BtcTurkRestClient().SpotApi.SharedApi,
+    new BinanceTRRestClient().SpotApi.SharedApi,
+    new CoinTRRestClient().SpotApi.SharedApi
+];
+
+foreach (var exchange in exchanges)
+{
+    var book = await exchange.GetOrderBookAsync(new GetOrderBookRequest(symbol, 5), CancellationToken.None);
+    if (book.Success)
+        Console.WriteLine($"{exchange.Exchange}: {book.Data.Bids[0].Price:N0}");
+}
 ```
 
-CryptoExchange.Net 13 her işlemi ayrı bir arayüze böldü. Bu ince taneli arayüzler
-`SharedApi` üzerinden gelir; `SharedClient` ile aynı nesnedir ama yeni kod için önerilir:
-
-```csharp
-IGetOrderBookRest books = client.SpotApi.SharedApi;
-var book = await books.GetOrderBookAsync(new GetOrderBookRequest(symbol, 10), ct);
-```
-
-> [!TIP]
-> İstemciler yeniden kullanılabilir ve iş parçacığı güvenlidir. Her istek için yenisini
-> oluşturmayın.
+`SharedApi`, her işlemi ayrı bir arayüzle sunar ve yeni kod için önerilir. `SharedClient`
+aynı nesnenin eski, toplu arayüzlü görünümüdür.
 
 ---
 
-## Hata yönetimi
+## Bilmeniz gerekenler
 
-API hataları istisna olarak fırlatılmaz, sonuç nesnesi olarak döner.
-
-> [!WARNING]
-> `Data`'ya erişmeden önce **her zaman** `Success` kontrol edin. BtcTurk iş mantığı
-> hatalarını HTTP 200 içinde `"success": false` olarak döndürür; kütüphane bunu başarısız
-> bir sonuca çevirir.
-
-Eksik fiyat, negatif miktar ve sınır aşımı gibi geçersiz girdiler ağa çıkılmadan reddedilir.
+- **Hatalar istisna olarak fırlatılmaz.** `Data`'ya erişmeden önce `Success` alanına bakın.
+  Bazı borsalar hatayı HTTP 200 içinde döndürür; kütüphane bunu başarısız sonuca çevirir.
+- **İstemcileri yeniden kullanın.** İş parçacığı güvenlidirler; her istek için yenisini
+  oluşturmayın. Bağımlılık enjeksiyonu için `AddTRCryptoBtcTurk()` gibi hazır metotlar vardır.
+- **Zaman aşımına uğrayan emir yeniden denenmez.** Emir borsada oluşmuş olabilir; önce
+  durumunu sorgulayın.
+- **Çekim iznini açmayın.** Kütüphanenin hiçbir özelliği bu izne ihtiyaç duymaz.
 
 ---
 
 ## Belgeler
 
-| Konu | Dosya |
+Hepsi aranabilir biçimde [dokümantasyon sitesinde](https://erenemrearik.github.io/TRCrypto.Net/).
+
+| Konu | Belge |
 |---|---|
-| **Dokümantasyon sitesi**, hepsi tek yerde ve aranabilir | [https://erenemrearik.github.io/TRCrypto.Net/](https://erenemrearik.github.io/TRCrypto.Net/) |
-| **Nerede kaldık, sonraki adım** | [docs/DURUM.md](docs/DURUM.md) |
-| API anahtarı alma ve bağlama | [docs/credentials/](docs/credentials/) |
-| Borsa endpoint envanterleri | [docs/vendor/](docs/vendor/) |
-| Teknik spesifikasyon + doğrulama ekleri | [docs/spec/](docs/spec/) |
+| API anahtarı alma ve güvenli saklama | [docs/credentials/](docs/credentials/README.md) |
+| Durum ve yol haritası | [docs/DURUM.md](docs/DURUM.md) |
+| Borsa farkları ve tasarım kararları | [docs/MIMARI.md](docs/MIMARI.md) |
+| Doğrulanmış uç envanterleri | [docs/vendor/](docs/vendor/) |
+| Değişiklik günlüğü | [CHANGELOG.md](CHANGELOG.md) |
 | Katkı rehberi | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Güvenlik açığı bildirimi | [SECURITY.md](SECURITY.md) |
-| Değişiklik günlüğü | [CHANGELOG.md](CHANGELOG.md) |
 
 ---
 
-## Geliştirme
+## Kaynaktan derleme
+
+.NET 10 SDK gerekir.
 
 ```bash
 dotnet build -c Release
-dotnet test  -c Release
 dotnet run --project examples/TRCrypto.Examples.Console     # borsalara karsi canli dogrulama
 dotnet run --project examples/TRCrypto.Examples.Dashboard   # canli piyasa panosu, localhost:5180
 ```
 
-### Secret koruması
-
-Depoda gerçek kimlik bilgisi bulunmaz. Katkı vermeden önce pre-commit kancasını
-etkinleştirin:
-
-```bash
-git config core.hooksPath .githooks
-```
-
-Kanca hazırlanan değişikliklerde secret araması yapar.
-Ayrıntı: [docs/credentials/README.md](docs/credentials/README.md)
-
----
+Testler ve secret taraması kancası: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Hedef platformlar
 
@@ -231,4 +181,4 @@ Ayrıntı: [docs/credentials/README.md](docs/credentials/README.md)
 
 ## Lisans
 
-MIT. Ayrıntı için [LICENSE](LICENSE) dosyasına bakın.
+[MIT](LICENSE)

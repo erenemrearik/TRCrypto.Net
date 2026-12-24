@@ -25,8 +25,6 @@ await socket.SpotApi.SubscribeToTickerUpdatesAsync("BTC_TRY", u => Console.Write
 > vermiyor, ama aynı veri **WebSocket üzerinden anahtarsız akıyor**. Yalnızca fiyat takibi
 > yapacaksanız anahtar almanıza gerek yok.
 
-Anahtar yalnızca bakiye, emir ve hesap uçları eklendiğinde gerekli olacak.
-
 ---
 
 ## 1. Anahtar nasıl oluşturulur
@@ -92,10 +90,11 @@ ilk bakılacak yer burasıdır.
 
 ### Saklama (önerilen: user-secrets)
 
-Değerler repo dizininin **tamamen dışında**, `%APPDATA%\Microsoft\UserSecrets\` altında durur:
+Değerler proje dizininin **tamamen dışında**, `%APPDATA%\Microsoft\UserSecrets\` altında durur:
 
 ```bash
-cd tests/TRCrypto.BinanceTR.IntegrationTests
+cd <projeniz>
+dotnet user-secrets init
 dotnet user-secrets set "BinanceTR:ApiKey"    "..."
 dotnet user-secrets set "BinanceTR:ApiSecret" "..."
 ```

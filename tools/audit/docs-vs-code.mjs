@@ -230,7 +230,6 @@ if (targetFrameworks) {
   const frameworks = targetFrameworks.split(';').map((s) => s.trim()).filter(Boolean);
   for (const file of [
     'README.md',
-    'CLAUDE.md',
     'src/TRCrypto.BtcTurk/README.md',
     'src/TRCrypto.BinanceTR/README.md',
     'src/TRCrypto.CoinTR/README.md',

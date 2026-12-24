@@ -8,16 +8,16 @@
 
 ## 0. Önce: anahtara ihtiyacınız var mı?
 
-**Muhtemelen hayır.** TRCrypto.BtcTurk'ün bu sürümü yalnızca herkese açık piyasa verisi sunar
-ve bunun için anahtar gerekmez:
+**Yalnızca piyasa verisi kullanacaksanız hayır.** Fiyat, emir defteri, işlem ve mum verisi
+anahtarsız çalışır:
 
 ```csharp
 var client = new BtcTurkRestClient();   // kimlik bilgisi yok
 var info = await client.SpotApi.ExchangeData.GetExchangeInfoAsync();
 ```
 
-Anahtar yalnızca bakiye görüntüleme, emir verme/iptal ve işlem geçmişi için gerekir.
-Bu özellikler henüz eklenmedi.
+Anahtar bakiye, emir ve işlem geçmişi uçları için gerekir. İmzalama ve okuma uçları gerçek bir
+hesapta doğrulandı; emir verme ve iptal henüz canlı denenmedi.
 
 ---
 
@@ -55,7 +55,7 @@ TRCrypto özelliklerine göre gerekli minimum:
 | Bakiye görüntüleme | Toplam Varlık |
 | Emir geçmişi görüntüleme | Toplam Varlık + Hesap |
 | Emir verme / iptal | + Al-Sat |
-| Gerçek zamanlı özel akışlar | + WebSocket |
+| Kullanıcıya özel akışlar (kütüphanede henüz yok) | + WebSocket |
 
 > ### ⚠️ Çekim (Para Çekme) iznini AÇMAYIN
 >

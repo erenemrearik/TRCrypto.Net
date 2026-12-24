@@ -15,7 +15,7 @@ public class SharedApiTests
     [Fact]
     public void SharedClient_ve_SharedApi_uyelerine_dogrudan_erisilebilir()
     {
-        // Derlendigi surece V1 ve V2 arayuzleri birlestirilmemistir (CLAUDE.md).
+        // Derlendigi surece V1 ve V2 arayuzleri birlestirilmemistir (docs/MIMARI.md).
         var client = CreateClient();
 
         Func<GetOrderBookRequest, CancellationToken, Task<HttpResult<SharedOrderBook>>> v1

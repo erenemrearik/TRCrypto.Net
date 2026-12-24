@@ -45,14 +45,16 @@ API anahtarınızda bu izni açmayın.
 
 - En az yetki ilkesi ve IP allow-list: [docs/credentials/README.md](docs/credentials/README.md)
 - Anahtarlar `dotnet user-secrets` veya bir secret store'da saklanmalıdır
-- Kütüphane, kimlik bilgilerinin ham değerini loglara yazmaz; bu davranış birim
-  testleriyle doğrulanır
+- Secret günlüğe yazılmaz. API anahtarı ve imza ise CryptoExchange.Net'in `Debug`
+  günlüğünde görünür; üretimde düzeyi `Information` ya da üstünde tutun.
+  Ayrıntı: [docs/credentials/README.md](docs/credentials/README.md)
 
 ## Desteklenen sürümler
 
-Proje `0.x` aşamasındadır. Güvenlik düzeltmeleri yalnızca en son sürüme uygulanır.
+Güvenlik düzeltmeleri yalnızca en son sürüme uygulanır.
 
 | Sürüm | Destek |
 |---|---|
-| 0.x (en son) | ✅ |
-| Daha eski 0.x | ❌ |
+| 1.x (en son) | ✅ |
+| Daha eski 1.x | ❌ En son 1.x sürümüne geçin |
+| 0.x önizlemeleri | ❌ |

@@ -1,19 +1,19 @@
 # API Kimlik Bilgileri
 
 Bu klasör, TRCrypto ile bir Türk kripto borsasına bağlanmak için gereken API anahtarlarının
-**nasıl alınacağını, nasıl saklanacağını ve nasıl kullanılacağını** anlatır.
+**nasıl alınacağını, saklanacağını ve kullanılacağını** anlatır.
 
 İki okuyucu kitlesi için yazılmıştır:
 
 - **Kütüphaneyi kullanan geliştirici:** kendi hesabını kendi uygulamasına bağlayacak kişi
 - **TRCrypto'ya katkı veren geliştirici:** private endpoint testlerini çalıştıracak kişi
 
-| Borsa | Rehber | Durum |
+| Borsa | Rehber | Anahtar ne zaman gerekir |
 |---|---|---|
-| BtcTurk | [btcturk.md](btcturk.md) | ✅ Hazır |
-| Binance TR | [binance-tr.md](binance-tr.md) | ✅ Hazır (kimlik doğrulama henüz devre dışı) |
-| Paribu | `paribu.md` | ⏳ Adapter ile birlikte |
-| CoinTR | `cointr.md` | ⏳ Adapter ile birlikte |
+| BtcTurk | [btcturk.md](btcturk.md) | Hesap ve emir uçları için gerekir |
+| Binance TR | [binance-tr.md](binance-tr.md) | Hesap ve emir uçları için gerekir |
+| CoinTR | [cointr.md](cointr.md) | Bu sürümde anahtar kullanan uç yok |
+| Paribu | henüz yok | Hesap ve emir uçlarıyla birlikte yazılacak |
 
 ---
 
@@ -67,11 +67,11 @@ Yapmanız gereken:
 
 ### ✅ Yerel geliştirmede: `dotnet user-secrets`
 
-Değerler proje klasörünün **tamamen dışında**, kullanıcı profilinizde saklanır. Yanlışlıkla
-commit etmeniz fiziksel olarak mümkün değildir.
+Değerler proje klasörünün **tamamen dışında**, kullanıcı profilinizde düz metin olarak
+saklanır. Depoda bulunmadıkları için yanlışlıkla commit edilemezler.
 
 ```bash
-cd tests/TRCrypto.BtcTurk.IntegrationTests
+cd <projeniz>
 dotnet user-secrets init
 dotnet user-secrets set "BtcTurk:ApiKey"    "buraya-public-key"
 dotnet user-secrets set "BtcTurk:ApiSecret" "buraya-base64-secret"
@@ -86,11 +86,16 @@ var credentials = new BtcTurkCredentials(
     config["BtcTurk:ApiSecret"]!);
 ```
 
-### ✅ Alternatif: ortam değişkenleri / `.env`
+Bu deponun canlı testlerini çalıştıracaksanız `init` gerekmez; ilgili
+`tests/TRCrypto.<Borsa>.IntegrationTests` klasöründe yalnızca `set` komutlarını verin.
 
-[`.env.example`](../../.env.example) dosyasını `.env` adıyla kopyalayıp doldurun.
-`.env` `.gitignore` tarafından bloklanmıştır; `.env.example` ise şablondur ve gerçek
-değer içermez.
+### ✅ Alternatif: ortam değişkenleri
+
+Canlı testler `BTCTURK_API_KEY` gibi ortam değişkenlerini de okur; adların listesi
+[`.env.example`](../../.env.example) dosyasındadır.
+
+> Hiçbir kod `.env` dosyasını kendiliğinden okumaz. Bu biçimi kullanıyorsanız değerleri
+> kabuğunuzun ya da aracınızın ortama yüklemesi gerekir.
 
 ### ✅ CI ortamında: GitHub Actions Secrets
 
@@ -130,13 +135,22 @@ public sealed class PortfolioService(IBtcTurkRestClient client)
 
 ---
 
-## TRCrypto secret'inizi nasıl koruyor
+## Günlüklerde ne görünür
 
-- `BtcTurkCredentials.ToString()` ham secret yerine **maskeli fingerprint** döndürür
-- Secret hiçbir log kaydına, exception mesajına veya telemetry alanına yazılmaz
-- İstek gövdesi loglandığında `X-Signature` ve secret alanları redaction'dan geçer
-- Bunlar birim testleriyle doğrulanır. Log çıktısı yakalanır ve ham secret'ın hiçbir
-  yerde geçmediği assert edilir
+| Değer | Nerede görünebilir |
+|---|---|
+| Secret | Kütüphane hiçbir günlük satırına yazmaz |
+| API anahtarı ve imza | `Debug` ve `Trace` düzeyinde **görünür** |
+
+Temel kütüphane CryptoExchange.Net, giden isteğin başlıklarını ve sorgu dizesini `Debug`
+düzeyinde yazar. Anahtar ve imza bu alanlarda taşındığı için günlüğe girer. İmza kısa sürede
+geçersizleşir ve secret olmadan yenisi üretilemez, ama anahtar hesabınızı tanımlar.
+
+- Üretimde günlük düzeyini `Information` ya da üstünde tutun
+- `Debug` çıktısını paylaşmadan önce anahtarı ve imzayı silin
+
+Kimlik bilgisi nesnesini yanlışlıkla yazdırmak güvenlidir: `ToString()` maskeli bir değer
+döndürür. Bunu BtcTurk için birim testleri denetler.
 
 ---
 

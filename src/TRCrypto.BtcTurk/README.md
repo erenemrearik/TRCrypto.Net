@@ -100,7 +100,7 @@ görürseniz defteri geçersiz sayıp yeni bir görüntü almalısınız.
 
 Handler'ları kısa tutun ve ağır işi bir kuyruğa aktarın.
 
-> Kullanıcıya özel akışlar (emir/bakiye bildirimleri) henüz uygulanmadı.
+> Kullanıcıya özel akışlar (emir ve bakiye bildirimleri) henüz yok.
 
 ## Emir işlemleri
 
@@ -111,12 +111,18 @@ var client = new BtcTurkRestClient(options =>
 var placed = await client.SpotApi.Trading.PlaceOrderAsync(
     "BTCTRY", OrderSide.Buy, OrderMethod.Limit, quantity: 0.001m, price: 3_000_000m);
 
-if (placed.Success)
-    Console.WriteLine(placed.Data.Id);
+if (!placed.Success)
+{
+    Console.WriteLine(placed.Error);
+    return;
+}
 
 await client.SpotApi.Trading.CancelOrderAsync(placed.Data.Id);
 ```
 
+> ⚠️ **Emir verme ve iptal henüz canlı denenmedi.** İmzalama, bakiye, emir ve işlem okuma
+> gerçek bir hesapta doğrulandı. Önce düşük bakiyeli bir hesapta deneyin.
+>
 > ⚠️ **Emir iptali eşzamansızdır.** Başarılı bir iptal yanıtı isteğin *alındığını* bildirir;
 > kesinleşme WebSocket üzerinden duyurulur. Emrin gerçekten iptal edildiğini varsaymak
 > yerine durumunu ayrıca sorgulayın.
@@ -251,7 +257,7 @@ Bakiye ve emir uçları API anahtarı gerektirir. Anahtar alma ve bağlama rehbe
 | WebSocket: işlemler | `SubscribeToTradeUpdatesAsync` | `ITradeSocketClient` |
 | WebSocket: emir defteri | `SubscribeToOrderBookUpdatesAsync` | `IOrderBookSocketClient` |
 | WebSocket: tüm pariteler tek abonelikte | `SubscribeToAllTickerUpdatesAsync` | `ITickersSocketClient` |
-| Kullanıcı socket akışları | ⏳ | ⏳ |
+| Kullanıcıya özel akışlar | henüz yok | henüz yok |
 
 Resmi API belgeleri: [docs.btcturk.com](https://docs.btcturk.com/)
 
