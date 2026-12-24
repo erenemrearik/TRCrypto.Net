@@ -49,6 +49,11 @@ const nav = [
         title: 'Piyasa panosu',
         file: 'examples/TRCrypto.Examples.Dashboard/README.md',
       },
+      {
+        id: 'okx-tr',
+        title: 'OKX TR ile birlikte kullanım',
+        file: 'examples/TRCrypto.Examples.OkxTr/README.md',
+      },
     ],
   },
   {

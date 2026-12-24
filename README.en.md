@@ -52,6 +52,10 @@ exchange is an independent package that offers two surfaces:
 > signing and the read endpoints are verified against real accounts; endpoints that require a
 > real order are not. Try them on a low-balance account first.
 
+**OKX TR needs no separate package.** It uses the same API as global OKX, and `JK.OKX.Net`
+works side by side with TRCrypto:
+[guide and example, in Turkish](examples/TRCrypto.Examples.OkxTr/README.md)
+
 On Binance TR the ticker arrives only over WebSocket, because the exchange does not serve it
 over REST without a key. User-specific streams on BtcTurk do not exist yet. Deposits and
 withdrawals are deliberately out of scope. What was verified and how:
@@ -178,6 +182,7 @@ Requires the .NET 10 SDK.
 dotnet build -c Release
 dotnet run --project examples/TRCrypto.Examples.Console     # live check against the exchanges
 dotnet run --project examples/TRCrypto.Examples.Dashboard   # live market board, localhost:5180
+dotnet run --project examples/TRCrypto.Examples.OkxTr       # side by side with OKX TR
 ```
 
 Tests and the secret-scanning hook: [CONTRIBUTING.md](CONTRIBUTING.md)
