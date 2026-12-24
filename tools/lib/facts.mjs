@@ -80,6 +80,11 @@ function collectPackages(root) {
     if (!existsSync(resolve(root, project))) continue;
 
     const xml = readFileSync(resolve(root, project), 'utf8');
+
+    // Gelistirilmekte olan bir adaptor yayinlanmaz; listeye girseydi site onu NuGet'te
+    // varmis gibi gosterirdi.
+    if (/<IsPackable>\s*false\s*</i.test(xml)) continue;
+
     const packageId = xml.match(/<PackageId>([^<]+)</)?.[1] ?? entry.name;
 
     // Sayfa kimligi burada uretilmez. Uretilseydi "TRCrypto.BtcTurk" adindan

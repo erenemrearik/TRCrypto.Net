@@ -1,0 +1,11 @@
+{
+  "message": {
+    "display": {
+      "component": "none",
+      "content": "status"
+    },
+    "severity": "danger"
+  },
+  "meta": null,
+  "payload": null
+}

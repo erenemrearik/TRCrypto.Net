@@ -69,7 +69,7 @@ TRCrypto offers **two surfaces** per exchange:
   <td><a href="https://www.nuget.org/packages/TRCrypto.CoinTR"><img src="https://img.shields.io/nuget/vpre/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.CoinTR on NuGet"></a></td>
 </tr>
 <tr>
-  <td><code>TRCrypto.Paribu</code></td><td>Endpoints inventoried</td>
+  <td><code>TRCrypto.Paribu</code></td><td>In development: public REST</td>
   <td><img src="https://img.shields.io/badge/queued-1F3E8C?style=flat-square" alt="queued"></td>
   <td>—</td>
 </tr>

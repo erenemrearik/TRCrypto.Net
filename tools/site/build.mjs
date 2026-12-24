@@ -37,6 +37,7 @@ const nav = [
       { id: 'btcturk', title: 'TRCrypto.BtcTurk', file: 'src/TRCrypto.BtcTurk/README.md' },
       { id: 'binance-tr', title: 'TRCrypto.BinanceTR', file: 'src/TRCrypto.BinanceTR/README.md' },
       { id: 'cointr', title: 'TRCrypto.CoinTR', file: 'src/TRCrypto.CoinTR/README.md' },
+      { id: 'paribu', title: 'TRCrypto.Paribu (geliştiriliyor)', file: 'src/TRCrypto.Paribu/README.md' },
     ],
   },
   {
@@ -220,9 +221,9 @@ const packageNotes = {
 const roadmap = [
   {
     id: 'TRCrypto.Paribu',
-    scope: 'Uç envanteri çıkarıldı',
-    status: { label: 'sırada', tone: 'wait' },
-    page: 'vendor-paribu',
+    scope: 'Herkese açık REST · SharedApis',
+    status: { label: 'geliştiriliyor', tone: 'wait' },
+    page: 'paribu',
   },
   {
     id: 'TRCrypto.Clients',

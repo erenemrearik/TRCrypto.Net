@@ -42,6 +42,7 @@ const adapters = [
   { name: 'BtcTurk', src: 'src/TRCrypto.BtcTurk', readme: 'src/TRCrypto.BtcTurk/README.md' },
   { name: 'BinanceTR', src: 'src/TRCrypto.BinanceTR', readme: 'src/TRCrypto.BinanceTR/README.md' },
   { name: 'CoinTR', src: 'src/TRCrypto.CoinTR', readme: 'src/TRCrypto.CoinTR/README.md' },
+  { name: 'Paribu', src: 'src/TRCrypto.Paribu', readme: 'src/TRCrypto.Paribu/README.md', unprefixedPaths: true },
 ];
 
 // ── 1. Kodda gecen uc yollari paket README'sinde ve vendor envanterinde var mi? ──
@@ -56,7 +57,10 @@ for (const adapter of adapters) {
   const readme = read(adapter.readme);
 
   const paths = [...new Set(
-    [...code.matchAll(/"(\/(?:api|open)\/v\d[^"]*)"/g)].map((m) => m[1])
+    // Paribu yollarinda /api/v oneki yoktur; istek tanimindaki taban adresten okunur.
+    [...code.matchAll(adapter.unprefixedPaths
+      ? /BaseAddress, "(\/[^"]+)"/g
+      : /"(\/(?:api|open)\/v\d[^"]*)"/g)].map((m) => m[1])
   )].sort();
 
   for (const path of paths) {
@@ -230,6 +234,7 @@ if (targetFrameworks) {
     'src/TRCrypto.BtcTurk/README.md',
     'src/TRCrypto.BinanceTR/README.md',
     'src/TRCrypto.CoinTR/README.md',
+    'src/TRCrypto.Paribu/README.md',
   ]) {
     const text = read(file);
     for (const framework of frameworks) {
@@ -306,6 +311,7 @@ if (targetFrameworks) {
     'tests/TRCrypto.BtcTurk.UnitTests/AuthenticationTests.cs',
     'tests/TRCrypto.BinanceTR.UnitTests/AuthenticationTests.cs',
     'tests/TRCrypto.CoinTR.UnitTests/AuthenticationTests.cs',
+    'tests/TRCrypto.Paribu.UnitTests/AuthenticationTests.cs',
     'tests/TRCrypto.BtcTurk.UnitTests/CredentialsSecurityTests.cs',
   ];
 
@@ -313,6 +319,7 @@ if (targetFrameworks) {
     'tests/TRCrypto.BtcTurk.UnitTests/Fixtures',
     'tests/TRCrypto.BinanceTR.UnitTests/Fixtures',
     'tests/TRCrypto.CoinTR.UnitTests/Fixtures',
+    'tests/TRCrypto.Paribu.UnitTests/Fixtures',
   ];
 
   for (const dir of fixtureDirs) {

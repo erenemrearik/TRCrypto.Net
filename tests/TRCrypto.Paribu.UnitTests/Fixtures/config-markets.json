@@ -1,0 +1,122 @@
+{
+  "message": {
+    "display": {
+      "component": "none",
+      "content": "status"
+    },
+    "severity": "success"
+  },
+  "meta": null,
+  "payload": {
+    "markets": {
+      "btc_tl": {
+        "labels": [
+          "crypto_tl"
+        ],
+        "pairs": {
+          "market": "btc",
+          "payment": "tl"
+        },
+        "precisions": {
+          "amount": 6,
+          "price": 0
+        },
+        "steps": {
+          "amount": "0.000001",
+          "price": "1"
+        }
+      },
+      "btc_usdt": {
+        "labels": [
+          "crypto_usdt"
+        ],
+        "pairs": {
+          "market": "btc",
+          "payment": "usdt"
+        },
+        "precisions": {
+          "amount": 6,
+          "price": 2
+        },
+        "steps": {
+          "amount": "0.000001",
+          "price": "0.01"
+        }
+      },
+      "agix_tl": {
+        "badges": [
+          {
+            "langkey": "labels.new",
+            "severity": "success"
+          }
+        ],
+        "labels": [
+          "crypto_tl"
+        ],
+        "pairs": {
+          "market": "agix",
+          "payment": "tl"
+        },
+        "precisions": {
+          "amount": 1,
+          "price": 3
+        },
+        "steps": {
+          "amount": "0.1",
+          "price": "0.001"
+        },
+        "suspended": "system_messages.market_suspended",
+        "unlisted": true
+      },
+      "odos_tl": {
+        "badges": [
+          {
+            "langkey": "labels.box",
+            "severity": "dark"
+          }
+        ],
+        "labels": [
+          "box_tl",
+          "crypto_tl"
+        ],
+        "pairs": {
+          "market": "odos",
+          "payment": "tl"
+        },
+        "precisions": {
+          "amount": 0,
+          "price": 4
+        },
+        "steps": {
+          "amount": "1",
+          "price": "0.0001"
+        },
+        "unlisted": true
+      },
+      "align_tl": {
+        "badges": [
+          {
+            "langkey": "labels.new",
+            "severity": "success"
+          }
+        ],
+        "labels": [
+          "crypto_tl"
+        ],
+        "listing_date": "2026-08-21T12:00:00Z",
+        "pairs": {
+          "market": "align",
+          "payment": "tl"
+        },
+        "precisions": {
+          "amount": 3,
+          "price": 4
+        },
+        "steps": {
+          "amount": "0.001",
+          "price": "0.0001"
+        }
+      }
+    }
+  }
+}
