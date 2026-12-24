@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>TRCrypto.Paribu</PackageId>
+    <RootNamespace>TRCrypto.Paribu</RootNamespace>
+    <Description>Paribu REST API'si icin .NET client kutuphanesi; CryptoExchange.Net uzerine kuruludur. Bu paket resmi degildir ve Paribu ile bir baglantisi yoktur.</Description>
+
+    <!--
+      Paket henuz yayinlanmaz. Yayin isi src altindaki her projeyi paketledigi icin bu
+      ayar olmadan bir sonraki surum etiketi yarim bir adaptoru NuGet'e gonderirdi; orada
+      silinemez. Yayina hazir oldugunda kaldirilir. Ilk surumde karsilastirilacak bir
+      taban da yoktur, PackageValidationBaselineVersion o surum icin bosaltilmalidir.
+    -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CryptoExchange.Net" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

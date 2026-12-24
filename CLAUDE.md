@@ -23,8 +23,8 @@ Yalnızca resmi dokümantasyondan ya da canlı denemeden doğrulanmış uçlar y
 Doğrulanamayan bir uç, tahmin edilerek yazılmak yerine `docs/vendor/` altında
 "dondurulmamış" olarak işaretlenir.
 
-Borsaların dokümantasyonu eksik ve zaman zaman yanlıştır. Şimdiye kadar 54 sapma tespit
-edildi ve `docs/spec/` ekinde D-1 ile D-54 arasında numaralanarak belgelendi. Bir davranışı
+Borsaların dokümantasyonu eksik ve zaman zaman yanlıştır. Şimdiye kadar 56 sapma tespit
+edildi ve `docs/spec/` ekinde D-1 ile D-56 arasında numaralanarak belgelendi. Bir davranışı
 doğrulamadan koda yazmak, bu listenin uzamasına değil, sessiz hatalara yol açar.
 
 ### 2. Sessiz başarısızlıklar en tehlikelisidir
@@ -56,6 +56,9 @@ Bu borsalarda en sık karşılaşılan sorun, hata dönmeyen ama yanlış çalı
 - Binance TR emir listesi `type` gönderilmezse geçmiş emirleri hata vermeden dışarıda
   bırakır (D-54). İstekteki `type` emir türü değil kapsamdır. Yanıt çözümleme testleri
   bunu göremez; gönderilen isteği de denetlemek gerekir.
+- Paribu emir defteri tanımadığı parite için HTTP 200 ile `null` döndürür. Paribu'nun parite
+  listesi ise `User-Agent` taşımayan isteği boş gövdeli 403 ile reddeder (D-55); birim
+  testleri yeşilken bunu canlı test buldu.
 
 Böyle bir davranış bulunduğunda testle sabitlenir ve testin gerçekten yakaladığı,
 düzeltme geri alınarak kanıtlanır.
@@ -126,6 +129,7 @@ borsaların dokümantasyonunun anlatmadığı şeyleri anlatmalarıdır.
 src/TRCrypto.BtcTurk/          BtcTurk adaptörü
 src/TRCrypto.BinanceTR/        Binance TR adaptörü
 src/TRCrypto.CoinTR/           CoinTR adaptörü
+src/TRCrypto.Paribu/           Paribu adaptörü (geliştiriliyor, yayınlanmaz)
 tests/*.UnitTests/             Ağa çıkmayan testler
 tests/*.IntegrationTests/      Canlı API testleri
 examples/TRCrypto.Examples.Console/    Uctan uca canli dogrulama
@@ -133,7 +137,7 @@ examples/TRCrypto.Examples.Dashboard/  Uc borsali canli piyasa panosu
 docs/DURUM.md                  Nerede kaldık, ne kaldı
 docs/credentials/              Borsa başına API anahtarı rehberi
 docs/vendor/                   Doğrulanmış uç envanteri
-docs/spec/                     Teknik spesifikasyon ve D-1..D-54 doğrulama ekleri
+docs/spec/                     Teknik spesifikasyon ve D-1..D-56 doğrulama ekleri
 docs/index.html                Üretilen dokümantasyon sitesi
 tools/lib/facts.mjs            Depodan türetilen sayılar; site ve denetim buradan okur
 tools/site/                    Siteyi üreten betikler
@@ -302,9 +306,11 @@ paylaşılan okuma yüzeyi, hepsi canlı doğrulandı. Private uçlar yayımlanm
 dokümantasyondaki imzalama tarifi çalışmıyor, kütüphanedeki şema çalışan bir
 entegrasyondan doğrulandı ama gerçek bir hesapta denenmedi.
 
-**Paribu** için uç envanteri çıkarıldı ve `docs/vendor/paribu-capabilities.md` dosyasına
-yazıldı; kod henüz yazılmadı. Borsanın resmi bir API'si vardır, public ticker ve emir
-defteri anahtarsız çalışır ve canlı doğrulanmıştır.
+**Paribu** geliştiriliyor. Herkese açık dört REST ucu ve paylaşılan okuma yüzeyi yazıldı ve
+canlı doğrulandı; sırada V2 akışları var. İmzalama belgeden yazıldı, gerçek bir hesapta
+denenmedi. Paket `IsPackable=false` ile yayından uzak tutulur: yayın işi `src/` altındaki
+her projeyi paketler ve NuGet'e giden bir sürüm silinemez. Envanter:
+`docs/vendor/paribu-capabilities.md`.
 
 Platform sırası: BtcTurk, Binance TR, CoinTR, Paribu. Önceki planda yer alan Bitexen ve
 ICRYPEX şimdilik kapsam dışıdır.

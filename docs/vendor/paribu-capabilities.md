@@ -1,7 +1,7 @@
 # Paribu Uç Envanteri
 
 > **Kaynak:** [docs.paribu.com/api](https://docs.paribu.com/api)
-> **Erişim tarihi:** 4 Eylül 2026
+> **Erişim tarihi:** 4 Eylül 2026, yeniden ölçüm 24 Aralık 2026
 >
 > Bu dosya kopyalanmış bir doküman değildir; kaynağı belirtilmiş bir envanterdir. Yalnızca
 > resmi dokümantasyondan ya da canlı denemeden doğrulanan uçlar yazılır.
@@ -32,8 +32,9 @@ Paribu Türk lirasını `tl` olarak yazar, `try` olarak değil. BtcTurk `TRY`, B
 Sembol biçimlendirmesi bu farkı çevirmek zorundadır. Spesifikasyonun RISK-05 maddesi
 (TL ve TRY takma adı) burada teorik bir risk değil, günlük bir gerçektir.
 
-Sembol ayrıca **küçük harflidir.** Büyük harfli bir değerin kabul edilip edilmediği
-doğrulanmamıştır; kütüphane küçük harf üretmelidir.
+Sembol ayrıca **küçük harflidir.** Büyük harfin sonucu uca göre değişir: `/orderbook` ve
+`/trades` kabul eder, `/market/ticker` 500 döndürür, V2 akışları `2002` (malformed channel)
+verir. Kütüphane her zaman küçük harf gönderir.
 
 ## Kritik 2: bilinmeyen yol hata değil, HTML döndürür
 
@@ -46,32 +47,35 @@ Durum koduna bakarak uç varlığı çıkarmak bu borsada güvenilir değildir; 
 
 Doğru taban `api.paribu.com`'dur.
 
-## Kritik 3: emir defterinde `depth` parametresi yok sayılıyor
+## Kritik 3: tanınmayan parite üç uçta üç ayrı yanıt alır
 
-Dokümantasyon `depth` için "en fazla 20" diyor ve parametrenin bids ile asks dizilerinin
-uzunluğunu sınırladığını belirtiyor. Canlı ölçüm bunun uygulanmadığını gösteriyor:
+| Uç | `yok_tl` için yanıt |
+|---|---|
+| `/orderbook` | HTTP 200, gövde `null` |
+| `/market/ticker` | HTTP 500, `code: 5001` |
+| `/trades` | HTTP 200, boş liste |
 
-| İstenen `depth` | Dönen bids | Dönen asks |
-|---|---|---|
-| 3 | 20 | 20 |
-| 5 | 20 | 20 |
-| 20 | 20 | 20 |
-| 50 | 20 | 20 |
+Üçü de "bilinmeyen parite" demez. İlki en tehlikelisidir: başarılı görünür. Kütüphane
+`null` gövdeyi hataya çevirir; `/trades` yanıtı ise işlem görmemiş bir pariteden ayırt
+edilemediği için olduğu gibi iletilir.
 
-Ölçüm 4 Eylül 2026, `btc_tl` paritesi. Uç her durumda 20 kademe döndürüyor ve fazla değer
-için hata da vermiyor.
+## Kritik 4: `/initials/config`, `User-Agent` olmadan 403 döndürür (D-55)
 
-Kütüphane bu yüzden istenen kademe sayısını **kendisi kırpmalıdır.** Aksi halde beş kademe
-isteyen çağıran taraf yirmi kademe alır ve bunu fark etmez.
+Gövde boştur ve neden belirtilmez. Diğer herkese açık uçlar aynı isteği kabul eder.
+CryptoExchange.Net bu başlığı kendiliğinden göndermez.
 
 ## Public uçlar (canlı doğrulandı)
 
-Her ikisi de API anahtarı gerektirmez.
+Hiçbiri API anahtarı gerektirmez.
 
 | Method | Path | Durum |
 |---|---|---|
 | GET | `/market/ticker` | ✅ Canlı doğrulandı |
 | GET | `/orderbook` | ✅ Canlı doğrulandı |
+| GET | `/trades` | ✅ Canlı doğrulandı |
+| GET | `/initials/config` | ✅ Canlı doğrulandı |
+
+Mum (kline) ve sunucu saati ucu belgelenmemiştir.
 
 ### `GET /market/ticker`
 
@@ -110,13 +114,20 @@ Bütün sayısal değerler **metin** olarak gelir.
 
 ### `GET /orderbook`
 
-`market` zorunlu, `depth` yok sayılıyor (Kritik 3).
+`market` zorunludur. `limit` 1-100 arasıdır, varsayılan 20'dir; 100'ün üzeri hata vermeden
+100'e indirilir, geçersiz değer 20 sayılır. İstenen sayının döndüğü 1, 5, 50 ve 100 için
+ölçüldü.
+
+> 4 Eylül'deki belge bu parametreyi `depth` adıyla veriyordu ve borsa onu yok sayıyordu.
+> Belge artık `limit` diyor; `depth` hâlâ etkisizdir.
 
 ```json
 {
   "timestamp": 1788472458,
   "bids": [["3922677", "0.037471"], ["3922675", "0.044722"]],
-  "asks": [["3928000", "0.012000"], ["3929500", "0.030000"]]
+  "asks": [["3928000", "0.012000"], ["3929500", "0.030000"]],
+  "last_offset": 891808614,
+  "seq": 95302996
 }
 ```
 
@@ -124,6 +135,51 @@ Kademeler `[fiyat, miktar]` dizisidir ve her iki değer de metindir.
 
 > Zaman damgası **saniye** cinsindendir. Kimlik doğrulamadaki `X-Timestamp` ise
 > milisaniyedir; aynı borsa içinde iki farklı birim kullanılır.
+
+### `GET /trades`
+
+`market` ve `limit` (1-20) zorunludur; eksik ya da sınır dışı `limit` 400 ve `4001` alır.
+
+```json
+[{ "price": "2419474.00000000", "amount": "0.11823100",
+   "time": "2026-12-24T00:15:42.506658373Z", "trade": "buy" }]
+```
+
+En yeni işlem baştadır. İşlem kimliği yoktur.
+
+### `GET /initials/config`
+
+Tek zarflı uçtur; veri `payload` altındadır. `scope=markets` yalnızca pariteleri getirir,
+bilinmeyen bir kapsam 500 ve boş gövde döndürür. Borsa dakikada bir sorgu önerir.
+
+```json
+"agix_tl": {
+  "pairs": { "market": "agix", "payment": "tl" },
+  "precisions": { "amount": 1, "price": 3 },
+  "steps": { "amount": "0.1", "price": "0.001" },
+  "suspended": "system_messages.market_suspended",
+  "unlisted": true
+}
+```
+
+`suspended` mantıksal değer değil metindir ve işlem gören paritede hiç gönderilmez.
+24 Aralık'ta listedeki 475 pariteden 16'sı kaldırılmıştı ve hiçbirinin ticker'ı yoktu; dördü
+yalnızca `unlisted` taşıyordu, yani tek alana bakmak yetmez.
+
+## WebSocket V2 (beta): ilk ölçüm
+
+Adres `wss://api.paribu.com/v1/wapi/stream`, anahtarsızdır. Kanallar `orderbook`,
+`book-ticker`, `match-price` ve `matches`; biçim `kanal:parite`. 24 saatlik özet kanalı
+yoktur. Belge biçimin değişebileceğini söyler. Henüz koda yazılmadı.
+
+Belgede yazmayan ve uygulamayı doğrudan etkileyen davranışlar (24 Aralık 2026):
+
+- Tek istekte birden çok kanal istenirse onay **aynı `id` ile parça parça** gelebilir (D-56).
+- Emir defterinin anlık görüntüsü **onaydan önce** gelebilir.
+- Zaten açık bir kanala yeniden abone olmak onay döndürür ama yeni anlık görüntü göndermez.
+- `id` metin olmalıdır. Sayı gönderilirse `3001 invalid JSON` döner ve hata `id` taşımaz;
+  isteği bekleyen taraf yanıtı eşleyemez.
+- Tanınmayan parite `5004 market inventory unavailable` alır.
 
 ## Kimlik doğrulama
 
@@ -184,14 +240,19 @@ dondurulmamıştır. Şemaları çıkarılmadan koda yazılmayacaktır.
 | İşlem geçmişi | `account/trades-history` |
 | Transferler | `account/transfers` |
 | Yatırma ve çekme | `deposit-and-withdrawals/*` |
-| WebSocket akışları | `streams-v2/overview`, `public-streams`, `private-streams` |
-| İstek limitleri | `error-handling/rate-limiting` |
-| Hata kodları | `error-handling/common-error-codes` |
+| Private WebSocket akışları | `streams-v2/private-streams` |
 
 WebSocket tarafında public akışların kimlik doğrulama gerektirmediği, private akışların ise
 bağlantı başına API anahtarı istediği belirtiliyor.
 
+## İstek limitleri
+
+`GET` istekleri dakikada 100.000 ağırlıklık bir kotadan düşer; ticker 1, emir defteri 2
+ağırlıktadır. `/trades` ve `/initials/config` için ağırlık belgelenmemiştir. Aşımda 429 ve
+`Retry-After` gelir. Limit kullanıcı başına tanımlıdır; anahtarsız istekler için ayrı bir
+değer verilmez.
+
 ## Kaynaklar
 
 - `docs.paribu.com/api` ve alt sayfaları, 4 Eylül 2026
-- Canlı uç denemeleri, 4 Eylül 2026: `api.paribu.com/market/ticker`, `api.paribu.com/orderbook`
+- Canlı uç denemeleri, 4 Eylül ve 24 Aralık 2026

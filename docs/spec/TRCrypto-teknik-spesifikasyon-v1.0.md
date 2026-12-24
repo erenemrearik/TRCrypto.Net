@@ -1635,3 +1635,28 @@ Birim testleri bunu göremedi, çünkü sabit bir yanıtın çözümlenmesini de
 gönderilen isteği değil. Hatayı, işlem geçmişinde kaydı olan bir emrin listede bulunmaması
 gösterdi. `OrderQueryRequestTests` artık isteğin kendisini, `PrivateReadTests` ise canlı
 hesapta her işlemin emrinin listede olduğunu denetler.
+
+---
+
+## E.16 Paribu Herkese Açık Uçlar
+
+### D-55. `/initials/config`, `User-Agent` taşımayan isteği boş gövdeli 403 ile reddeder
+
+Belge uç için "kimlik doğrulama gerekmez" der ve başlık koşulundan söz etmez. Canlı ölçüm
+(24 Aralık 2026): `User-Agent` varken 200, yokken 403 ve boş gövde. `/orderbook` aynı isteği
+başlıksız da kabul eder.
+
+CryptoExchange.Net bu başlığı göndermez. Fixture'a dayanan birim testlerinin tamamı
+geçiyordu; hatayı canlı test buldu ve ilk hâliyle "geçersiz JSON" olarak görünüyordu.
+Kütüphane artık her istekte kendini tanıtır ve JSON olmayan hata gövdesinde durum kodunu
+bildirir. `Istemci_kendini_User_Agent_ile_tanitir` ve
+`Bos_govdeli_hata_durum_kodunu_bildirir` testleri bunu sabitler.
+
+### D-56. Çok kanallı akış aboneliğinin onayı parçalanır
+
+V2 akış belgesi, birden çok kanal içeren bir istek için tüm kanalları taşıyan tek bir onay
+gösterir. Canlı ölçümde dört kanallık istek aynı `id` ile iki onay aldı: önce üç kanal,
+ardından emir defteri; anlık görüntü ise emir defteri onayından önce geldi.
+
+İlk onayı isteğin tamamının yanıtı sayan bir istemci, kalan kanalın başarısızlığını
+göremez. Akışlar koda yazılırken her kanal ayrı bir istekle abone edilecektir.

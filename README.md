@@ -63,7 +63,7 @@ TRCrypto her borsa için **iki yüzey** sunar:
   <td><a href="https://www.nuget.org/packages/TRCrypto.CoinTR"><img src="https://img.shields.io/nuget/vpre/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=" alt="TRCrypto.CoinTR NuGet"></a></td>
 </tr>
 <tr>
-  <td><code>TRCrypto.Paribu</code></td><td>Uç envanteri çıkarıldı</td>
+  <td><code>TRCrypto.Paribu</code></td><td>Geliştiriliyor: herkese açık REST</td>
   <td><img src="https://img.shields.io/badge/s%C4%B1rada-1F3E8C?style=flat-square" alt="sırada"></td>
   <td>—</td>
 </tr>
