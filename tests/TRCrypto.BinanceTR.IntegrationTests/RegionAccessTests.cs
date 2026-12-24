@@ -1,3 +1,4 @@
+using System.Net;
 using Xunit;
 
 namespace TRCrypto.BinanceTR.IntegrationTests;
@@ -21,5 +22,35 @@ public class RegionAccessTests
     public void Yalnizca_engel_sayfasi_taninir(string body, bool expected)
     {
         Assert.Equal(expected, RegionAccess.IsBlockPage(body));
+    }
+
+    /// <remarks>
+    /// Yoklama bir sure 2xx disi yaniti govdesine bakmadan "engel degil" sayiyordu; testler
+    /// runner'da atlanmak yerine kirilmaya devam etti.
+    /// </remarks>
+    [Theory]
+    [InlineData(HttpStatusCode.OK)]
+    [InlineData(HttpStatusCode.Forbidden)]
+    [InlineData(HttpStatusCode.NotFound)]
+    public async Task Engel_sayfasi_durum_kodundan_bagimsiz_taninir(HttpStatusCode status)
+    {
+        using var http = new HttpClient(new StubHandler(status, "<body><embed src='/not-support'/></body>"));
+
+        Assert.NotNull(await RegionAccess.ProbeAsync(http));
+    }
+
+    [Fact]
+    public async Task Baska_bir_hata_engel_sayilmaz()
+    {
+        using var http = new HttpClient(new StubHandler(HttpStatusCode.BadGateway, "<body>502</body>"));
+
+        Assert.Null(await RegionAccess.ProbeAsync(http));
+    }
+
+    private sealed class StubHandler(HttpStatusCode status, string body) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
+            => Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(body) });
     }
 }

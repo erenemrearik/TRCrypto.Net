@@ -23,19 +23,27 @@ internal static class RegionAccess
     private const string ProbeUrl = "https://www.binance.tr/open/v1/common/time";
     private const string BlockMarker = "/not-support";
 
-    private static readonly Lazy<Task<string?>> _probe = new(ProbeAsync);
+    private static readonly Lazy<Task<string?>> _probe = new(ProbeOnceAsync);
 
     /// <summary>
     /// Bolge engeli varsa atlama nedeni, yoksa <c>null</c>.
     /// </summary>
     public static Task<string?> SkipReasonAsync() => _probe.Value;
 
-    private static async Task<string?> ProbeAsync()
+    private static async Task<string?> ProbeOnceAsync()
+    {
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+        return await ProbeAsync(http).ConfigureAwait(false);
+    }
+
+    internal static async Task<string?> ProbeAsync(HttpClient http)
     {
         try
         {
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-            var body = await http.GetStringAsync(ProbeUrl).ConfigureAwait(false);
+            // GetStringAsync 2xx disi yanitta govdeyi vermeden istisna firlatir; engel
+            // sayfasi boyle bir kodla gelirse taninmazdi.
+            using var response = await http.GetAsync(ProbeUrl).ConfigureAwait(false);
+            var body = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
 
             return IsBlockPage(body)
                 ? "Binance TR bu bolgeden gelen istekleri engelliyor (/not-support sayfasi dondu). " +
