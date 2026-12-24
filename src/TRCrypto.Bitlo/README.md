@@ -1,13 +1,13 @@
 # TRCrypto.Bitlo
 
-Bitlo REST API'si için .NET client kütüphanesi.
+Bitlo REST ve WebSocket API'si için .NET client kütüphanesi.
 [CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) üzerine kuruludur.
 
 > **Resmi değildir.** Bu paket bağımsız bir çalışmadır; Bitlo ile bir bağlantısı yoktur.
 
 > [!WARNING]
-> **Geliştirme aşamasındadır ve NuGet'te yoktur.** Herkese açık REST uçları hazır ve canlı
-> doğrulandı. WebSocket akışları ile hesap ve emir uçları henüz yok.
+> **Geliştirme aşamasındadır ve NuGet'te yoktur.** Herkese açık REST uçları ve
+> WebSocket akışları hazır ve canlı doğrulandı. Hesap ve emir uçları henüz yok.
 
 Hedef platformlar: `net8.0` · `net9.0` · `net10.0` · `netstandard2.0` · `netstandard2.1`
 
@@ -27,6 +27,20 @@ if (!result.Success)
 
 Console.WriteLine($"{result.Data.LastPrice:N0} (%{result.Data.ChangePercentage:N2})");
 ```
+
+Canlı emir defteri:
+
+```csharp
+var socket = new BitloSocketClient();
+
+var subscription = await socket.SpotApi.SubscribeToOrderBookUpdatesAsync("BTC-TRY", update =>
+    Console.WriteLine($"{update.Data.Bids[0].Price} / {update.Data.Asks[0].Price}"));
+
+if (!subscription.Success)
+    Console.WriteLine(subscription.Error);
+```
+
+Defterin bir yönü boş olabilir; gerçek kodda dizinin uzunluğunu denetleyin.
 
 ## Sembol formatı
 
@@ -49,6 +63,16 @@ BitloExchange.FormatSymbol("BTC", "TRY", TradingMode.Spot);  // "BTC-TRY"
 
 Paylaşılan yüzey parite, ticker, emir defteri, son işlem ve mum arayüzlerini uygular.
 
+## Desteklenen akışlar
+
+| Kanal | Metod | İçerik |
+|---|---|---|
+| `/topic/ticker/all` | `SubscribeToTickerUpdatesAsync` | Tüm paritelerin ya da tek paritenin 24 saatlik özeti, saniyede bir |
+| `/topic/market/{parite}` | `SubscribeToOrderBookUpdatesAsync` | Emir defterinin tamamı, her yönde en fazla 50 kademe |
+
+Paylaşılan yüzey ticker, tüm ticker'lar ve emir defteri akışlarını uygular. Borsa işlem, mum ve
+kullanıcı akışı sunmaz.
+
 ## Bilinmesi gerekenler
 
 - **Tanınmayan parite çoğu uçta hata değildir.** Ticker ve emir defteri HTTP 200 ile boş gövde,
@@ -63,6 +87,15 @@ Paylaşılan yüzey parite, ticker, emir defteri, son işlem ve mum arayüzlerin
   istediğiniz aralığın dışını ayıklar.
 - **Parite listesi kapalı pariteleri de içerir.** `IsTrading` ile ayırın. Kapalı paritenin
   ticker'ı gelmeye devam eder ama fiyatı eskidir; en iyi alış ve satış `0` görünür.
+- **Emir defteri akışı REST de kullanır.** Akış yalnızca farkları gönderir ve bunların bir kısmı
+  sırasız gelir. Kütüphane ilk görüntüyü REST'ten alır, farkları sıraya dizer ve size her zaman
+  defterin tamamını verir. Sıra bozulursa ya da bağlantı koparsa görüntüyü kendisi yeniler.
+- **Borsa abonelikleri onaylamaz.** Yanlış parite yazıldığında akış hata vermeden susar. Kütüphane
+  bu yüzden ilk veriyi bekler ve tanınmayan pariteye `UnknownSymbol` döndürür.
+- **Tek paritenin ticker akışı da bütün listeyi indirir.** Saniyede yaklaşık 100 KB gelir ve
+  istediğiniz parite kütüphanede süzülür. Az sayıda parite için REST daha hafiftir.
+- **24 saatlik hacim kaynağa göre değişir.** Ticker'daki hacim, aynı sürenin mumları toplanınca
+  çıkan değerden yaklaşık %15 yüksek ölçüldü. Borsa farkı açıklamıyor.
 - **İstek limiti borsanın değil, kütüphanenindir.** Borsa bir limit yayımlamadığı için sunucu
   başına saniyede 10 istek uygulanır. `RateLimiterEnabled = false` ile kapatılabilir.
 - **İstemci kendini tanıtır.** Borsanın güvenlik duvarı bazı istemci adlarını 403 ile engeller;

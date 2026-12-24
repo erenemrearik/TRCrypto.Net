@@ -230,7 +230,7 @@ const roadmap = [
   },
   {
     id: 'TRCrypto.Bitlo',
-    scope: 'Piyasa verisi · mum · SharedApis',
+    scope: 'Piyasa verisi · WebSocket · SharedApis',
     status: { label: 'geliştiriliyor', tone: 'wait' },
     page: 'bitlo',
   },

@@ -13,7 +13,7 @@
 | Piyasa verisi | `https://api4.bitlo.com` |
 | Mumlar | `https://api3.bitlo.com` |
 | Hesap ve emir | `https://api.bitlo.com` |
-| Akış | `wss://api4.bitlo.com/ws`, STOMP protokolü |
+| Akış | `wss://api4.bitlo.com/ws/websocket`, STOMP 1.2 |
 | Sembol biçimi | `BTC-TRY`, büyük harf ve tireli |
 | Quote varlıklar | `TRY` ve `USDT` |
 | İstek limiti | Belgelenmemiş |
@@ -107,7 +107,41 @@ Belgede vardır, gerçek hesapta denenmedi ve kütüphanede yoktur.
 | POST | `/market/order` |
 | POST | `/market/cancel` |
 
-## Akış (dondurulmamış)
+## Akış (canlı doğrulandı)
 
-Belge iki kanal yazar: `/topic/ticker/all` ve `/topic/market/{parite}`. Mesaj gövdelerini
-göstermez. Protokol düz JSON değil STOMP'tur; canlı ölçülmeden yazılmayacak.
+Belgedeki `wss://api4.bitlo.com/ws` adresi bir SockJS ucudur ve doğrudan WebSocket bağlantısını
+HTTP 400 ile reddeder. Ham WebSocket `/ws/websocket` yolundadır (D-63).
+
+| Kanal | Belgede | İçerik |
+|---|---|---|
+| `/topic/ticker/all` | var | Bütün paritelerin özeti, saniyede bir, yaklaşık 100 KB. Alanlar REST ile aynı |
+| `/topic/market/{parite}` | var | Emir defteri farkları; görüntü gönderilmez |
+| `/topic/ticker/{parite}` | yok | Özet, 2 ile 3 saniyede bir. `ask` ve `bid` yok, hacim farklı (D-65); kütüphane kullanmaz |
+
+Belgenin Java örneğindeki `/topic/ticker/*` ve `/topic/market/*` joker kanallarından ikincisi
+denendi ve bütün paritelerin farklarını tek abonelikte taşıdı. Kütüphane kullanmaz.
+
+### Oturum
+
+| Gönderilen | Yanıt |
+|---|---|
+| `CONNECT` | `CONNECTED`, `heart-beat:0,0` |
+| Oturum açmadan `SUBSCRIBE` | Yanıt ve veri yok |
+| Geçerli `SUBSCRIBE`, `receipt` başlığıyla | Onay yok, veri gelir |
+| Tanınmayan ya da küçük harfli parite, var olmayan kanal | Yanıt ve veri yok |
+| Kanal adı olmayan `SUBSCRIBE` | `ERROR` ve bağlantının kapanması |
+
+Hiç trafik olmayan bağlantı 60. saniyede kapandı. 30 saniyede bir satır sonu gönderen bağlantı
+400 saniyelik ölçüm boyunca açık kaldı.
+
+### Emir defteri farkı
+
+| Alan | Anlamı |
+|---|---|
+| `beginSequenceId`, `endSequenceId` | Sıra numarası; REST'teki `sequenceId` ile aynı sayaç |
+| `bids`, `asks` | `["fiyat", "miktar"]` dizileri; miktar `0` ise kademe silinmiştir |
+| `timestamp` | Milisaniye |
+
+Gözlenen bütün farklarda iki sıra numarası eşitti ve yalnızca bir kademe değişiyordu. REST
+görüntüsüne farklar sırayla uygulandığında, ardından alınan sekiz REST görüntüsünün hepsiyle
+kademe kademe aynı defter çıktı.

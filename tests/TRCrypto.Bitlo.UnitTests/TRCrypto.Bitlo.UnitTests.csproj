@@ -4,6 +4,11 @@
     <ProjectReference Include="..\..\src\TRCrypto.Bitlo\TRCrypto.Bitlo.csproj" />
   </ItemGroup>
 
+  <!-- FakeStompServer Kestrel uzerinde calisir. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
   <ItemGroup>
     <EmbeddedResource Include="Fixtures\**\*.json" />
   </ItemGroup>

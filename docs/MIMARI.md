@@ -93,6 +93,8 @@ Bu projenin asıl değeri burada: aşağıdakilerin hiçbiri hata döndürmez.
 | Paribu | Tanınmayan paritede emir defteri HTTP 200 ile `null` döndürür |
 | Bitlo | Tanınmayan paritede ticker ve emir defteri HTTP 200 ile boş gövde döndürür (D-59) |
 | Bitlo | Sunulmayan mum aralığı hata değil, "veri yok" yanıtı alır (D-60) |
+| Bitlo | Oturum açılmadan ya da yanlış pariteye yapılan abonelik hata vermez, veri de gelmez (D-63) |
+| Bitlo | Emir defteri farklarının yaklaşık yüzde biri sırasız gelir (D-64) |
 | Bitlo | Mum aralığının iki ucu da saat başına yuvarlanır; en yeni 15 dakikalık mumlar eksik kalır (D-61) |
 
 Kütüphane bunların çoğunu ya düzeltir ya da ağa çıkmadan reddeder. Binance TR'nin boş dönen iki
@@ -111,6 +113,10 @@ Emir defteri borsaya göre değişir. BtcTurk ve CoinTR her seferinde görüntü
 TR kademeli görüntü ve fark akışını ayrı sunar. Paribu bir görüntü ve ardından farklar
 gönderir; kütüphane bunları birleştirir, sıra atlanırsa yanlış defter göstermek yerine yeni
 görüntü ister.
+
+Bitlo yalnızca farkları gönderir ve bir kısmını sırasız teslim eder. Kütüphane görüntüyü REST'ten
+alır, farkları sıraya dizer. Bunun için WebSocket istemcisi içinde bir REST istemcisi taşır;
+bunu yapan tek adaptördür. Kanal adı pariteyi de içerdiği için `AddTopicMapping` gerekmez.
 
 ---
 

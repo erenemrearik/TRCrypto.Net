@@ -41,7 +41,7 @@ borsa bağımsız bir pakettir ve iki yüzey sunar:
 | [`TRCrypto.BinanceTR`](src/TRCrypto.BinanceTR/README.md) | ✅ | ✅ | ✅ | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.BinanceTR?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.BinanceTR) |
 | [`TRCrypto.CoinTR`](src/TRCrypto.CoinTR/README.md) | ✅ | ✅ | henüz yok | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.CoinTR) |
 | [`TRCrypto.Paribu`](src/TRCrypto.Paribu/README.md) | ✅ | ✅ | henüz yok | geliştiriliyor |
-| [`TRCrypto.Bitlo`](src/TRCrypto.Bitlo/README.md) | ✅ | henüz yok | henüz yok | geliştiriliyor |
+| [`TRCrypto.Bitlo`](src/TRCrypto.Bitlo/README.md) | ✅ | ✅ | henüz yok | geliştiriliyor |
 
 > [!WARNING]
 > **Emir verme ve iptal henüz canlı denenmedi.** BtcTurk ve Binance TR'de imzalama ile okuma
