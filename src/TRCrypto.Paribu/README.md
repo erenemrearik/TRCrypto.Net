@@ -1,13 +1,13 @@
 # TRCrypto.Paribu
 
-Paribu REST API'si için .NET client kütüphanesi.
+Paribu REST ve WebSocket API'leri için .NET client kütüphanesi.
 [CryptoExchange.Net](https://github.com/JKorf/CryptoExchange.Net) üzerine kuruludur.
 
 > **Resmi değildir.** Bu paket bağımsız bir çalışmadır; Paribu ile bir bağlantısı yoktur.
 
 > [!WARNING]
-> **Geliştirme aşamasındadır ve NuGet'te yoktur.** Herkese açık REST uçları hazır ve canlı
-> doğrulandı. WebSocket, hesap ve emir uçları henüz yok.
+> **Geliştirme aşamasındadır ve NuGet'te yoktur.** Herkese açık REST uçları ve
+> WebSocket akışları hazır, ikisi de canlı doğrulandı. Hesap ve emir uçları henüz yok.
 
 Hedef platformlar: `net8.0` · `net9.0` · `net10.0` · `netstandard2.0` · `netstandard2.1`
 
@@ -26,6 +26,23 @@ if (!result.Success)
 }
 
 Console.WriteLine($"{result.Data[0].LastPrice:N0} (%{result.Data[0].ChangePercentage:N2})");
+```
+
+### Gerçek zamanlı
+
+```csharp
+var socket = new ParibuSocketClient();
+
+var sub = await socket.SpotApi.SubscribeToOrderBookUpdatesAsync("btc_tl",
+    update => Console.WriteLine($"{update.Data.Bids[0].Price} / {update.Data.Asks[0].Price}"));
+if (!sub.Success)
+{
+    Console.WriteLine(sub.Error);
+    return;
+}
+
+// ...
+await sub.Data.CloseAsync();
 ```
 
 ## Sembol formatı
@@ -50,8 +67,16 @@ dışarıda bırakırdı.
 | `/orderbook` | `GetOrderBookAsync` |
 | `/trades` | `GetTradesAsync` |
 
-Paylaşılan yüzey parite, ticker, emir defteri ve son işlem arayüzlerini uygular. Borsa mum
-ucu sunmadığı için mum arayüzü yoktur.
+| Akış kanalı | Metod |
+|---|---|
+| `orderbook` | `SubscribeToOrderBookUpdatesAsync` |
+| `book-ticker` | `SubscribeToBookTickerUpdatesAsync` |
+| `match-price` | `SubscribeToLastPriceUpdatesAsync` |
+| `matches` | `SubscribeToTradeUpdatesAsync` |
+
+Paylaşılan yüzey REST'te parite, ticker, emir defteri ve son işlem arayüzlerini; akışta emir
+defteri, en iyi fiyat ve işlem arayüzlerini uygular. Borsa mum ucu ve 24 saatlik özet akışı
+sunmadığı için mum arayüzü ile akış üzerinden ticker arayüzü yoktur.
 
 ## Bilinmesi gerekenler
 
@@ -61,5 +86,13 @@ ucu sunmadığı için mum arayüzü yoktur.
 - **Parite listesi kaldırılmış pariteleri de içerir.** `IsTrading` ile ayırın.
 - **Sınırlar istemcide denetlenir.** Emir defteri 1-100 kademe, işlemler 1-20 kayıt kabul
   eder. Borsa emir defterinde sınır dışı değeri hata vermeden düzeltir; kütüphane reddeder.
+- **Emir defteri akışı her seferinde tam defteri verir.** Borsa bir görüntü ve ardından
+  farklar gönderir; birleştirmeyi kütüphane yapar. Bir fark atlanırsa yanlış defter
+  göstermek yerine yeni görüntü istenir ve gelene kadar güncelleme gelmez.
+- **En iyi fiyat akışında bir taraf boş olabilir.** Native modelde bu alan `null` gelir.
+  Paylaşılan model iki tarafı da zorunlu tuttuğu için böyle bir güncelleme iletilmez.
+- **Akış API'si beta'dır.** Borsa mesaj biçiminin değişebileceğini belirtir.
+- **Bağlantı sayısı sınırlıdır.** Borsa adres başına 8 bağlantıya izin verir. Tek bir
+  `ParibuSocketClient` kullanın; bağımlılık enjeksiyonu istemciyi tekil kaydeder.
 - **İstemci kendini tanıtır.** Parite listesi `User-Agent` taşımayan isteği boş gövdeli 403
   ile reddettiği için her istek `TRCrypto.Paribu/<sürüm>` başlığını taşır.

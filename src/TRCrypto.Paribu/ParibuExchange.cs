@@ -1,4 +1,5 @@
 using CryptoExchange.Net.RateLimiting;
+using CryptoExchange.Net.RateLimiting.Filters;
 using CryptoExchange.Net.RateLimiting.Guards;
 using CryptoExchange.Net.RateLimiting.Interfaces;
 using CryptoExchange.Net.SharedApis;
@@ -66,6 +67,16 @@ public static class ParibuExchange
         return canonical == "TRY" ? "tl" : canonical.ToLowerInvariant();
     }
 
+    /// <summary>Native sembolu denetler ve kucuk harfe cevirir.</summary>
+    /// <remarks>
+    /// Emir defteri ve islemler buyuk harfi kabul eder; ticker ayni sembol icin 500,
+    /// akis ise "malformed channel" dondurur. Tutarsizlik cagirana birakilmaz.
+    /// </remarks>
+    internal static string NormalizeSymbol(string symbol)
+        => string.IsNullOrWhiteSpace(symbol)
+            ? throw new ArgumentException("Sembol bos olamaz.", nameof(symbol))
+            : symbol.ToLowerInvariant();
+
     /// <summary>
     /// Base ve quote varligi Paribu'nun bekledigi native sembol adina cevirir.
     /// </summary>
@@ -100,6 +111,8 @@ public class ParibuRateLimiters
 {
     internal IRateLimitGate Rest { get; private set; }
 
+    internal IRateLimitGate Socket { get; private set; }
+
     /// <summary>Bir istek limitine takildiginda tetiklenir.</summary>
     public event Action<RateLimitEvent>? RateLimitTriggered;
 
@@ -124,6 +137,24 @@ public class ParibuRateLimiters
                 TimeSpan.FromMinutes(1),
                 RateLimitWindowType.Fixed));
 
+        // Belgelenen anonim sinirlar: 5 dakikada 24 baglanti denemesi, baglanti basina
+        // saniyede 5 abonelik istegi. Asilirsa el sikisma 429 ile reddedilir.
+        Socket = new RateLimitGate("Socket")
+            .AddGuard(new RateLimitGuard(
+                RateLimitGuard.PerHost,
+                new IGuardFilter[] { new LimitItemTypeFilter(RateLimitItemType.Connection) },
+                24,
+                TimeSpan.FromMinutes(5),
+                RateLimitWindowType.Sliding))
+            .AddGuard(new RateLimitGuard(
+                RateLimitGuard.PerConnection,
+                new IGuardFilter[] { new LimitItemTypeFilter(RateLimitItemType.Request) },
+                5,
+                TimeSpan.FromSeconds(1),
+                RateLimitWindowType.Sliding));
+
+        Socket.RateLimitTriggered += x => RateLimitTriggered?.Invoke(x);
+        Socket.RateLimitUpdated += x => RateLimitUpdated?.Invoke(x);
         Rest.RateLimitTriggered += x => RateLimitTriggered?.Invoke(x);
         Rest.RateLimitUpdated += x => RateLimitUpdated?.Invoke(x);
     }

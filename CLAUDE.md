@@ -23,8 +23,8 @@ Yalnızca resmi dokümantasyondan ya da canlı denemeden doğrulanmış uçlar y
 Doğrulanamayan bir uç, tahmin edilerek yazılmak yerine `docs/vendor/` altında
 "dondurulmamış" olarak işaretlenir.
 
-Borsaların dokümantasyonu eksik ve zaman zaman yanlıştır. Şimdiye kadar 56 sapma tespit
-edildi ve `docs/spec/` ekinde D-1 ile D-56 arasında numaralanarak belgelendi. Bir davranışı
+Borsaların dokümantasyonu eksik ve zaman zaman yanlıştır. Şimdiye kadar 58 sapma tespit
+edildi ve `docs/spec/` ekinde D-1 ile D-58 arasında numaralanarak belgelendi. Bir davranışı
 doğrulamadan koda yazmak, bu listenin uzamasına değil, sessiz hatalara yol açar.
 
 ### 2. Sessiz başarısızlıklar en tehlikelisidir
@@ -137,7 +137,7 @@ examples/TRCrypto.Examples.Dashboard/  Uc borsali canli piyasa panosu
 docs/DURUM.md                  Nerede kaldık, ne kaldı
 docs/credentials/              Borsa başına API anahtarı rehberi
 docs/vendor/                   Doğrulanmış uç envanteri
-docs/spec/                     Teknik spesifikasyon ve D-1..D-56 doğrulama ekleri
+docs/spec/                     Teknik spesifikasyon ve D-1..D-58 doğrulama ekleri
 docs/index.html                Üretilen dokümantasyon sitesi
 tools/lib/facts.mjs            Depodan türetilen sayılar; site ve denetim buradan okur
 tools/site/                    Siteyi üreten betikler
@@ -306,8 +306,8 @@ paylaşılan okuma yüzeyi, hepsi canlı doğrulandı. Private uçlar yayımlanm
 dokümantasyondaki imzalama tarifi çalışmıyor, kütüphanedeki şema çalışan bir
 entegrasyondan doğrulandı ama gerçek bir hesapta denenmedi.
 
-**Paribu** geliştiriliyor. Herkese açık dört REST ucu ve paylaşılan okuma yüzeyi yazıldı ve
-canlı doğrulandı; sırada V2 akışları var. İmzalama belgeden yazıldı, gerçek bir hesapta
+**Paribu** geliştiriliyor. Herkese açık dört REST ucu, dört WebSocket kanalı ve paylaşılan
+okuma yüzeyi yazıldı ve canlı doğrulandı. İmzalama belgeden yazıldı, gerçek bir hesapta
 denenmedi. Paket `IsPackable=false` ile yayından uzak tutulur: yayın işi `src/` altındaki
 her projeyi paketler ve NuGet'e giden bir sürüm silinemez. Envanter:
 `docs/vendor/paribu-capabilities.md`.

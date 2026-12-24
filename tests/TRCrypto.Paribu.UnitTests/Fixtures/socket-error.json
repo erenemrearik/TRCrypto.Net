@@ -1,0 +1,10 @@
+{
+  "r": {
+    "code": 5004,
+    "id": "3",
+    "msg": "market inventory unavailable: book-ticker:yok_tl",
+    "t": "error"
+  },
+  "e": "status",
+  "E": 1798071086617
+}
