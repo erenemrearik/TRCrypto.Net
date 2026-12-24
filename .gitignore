@@ -504,7 +504,10 @@ BenchmarkDotNet.Artifacts/
 
 # Ucuncu taraf agent skill'leri; skills-lock.json ile yeniden kurulur:
 #   npx skills add JKorf/cryptoexchange-skills-hub --skill cryptoexchange-net
-.claude/skills/
+# Projenin kendi skill'leri depoda tutulur.
+.claude/skills/*
+!.claude/skills/verify/
+!.claude/skills/upgrade-cryptoexchange/
 
 # Artifact olarak yayinlanmak uzere uretilen site kopyasi (docs/index.html commit edilir)
 docs/.site-artifact.html

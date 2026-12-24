@@ -184,10 +184,12 @@ Giriş mesajı, resmi dokümantasyondaki biçimiyle:
 [114, { "type": 114, "publicKey": "...", "timestamp": 0, "nonce": 3000, "signature": "..." }]
 ```
 
-> ⚠️ İmza **REST'ten farklı üretiliyor gibi görünüyor**: dokümantasyon imzanın
-> `publicKey + nonce` üzerinden hesaplandığını söylüyor, REST ise `apiKey + stamp`
-> kullanıyor. Bu fark canlı bir hesapla doğrulanmadan uygulanmamalıdır, çünkü yanlış
-> imza sessizce başarısız olur.
+> ⚠️ İmza **REST'ten farklıdır**: burada `publicKey + nonce`, REST'te `apiKey + stamp`
+> imzalanır. Fark gerçek bir hesapta doğrulandı (D-30). Yanlış biçim yalnızca
+> `Unauthorized - Invalid Signature` döndürür, nedenini söylemez.
+
+Giriş çalışıyor, ama emir ve bakiye mesajlarının gövdesi belgelenmemiş ve yalnızca hesapta
+hareket olduğunda geliyor (D-31). Akış bu yüzden uygulanmadı.
 
 **Emir iptalinin kesinleşmesi kanal 452 (`OrderDelete`) üzerinden duyurulur.**
 REST `DELETE /api/v1/order` çağrısının 200 dönmesi iptalin tamamlandığı anlamına
@@ -197,9 +199,9 @@ gelmez; kesinleşme yalnızca bu akıştan öğrenilir.
 
 ## Henüz doğrulanmamış
 
-- 401 (TickerAll), 422 (TradeSingle), 432 (OrderBookDifference) gövdeleri
+- 422 (TradeSingle), 432 (OrderBookDifference) gövdeleri
 - `S` alanındaki 0/1 değerlerinin hangi yöne karşılık geldiği
-- Private akışın tamamı (canlı hesap gerekiyor)
+- Private akış mesajlarının gövdeleri (hesapta emir hareketi gerekiyor)
 - Ping/pong ya da kalp atışı mekanizması
 - Bağlantı limiti: dokümantasyon dakikada 15 bağlantı isteği, aşımda 60 sn engel
   belirtiyor (abonelik istekleri bu limite dahil değil)

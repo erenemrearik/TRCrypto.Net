@@ -65,8 +65,8 @@ işaretlenir ve `--prerelease` olmadan kurulmaz.
 ## [1.1.0] - 14 Ocak 2027
 ```
 
-Bu başlık önemlidir: sitenin giriş sayfası yayınlanan sürümü buradan okur. Başlık
-`[Yayınlanmadı]` kaldıkça site "henüz yayınlanmadı" der.
+Bu başlığı yalnızca yayın PR'ında açın: sitenin giriş sayfası yayındaki sürümü buradan okur.
+Başlık `[Yayınlanmadı]` olursa site mevcut sürümü de "yayınlanmadı" gösterir.
 
 ### 3. Sürüm numarasını belgelere yazın
 
@@ -96,13 +96,16 @@ Sonuncusu canlı borsalara bağlanır ve en çok atlanan adımdır. Atlamayın: 
 hazırlanırken derleme ve testlerin tamamı geçtiği halde her paylaşılan çağrının
 reddedildiğini yalnızca bu adım gösterdi.
 
-### 5. Commit'leyip gönderin, CI'ın yeşil olmasını bekleyin
+### 5. PR açın, CI'ın yeşil olmasını bekleyin
 
 ```cmd
+git switch -c release/1.1.0
 git add -A
 git commit -m "Prepare 1.1.0"
-git push origin main
+git push -u origin release/1.1.0
 ```
+
+Bir PR açın ve CI yeşil olunca birleştirin.
 
 CI üç iş çalıştırır: derleme ve test, dokümantasyon sitesi, secret taraması. Üçü yeşil
 olmadan etikete geçmeyin. Durum: <https://github.com/erenemrearik/TRCrypto.Net/actions>
@@ -110,6 +113,8 @@ olmadan etikete geçmeyin. Durum: <https://github.com/erenemrearik/TRCrypto.Net/
 ### 6. Etiketi atın
 
 ```cmd
+git switch main
+git pull
 git tag -a v1.1.0 -m "TRCrypto.Net 1.1.0"
 git push origin v1.1.0
 ```
@@ -153,7 +158,7 @@ Paketler: <https://www.nuget.org/profiles/arikerenemre>
 
 ### 9. Durum belgelerini ve doğrulama tabanını güncelleyin
 
-`docs/DURUM.md` ve `CLAUDE.md` içinde sürümün yayında olduğunu yazın.
+`docs/DURUM.md` içinde sürümün yayında olduğunu yazın.
 
 `src/Directory.Build.props` içindeki `PackageValidationBaselineVersion` değerini az önce
 yayınlanan sürüme çekin. Unutulursa bir sonraki yayın eski bir sürümle karşılaştırılır ve
@@ -170,7 +175,7 @@ Siteyi yeniden üretip commit'leyin.
 |---|---|
 | İşler 2 saniyede düşüyor, adımların hiçbiri çalışmamış | GitHub hesabı fatura nedeniyle kilitli; iş kaydında "account is locked due to a billing issue" yazar. Yayın da Actions üzerinde çalıştığı için kilit kalkmadan NuGet'e hiçbir şey gitmez. GitHub, Settings, Billing bölümünden çözülür |
 | `dotnet pack` `CP0002`, `CP0009` gibi bir hatayla durdu | Taban sürüme göre kırıcı bir API değişikliği var. Değişikliği geri alın ya da ana sürümü artırın; yukarıdaki 1. adım |
-| CI kod değişmeden kırmızıya döndü, `NU1902` | Bir bağımlılık için yeni güvenlik kaydı açıldı. Önce bağımlılığın gerekli olup olmadığına, sonra yükseltmeye bakılır. Ayrıntı `CLAUDE.md` içinde |
+| CI kod değişmeden kırmızıya döndü, `NU190x` | Bir bağımlılık için yeni güvenlik kaydı açıldı. Önce bağımlılığın gerekli olup olmadığına, sonra yükseltmeye bakılır. Denetim susturulmaz |
 | **NuGet oturumu (OIDC)** adımı hata verdi | NuGet politikası eşleşmedi. Yukarıdaki tablodaki dört alanı kontrol edin, en sık neden ortam adı |
 | Yayın adımı yeşil ama yeni sürüm yok | Aynı numara daha önce yayınlanmış. Akış `--skip-duplicate` kullanır, bu yüzden hata vermeden atlar. Yeni bir numara seçin |
 | Onay düğmesi hiç çıkmadı | GitHub'daki `nuget` ortamı silinmiş ya da onaylayıcı listesi boş |

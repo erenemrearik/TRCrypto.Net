@@ -1,3 +1,8 @@
+> **Okuma notu:** Bu belge projenin Ağustos 2026 tarihli başlangıç spesifikasyonudur ve
+> tarihsel kayıt olarak olduğu gibi korunur. Sürüm, kapsam ve plan bilgileri eskimiştir.
+> Güncel olanlar: [durum](../DURUM.md) ve [mimari](../MIMARI.md). Belgenin yaşayan kısmı,
+> canlı ölçümlerin D numarasıyla yazıldığı **EK: Doğrulama Notları** bölümüdür.
+
 TRCrypto.Net
 Türkiye Kripto Varlık Platformları için .NET Client Ekosistemi
 Teknik Analiz, Sistem Tasarımı ve Developer-Ready Gelistirme Spesifikasyonu

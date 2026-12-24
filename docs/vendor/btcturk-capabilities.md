@@ -55,7 +55,7 @@ Tüm endpoint'ler şu yapıyı döndürür:
 | 3 | GET | `/api/v2/ticker/currency` | `symbol` (ör. `usdt`) | native |
 | 4 | GET | `/api/v2/orderbook` | `pairSymbol` (zor.), `limit` (ops.; dokümantasyon varsayılanı 25, ölçülen varsayılan ve üst sınır **100**, D-53) | `IOrderBookRestClient` |
 | 5 | GET | `/api/v2/trades` | `pairSymbol` (zor.), `last` (ops., **max 50**) | `IRecentTradeRestClient` |
-| 6 | GET | OHLC / kline | ⏳ PR-002'de doğrulanacak | `IKlineRestClient` |
+| 6 | GET | OHLC / kline | Ayrı sunucuda; bkz. [btcturk-kline-and-trades.md](btcturk-kline-and-trades.md) | `IKlineRestClient` |
 
 ### 1: Exchange Info
 
@@ -125,7 +125,7 @@ Tüm endpoint'ler şu yapıyı döndürür:
              "price": "33490", "amount": "0.00032747" }] }
 ```
 
-## Authentication (M2: henüz implement edilmedi)
+## Kimlik doğrulama (gerçek hesapta doğrulandı)
 
 Kaynak: `docs.btcturk.com/docs/authentication/authentication-v1`
 

@@ -82,11 +82,12 @@ burasıdır.
 
 ### Saklama (önerilen: user-secrets)
 
-Değerler repo dizininin **tamamen dışında**, `%APPDATA%\Microsoft\UserSecrets\` altında
+Değerler proje dizininin **tamamen dışında**, `%APPDATA%\Microsoft\UserSecrets\` altında
 durur:
 
 ```bash
-cd tests/TRCrypto.CoinTR.IntegrationTests
+cd <projeniz>
+dotnet user-secrets init
 dotnet user-secrets set "CoinTR:ApiKey"     "..."
 dotnet user-secrets set "CoinTR:ApiSecret"  "..."
 dotnet user-secrets set "CoinTR:Passphrase" "..."

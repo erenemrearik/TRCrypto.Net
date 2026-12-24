@@ -145,7 +145,7 @@ public class StreamTests
     [Fact]
     public void SharedClient_ve_SharedApi_uyelerine_dogrudan_erisilebilir()
     {
-        // Derlendigi surece V1 ve V2 arayuzleri birlestirilmemistir (CLAUDE.md).
+        // Derlendigi surece V1 ve V2 arayuzleri birlestirilmemistir (docs/MIMARI.md).
         using var client = new ParibuSocketClient();
 
         Assert.Same(

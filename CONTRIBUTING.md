@@ -13,10 +13,11 @@ cd TRCrypto.Net
 git config core.hooksPath .githooks
 
 dotnet build -c Release
-dotnet test  -c Release
+dotnet test  -c Release --filter "FullyQualifiedName!~IntegrationTests"
 ```
 
-Gerekli: **.NET 10 SDK** (paket `net8.0`'a kadar geriye dönük hedefler).
+Gerekli: **.NET 10 SDK**. Kanca `gitleaks` kuruluysa tarama yapar; kurulu değilse uyarı
+verip geçer. CI her durumda tarar.
 
 ### İki tür test var
 
@@ -26,8 +27,8 @@ Gerekli: **.NET 10 SDK** (paket `net8.0`'a kadar geriye dönük hedefler).
 | **Canlı** (`*.IntegrationTests`) | Borsanın gerçek API'sine çıkar | Haftalık zamanlanmış iş |
 
 Canlı testler PR akışında çalıştırılmaz: her PR için borsanın istek limitini yakmamak ve
-derlemeyi borsanın erişilebilirliğine bağımlı kılmamak için. Amaçları regresyon yakalamak
-değil, **borsanın değiştiğini** fark etmektir.
+derlemeyi borsanın erişilebilirliğine bağımlı kılmamak için. Binance TR Türkiye dışından
+erişime kapalıdır; bu borsanın canlı testleri GitHub'da atlanır ve yerelde çalıştırılır.
 
 Kimlik bilgisi isteyen canlı testler, anahtar tanımlı değilse **atlanır.** Anahtarı
 olmayan bir katkıcı da her şeyi çalıştırabilir.
@@ -62,7 +63,8 @@ Bağımlılık yoktur; yalnızca Node 18+ gerekir.
 - **README'lerdeki sürüm değişiklik günlüğüyle aynı olmalıdır.** Paket README'leri
   NuGet'e paketin içinde gider; eski sürümü gösteren bir README denetimi durdurur.
 
-Projenin şu anki durumu ve sonraki adımlar: [docs/DURUM.md](docs/DURUM.md)
+Projenin durumu: [docs/DURUM.md](docs/DURUM.md) · Tasarım kararları ve borsa farkları:
+[docs/MIMARI.md](docs/MIMARI.md)
 
 ---
 
@@ -100,7 +102,7 @@ Sıra:
 
 2. **Fixture.** `tests/.../Fixtures/` altına gerçek bir yanıt koyun.
    **Canlı public API'den alınmış yanıt tercih edilir**; resmi örnekler eksik olabiliyor.
-   (Bunun somut örnekleri için `docs/spec/` ekindeki D-7…D-12 bulgularına bakın.)
+   (Somut örnekler: `docs/spec/` ekindeki D numaralı bulgular.)
 
 3. **Test önce.** Testi yazın, **başarısız olduğunu görün**, sonra kodu yazın.
 

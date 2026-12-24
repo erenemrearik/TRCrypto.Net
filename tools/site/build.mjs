@@ -74,6 +74,7 @@ const nav = [
   {
     group: 'Proje',
     pages: [
+      { id: 'mimari', title: 'Mimari ve borsa farkları', file: 'docs/MIMARI.md' },
       { id: 'spesifikasyon', title: 'Teknik spesifikasyon', file: 'docs/spec/TRCrypto-teknik-spesifikasyon-v1.0.md' },
       { id: 'katki', title: 'Katkı rehberi', file: 'CONTRIBUTING.md' },
       { id: 'guvenlik', title: 'Güvenlik bildirimi', file: 'SECURITY.md' },
@@ -221,13 +222,13 @@ const packageNotes = {
 const roadmap = [
   {
     id: 'TRCrypto.Paribu',
-    scope: 'Herkese açık REST · SharedApis',
+    scope: 'Piyasa verisi · WebSocket · SharedApis',
     status: { label: 'geliştiriliyor', tone: 'wait' },
     page: 'paribu',
   },
   {
     id: 'TRCrypto.Clients',
-    scope: 'Üç adaptörü tek bağımlılıkta toplayan paket',
+    scope: 'Bütün adaptörleri tek bağımlılıkta toplayan paket',
     status: { label: 'planlandı', tone: 'wait' },
     page: null,
   },
