@@ -31,7 +31,7 @@ Temel kütüphane CryptoExchange.Net 13.7.0. Bitexen ve ICRYPEX şimdilik kapsam
 |---|---|---|
 | OKX TR | Global OKX ile aynı API; `JK.OKX.Net` ile çalıştı | Adaptör yerine [rehber ve örnek](../examples/TRCrypto.Examples.OkxTr/README.md) |
 | Bybit TR | `Bybit.Net` içinde Türkiye ortamı var; adres TLS hatası verdi, çalıştığı görülmedi | Adaptör gerekmez |
-| Gate TR | 437 TRY paritesi; uç yolları global Gate ile aynı biçimde. Hazır paketle denenmedi | Önce `GateIo.Net` denenir |
+| Gate TR | 437 TRY paritesi; global Gate ile aynı biçimde API, REST adresi ayrı. `GateIo.Net` ile çalıştı | Adaptör yerine [rehber ve örnek](../examples/TRCrypto.Examples.GateTr/README.md) |
 | KuCoin TR | Tek TRY paritesi, 24 saatlik hacmi sıfır | Yazılmaz |
 | Bitexen | Ticker ucunda tek parite (USDT-TRY) | Yazılmaz |
 | ICRYPEX | Kendi API'si var, TRY paritesi yok; belgesi 2023'ten beri güncellenmedi | Yazılmaz |

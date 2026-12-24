@@ -54,6 +54,11 @@ const nav = [
         title: 'OKX TR ile birlikte kullanım',
         file: 'examples/TRCrypto.Examples.OkxTr/README.md',
       },
+      {
+        id: 'gate-tr',
+        title: 'Gate TR ile birlikte kullanım',
+        file: 'examples/TRCrypto.Examples.GateTr/README.md',
+      },
     ],
   },
   {
