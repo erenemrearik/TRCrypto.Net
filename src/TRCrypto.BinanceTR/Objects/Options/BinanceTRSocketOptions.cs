@@ -8,7 +8,11 @@ public class BinanceTRSocketOptions : SocketExchangeOptions<BinanceTREnvironment
     /// <summary>Yeni istemciler icin varsayilan secenekler.</summary>
     internal static BinanceTRSocketOptions Default { get; set; } = new()
     {
-        Environment = BinanceTREnvironment.Live
+        Environment = BinanceTREnvironment.Live,
+
+        // Kutuphanenin varsayilani aciktir ve Debug gunlugune anahtari, imzayi ve dinleme
+        // tokenini yazar. Sorun ararken kullanici acikca acabilir.
+        LogSensitiveData = false
     };
 
     /// <summary>Yeni bir secenek nesnesi olusturur.</summary>

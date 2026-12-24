@@ -59,6 +59,12 @@ desteklemiyor görünür. Derleme geçer, yapısal testler geçer, ama her payla
 `CapabilityAssert` ise bildirilen yeteneklerin uygulanan arayüzlerle birebir örtüştüğünü
 denetler.
 
+### Hassas günlük kapalı gelir
+
+CryptoExchange.Net'in `LogSensitiveData` seçeneği varsayılan olarak açıktır ve imzalı
+isteklerin başlıklarını `Debug` düzeyinde yazar. Her adaptörün REST ve WebSocket seçenekleri
+bunu kapatır. Yeni bir adaptörde unutulursa `LogSecurityTests` karşılığı kırılır.
+
 ---
 
 ## Hata vermeden yanlış çalışan davranışlar

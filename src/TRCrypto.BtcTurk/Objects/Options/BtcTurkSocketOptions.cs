@@ -9,6 +9,11 @@ public class BtcTurkSocketOptions : SocketExchangeOptions<BtcTurkEnvironment, Bt
     internal static BtcTurkSocketOptions Default { get; set; } = new()
     {
         Environment = BtcTurkEnvironment.Live,
+
+        // Kutuphanenin varsayilani aciktir ve Debug gunlugune anahtari, imzayi ve dinleme
+        // tokenini yazar. Sorun ararken kullanici acikca acabilir.
+        LogSensitiveData = false,
+
         SocketSubscriptionsCombineTarget = 10
     };
 

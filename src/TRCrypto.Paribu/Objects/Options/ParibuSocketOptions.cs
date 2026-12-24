@@ -9,6 +9,11 @@ public class ParibuSocketOptions : SocketExchangeOptions<ParibuEnvironment, Pari
     internal static ParibuSocketOptions Default { get; set; } = new()
     {
         Environment = ParibuEnvironment.Live,
+
+        // Kutuphanenin varsayilani aciktir ve Debug gunlugune anahtari, imzayi ve dinleme
+        // tokenini yazar. Sorun ararken kullanici acikca acabilir.
+        LogSensitiveData = false,
+
         // Borsa adres basina en fazla 8 acik baglantiya, baglanti basina 128 kanala izin
         // verir. Dusuk bir deger, cok pariteli bir uygulamada baglanti hakkini tuketir.
         SocketSubscriptionsCombineTarget = 50
