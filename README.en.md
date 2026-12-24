@@ -29,7 +29,7 @@ exchange is an independent package that offers two surfaces:
 
 > [!IMPORTANT]
 > **This project is not official.** It is not affiliated with BtcTurk, Binance TR, CoinTR,
-> Paribu or JKorf, and is not responsible for API changes or outages on their side.
+> Paribu, Bitlo or JKorf, and is not responsible for API changes or outages on their side.
 
 > [!NOTE]
 > The documentation, code comments and XML docs are written in Turkish, because the audience
@@ -45,6 +45,7 @@ exchange is an independent package that offers two surfaces:
 | [`TRCrypto.BinanceTR`](src/TRCrypto.BinanceTR/README.md) | ✅ | ✅ | ✅ | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.BinanceTR?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.BinanceTR) |
 | [`TRCrypto.CoinTR`](src/TRCrypto.CoinTR/README.md) | ✅ | ✅ | not yet | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.CoinTR) |
 | [`TRCrypto.Paribu`](src/TRCrypto.Paribu/README.md) | ✅ | ✅ | not yet | in development |
+| [`TRCrypto.Bitlo`](src/TRCrypto.Bitlo/README.md) | ✅ | not yet | not yet | in development |
 
 > [!WARNING]
 > **Placing and cancelling orders has not been tried live yet.** On BtcTurk and Binance TR,

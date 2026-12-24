@@ -1687,3 +1687,39 @@ Kütüphane görüntüsüz kalan ya da sıra atlayan aboneliği fark eder, kanal
 açar. Yeni görüntü aynı kanalı dinleyen bütün abonelere ulaşır.
 `Ayni_pariteye_ikinci_abone_de_defteri_alir` canlı testi, yenileme adımı kaldırıldığında
 zaman aşımına uğrar.
+
+### D-59. Bitlo tanınmayan pariteye başarı koduyla boş yanıt verir
+
+Ticker ve emir defteri HTTP 200 ile **sıfır baytlık** gövde, mumlar HTTP 200 ile bütün alanları
+`null` olan bir nesne döndürür. Küçük harfli sembol de ticker ve emir defterinde aynı sonucu
+verir. Olduğu gibi bırakılsa ilk ikisi "geçersiz JSON", üçüncüsü boş ama başarılı bir mum listesi
+olarak görünürdü.
+
+Kütüphane sembolü büyük harfe çevirir ve bu yanıtları `UnknownSymbol` hatasına dönüştürür. Boş
+gövde, parite almayan uçlarda parite hatası sayılmaz.
+`Bos_govde_taninmayan_parite_olarak_bildirilir` ve
+`Taninmayan_paritenin_mumu_bos_liste_sayilmaz` testleri bunu sabitler.
+
+### D-60. Bitlo sunmadığı mum aralığına hata vermez
+
+Belge `15, 60, 240, 1D, 1W` değerlerini örnek olarak verir, tam liste olduğunu söylemez. Diğer
+değerler HTTP 200 ve `no_data` alır; veri olmayan geçerli bir aralık da aynı yanıtı alır.
+Kütüphane yalnızca veri döndürdüğü ölçülen beş değeri tanımlar, başkasını göndermeden reddeder.
+
+### D-61. Bitlo mum aralığının iki ucunu da saat başına yuvarlar
+
+`from` ve `to`, hangi mum istenirse istensin aşağı doğru saat başına çekilir. 00:50 ile 01:50
+arasında istenen 15 dakikalık mumlar 00:00 ile 01:00 arasında gelir. Baştaki fazlalık göze
+çarpar, sondaki eksiklik çarpmaz: saat 13:55'te "şu ana kadar" istenen liste 13:00'da biter ve
+yanıt başarılıdır.
+
+İlk ölçümden çıkarılan "başlangıcın içine düştüğü mum da döner" kuralı yanlıştı. İki canlı test
+arka arkaya kırılınca kural beş aralıkta ve farklı zamanlarda yeniden ölçüldü. Kütüphane `to`
+değerini bir sonraki saate tamamlar ve istenen aralığın dışını ayıklar.
+`Mum_araligi_saat_basina_yuvarlanan_borsaya_ragmen_tam_gelir` birim testi ve
+`Saat_icindeki_mumlar_eksiksiz_gelir` canlı testi bunu sabitler.
+
+### D-62. Bitlo emir defteri belgedekinden derindir
+
+Belge "yalnızca ilk 20 kayıt" der, canlı yanıt her yönde 50 kademe taşıdı. Kademe sayısı
+seçilemez. Paylaşılan yüzey üst sınırı 50 bildirir ve istenen sayıyı kendisi uygular.

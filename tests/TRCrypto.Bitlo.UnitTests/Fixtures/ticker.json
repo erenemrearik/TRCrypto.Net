@@ -1,0 +1,13 @@
+{
+  "marketCode": "BTC-TRY",
+  "currentQuote": "2497447.00",
+  "change24h": "64726.00",
+  "change24hPercent": "2.66",
+  "highestQuote24h": "2497447.00",
+  "lowestQuote24h": "2375353.00",
+  "weightedAverage24h": "2431149.37",
+  "volume24h": "0.90867181",
+  "notionalVolume24h": "2209116.90",
+  "ask": "2497447.00",
+  "bid": "2488748.00"
+}

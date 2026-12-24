@@ -1,0 +1,54 @@
+[
+  {
+    "marketCode": "BTC-TRY",
+    "currentQuote": "2493098.00",
+    "change24h": "58885.00",
+    "change24hPercent": "2.42",
+    "highestQuote24h": "2494845.00",
+    "lowestQuote24h": "2375353.00",
+    "weightedAverage24h": "2431149.09",
+    "volume24h": "0.90884841",
+    "notionalVolume24h": "2209545.98",
+    "ask": "2497447.00",
+    "bid": "2488748.00"
+  },
+  {
+    "marketCode": "ETH-USDT",
+    "currentQuote": "1569.00",
+    "change24h": "43.00",
+    "change24hPercent": "2.82",
+    "highestQuote24h": "1578.00",
+    "lowestQuote24h": "1489.00",
+    "weightedAverage24h": "1523.96",
+    "volume24h": "7.8420",
+    "notionalVolume24h": "11950.91",
+    "ask": "1572.00",
+    "bid": "1566.00"
+  },
+  {
+    "marketCode": "AI-TRY",
+    "currentQuote": "0.5138",
+    "change24h": "0.010178",
+    "change24hPercent": "2.02",
+    "highestQuote24h": "0.514",
+    "lowestQuote24h": "0.498386",
+    "weightedAverage24h": "0.5138",
+    "volume24h": "0",
+    "notionalVolume24h": "0",
+    "ask": "0.00",
+    "bid": "0.00"
+  },
+  {
+    "marketCode": "LRC-TRY",
+    "currentQuote": "0.272314",
+    "change24h": "0.0020026",
+    "change24hPercent": "0.74",
+    "highestQuote24h": "0.2768304",
+    "lowestQuote24h": "0.264607",
+    "weightedAverage24h": "0.272314",
+    "volume24h": "0",
+    "notionalVolume24h": "0",
+    "ask": "0.00",
+    "bid": "0.00"
+  }
+]

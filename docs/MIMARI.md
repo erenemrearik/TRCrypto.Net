@@ -14,19 +14,19 @@ Borsalar aynı işi yapar ama neredeyse hiçbir ayrıntıda anlaşmaz. Ortak bir
 indirgemek, farkları gizler ve hatayı hangi borsanın ürettiğini belirsizleştirir. Bu yüzden
 her borsa bağımsız bir pakettir (ADR-003); ortak olan yalnızca dışarıya sunulan yüzeydir.
 
-| | BtcTurk | Binance TR | CoinTR | Paribu |
-|---|---|---|---|---|
-| Sembol | `BTCTRY` | REST'te `BTC_TRY`, abonelikte `btctry`, akışta `BTCTRY` | `BTCTRY` | `btc_tl` |
-| Başarı göstergesi | `success` alanı | `code == 0` | `code == "00000"`, metin | HTTP durumu; zarf yok |
-| Hata mesajı | `message` | `msg`, emir oluşturmada `message` | `msg` | `message` |
-| Kimlik bilgisi | anahtar, secret | anahtar, secret | anahtar, secret, **parola** | anahtar, secret |
-| Secret | Base64, çözülür | ham metin | ham metin | ham metin |
-| İmzalanan değer | anahtar + zaman damgası | sorgu dizesi | zaman damgası + metot + **yol** + sorgu + gövde | zaman damgası + sorgu + gövde |
-| İmza kodlaması | Base64 | onaltılık | Base64 | Base64 |
-| JSON alan eşleşmesi | harf büyüklüğüne **duyarsız** | duyarlı | duyarlı | duyarlı |
-| Değişim oranı | yüzde | yüzde | **kesir** | yüzde |
-| REST ticker | var | yok, yalnızca akışta | var | var |
-| Saat toleransı | geniş | 5 saniye | belgelenmedi | 5 saniye |
+| | BtcTurk | Binance TR | CoinTR | Paribu | Bitlo |
+|---|---|---|---|---|---|
+| Sembol | `BTCTRY` | REST'te `BTC_TRY`, abonelikte `btctry`, akışta `BTCTRY` | `BTCTRY` | `btc_tl` | `BTC-TRY` |
+| Başarı göstergesi | `success` alanı | `code == 0` | `code == "00000"`, metin | HTTP durumu; zarf yok | HTTP durumu; boş gövde hatadır |
+| Hata mesajı | `message` | `msg`, emir oluşturmada `message` | `msg` | `message` | `message` ya da `error` |
+| Kimlik bilgisi | anahtar, secret | anahtar, secret | anahtar, secret, **parola** | anahtar, secret | anahtar, secret |
+| Secret | Base64, çözülür | ham metin | ham metin | ham metin | ham metin |
+| İmzalanan değer | anahtar + zaman damgası | sorgu dizesi | zaman damgası + metot + **yol** + sorgu + gövde | zaman damgası + sorgu + gövde | anahtar + zaman damgası |
+| İmza kodlaması | Base64 | onaltılık | Base64 | Base64 | onaltılık |
+| JSON alan eşleşmesi | harf büyüklüğüne **duyarsız** | duyarlı | duyarlı | duyarlı | duyarlı |
+| Değişim oranı | yüzde | yüzde | **kesir** | yüzde | yüzde |
+| REST ticker | var | yok, yalnızca akışta | var | var | var |
+| Saat toleransı | geniş | 5 saniye | belgelenmedi | 5 saniye | 2 dakika |
 
 Pratikte en çok iki satır can yakar. **Saat toleransı:** birkaç saniyelik kayma BtcTurk'te
 fark edilmezken Binance TR'de bütün imzalı istekleri reddettirir. **Değişim oranı:** CoinTR
@@ -91,6 +91,9 @@ Bu projenin asıl değeri burada: aşağıdakilerin hiçbiri hata döndürmez.
 | Binance TR | Emir listesi `type` gönderilmezse geçmiş emirleri dışarıda bırakır (D-54) |
 | CoinTR | Sınır dışı kademe isteğini hata vermeden kabul eder |
 | Paribu | Tanınmayan paritede emir defteri HTTP 200 ile `null` döndürür |
+| Bitlo | Tanınmayan paritede ticker ve emir defteri HTTP 200 ile boş gövde döndürür (D-59) |
+| Bitlo | Sunulmayan mum aralığı hata değil, "veri yok" yanıtı alır (D-60) |
+| Bitlo | Mum aralığının iki ucu da saat başına yuvarlanır; en yeni 15 dakikalık mumlar eksik kalır (D-61) |
 
 Kütüphane bunların çoğunu ya düzeltir ya da ağa çıkmadan reddeder. Binance TR'nin boş dönen iki
 ucu ise hiç sunulmaz; yerlerine toplu işlemler ucu ve mum akışı kullanılır.
