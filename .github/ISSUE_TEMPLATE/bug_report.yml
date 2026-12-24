@@ -20,6 +20,7 @@ body:
         - Binance TR
         - CoinTR
         - Paribu
+        - Bitlo
         - Genel / borsadan bağımsız
     validations:
       required: true

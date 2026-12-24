@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TRCrypto.Bitlo\TRCrypto.Bitlo.csproj" />
+  </ItemGroup>
+
+</Project>

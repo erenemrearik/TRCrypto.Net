@@ -38,6 +38,7 @@ const nav = [
       { id: 'binance-tr', title: 'TRCrypto.BinanceTR', file: 'src/TRCrypto.BinanceTR/README.md' },
       { id: 'cointr', title: 'TRCrypto.CoinTR', file: 'src/TRCrypto.CoinTR/README.md' },
       { id: 'paribu', title: 'TRCrypto.Paribu (geliştiriliyor)', file: 'src/TRCrypto.Paribu/README.md' },
+      { id: 'bitlo', title: 'TRCrypto.Bitlo (geliştiriliyor)', file: 'src/TRCrypto.Bitlo/README.md' },
     ],
   },
   {
@@ -68,6 +69,7 @@ const nav = [
       { id: 'vendor-binance-tr', title: 'Binance TR uç envanteri', file: 'docs/vendor/binance-tr-capabilities.md' },
       { id: 'vendor-binance-tr-ws', title: 'Binance TR WebSocket', file: 'docs/vendor/binance-tr-websocket.md' },
       { id: 'vendor-paribu', title: 'Paribu uç envanteri', file: 'docs/vendor/paribu-capabilities.md' },
+      { id: 'vendor-bitlo', title: 'Bitlo uç envanteri', file: 'docs/vendor/bitlo-capabilities.md' },
       { id: 'vendor-cointr', title: 'CoinTR uç envanteri', file: 'docs/vendor/cointr-capabilities.md' },
     ],
   },
@@ -225,6 +227,12 @@ const roadmap = [
     scope: 'Piyasa verisi · WebSocket · SharedApis',
     status: { label: 'geliştiriliyor', tone: 'wait' },
     page: 'paribu',
+  },
+  {
+    id: 'TRCrypto.Bitlo',
+    scope: 'Piyasa verisi · mum · SharedApis',
+    status: { label: 'geliştiriliyor', tone: 'wait' },
+    page: 'bitlo',
   },
   {
     id: 'TRCrypto.Clients',

@@ -9,7 +9,7 @@
 
 ## Özet
 
-Üç paket NuGet'te kararlı sürümde: `1.0.1`. Dördüncü borsa Paribu geliştiriliyor.
+Üç paket NuGet'te kararlı sürümde: `1.0.1`. Paribu ve Bitlo geliştiriliyor.
 
 | Borsa | Piyasa verisi | WebSocket | Hesap ve emir | Kullanıcı akışı | NuGet |
 |---|---|---|---|---|---|
@@ -17,6 +17,7 @@
 | Binance TR | ✅ | ✅ | ✅ emir verme canlı denenmedi | ✅ canlı denenmedi | `1.0.1` |
 | CoinTR | ✅ | ✅ | yayımlanmadı | yok | `1.0.1` |
 | Paribu | ✅ | ✅ | yok | yok | yayınlanmadı |
+| Bitlo | ✅ | yok | yok | yok | yayınlanmadı |
 
 Temel kütüphane CryptoExchange.Net 13.7.0. Bitexen ve ICRYPEX şimdilik kapsam dışıdır.
 
@@ -28,12 +29,13 @@ Temel kütüphane CryptoExchange.Net 13.7.0. Bitexen ve ICRYPEX şimdilik kapsam
 
 | Yüzey | Durum |
 |---|---|
-| Dört borsanın herkese açık REST uçları ve akışları | ✅ Doğrulandı |
+| BtcTurk, Binance TR, CoinTR ve Paribu'nun herkese açık REST uçları ve akışları | ✅ Doğrulandı |
+| Bitlo'nun herkese açık REST uçları | ✅ 24 Aralık 2026 |
 | BtcTurk imzalama, bakiye, emir ve işlem okuma | ✅ Gerçek hesapta, 26 Ağustos 2026 |
 | Binance TR imzalama, hesap, emir ve işlem okuma | ✅ Gerçek hesapta, 24 Aralık 2026 |
 | BtcTurk ve Binance TR'de emir verme ve iptal | Denenmedi; gerçek emir gerektirir |
 | Binance TR kullanıcı akışı | Denenmedi; hesapta emir hareketi gerektirir |
-| CoinTR ve Paribu imzalama | Denenmedi; hesap ve anahtar gerektirir |
+| CoinTR, Paribu ve Bitlo imzalama | Denenmedi; hesap ve anahtar gerektirir |
 
 Denenmeyen emir uçları **paylaşılan yüzeyde bildirilir**: `Discover()` BtcTurk ve Binance
 TR için emir verme ve iptali de raporlar. CoinTR'nin private uçları ise hiç yayımlanmadı.
@@ -48,8 +50,8 @@ gerçek bir hesapta denenmeden kullanıcıya sunulmayacak.
 
 ```
 dotnet build -c Release   →  0 uyari, 0 hata, 5 hedef platform
-birim testleri            →  371/371 birim
-canli testler             →  Binance TR 20/20, Paribu 11/11
+birim testleri            →  421/421 birim
+canli testler             →  Binance TR 20/20, Paribu 11/11, Bitlo 10/10
                              BtcTurk'un kimlik isteyen 8 testi bu kosuda calistirilmadi
 ```
 
@@ -70,13 +72,17 @@ okunur ve çağıran kod hiçbir borsanın sembol biçimini görmez.
 uçlar, salt okunur bir anahtarla gerçek hesapta denendikten sonra eklenecek. İlk yayından
 önce `TRCrypto.Paribu.csproj` içindeki `IsPackable=false` kaldırılır.
 
-**2. CoinTR private uçları.** Bakiye, emir ve işlem geçmişi, imzalama gerçek bir hesapta kabul
+**2. Bitlo akışları ve hesap uçları.** Herkese açık REST yüzeyi tamamlandı. Akış STOMP
+protokolünü kullanıyor ve mesaj gövdeleri belgelenmemiş; önce canlı ölçülecek. Hesap uçları için
+API anahtarı Bitlo müşteri desteğinden isteniyor.
+
+**3. CoinTR private uçları.** Bakiye, emir ve işlem geçmişi, imzalama gerçek bir hesapta kabul
 edildiğinde açılır.
 
-**3. Toplu paket.** `TRCrypto.Clients`, bütün adaptörleri tek bağımlılıkla getirecek. Kodu
+**4. Toplu paket.** `TRCrypto.Clients`, bütün adaptörleri tek bağımlılıkla getirecek. Kodu
 yazılmadı.
 
-**4. BtcTurk kullanıcı akışı.** Giriş çalışıyor, ama emir ve bakiye mesajlarının gövdesi hiçbir
+**5. BtcTurk kullanıcı akışı.** Giriş çalışıyor, ama emir ve bakiye mesajlarının gövdesi hiçbir
 yerde belgelenmemiş ve yalnızca hesapta emir hareketi olduğunda geliyor. Alan adlarını
 tahmin etmek yerine bekletiliyor. Öğrenmenin iki yolu var:
 
@@ -85,7 +91,7 @@ tahmin etmek yerine bekletiliyor. Öğrenmenin iki yolu var:
 | Piyasadan uzak bir limit emri verip iptal etmek | Emir eşleşmez, para el değiştirmez. *Al-Sat* izni gerekir |
 | Gerçekten eşleşen bir emir | Para hareket eder, komisyon ödenir. Ayrı ve düşük bakiyeli hesap gerekir |
 
-**5. Paylaşılan katmanı JKorf düzenine taşımak (isteğe bağlı).** JKorf'un kütüphaneleri
+**6. Paylaşılan katmanı JKorf düzenine taşımak (isteğe bağlı).** JKorf'un kütüphaneleri
 paylaşılan kodu ayrı bir sınıfta tutar, bizde API istemcisinin içindedir. Doğru çalışıyor ve
 testlerle denetleniyor; CryptoExchange.Net bu yolu zorunlu kılarsa gündeme gelir.
 

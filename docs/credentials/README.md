@@ -14,6 +14,7 @@ Bu klasör, TRCrypto ile bir Türk kripto borsasına bağlanmak için gereken AP
 | Binance TR | [binance-tr.md](binance-tr.md) | Hesap ve emir uçları için gerekir |
 | CoinTR | [cointr.md](cointr.md) | Bu sürümde anahtar kullanan uç yok |
 | Paribu | henüz yok | Hesap ve emir uçlarıyla birlikte yazılacak |
+| Bitlo | henüz yok | Hesap ve emir uçlarıyla birlikte yazılacak |
 
 ---
 
