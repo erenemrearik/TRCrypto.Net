@@ -8,7 +8,11 @@ public class CoinTRSocketOptions : SocketExchangeOptions<CoinTREnvironment, Coin
     /// <summary>Yeni istemciler icin varsayilan secenekler.</summary>
     internal static CoinTRSocketOptions Default { get; set; } = new()
     {
-        Environment = CoinTREnvironment.Live
+        Environment = CoinTREnvironment.Live,
+
+        // Kutuphanenin varsayilani aciktir ve Debug gunlugune anahtari, imzayi ve dinleme
+        // tokenini yazar. Sorun ararken kullanici acikca acabilir.
+        LogSensitiveData = false
     };
 
     /// <summary>Yeni bir secenek nesnesi olusturur.</summary>

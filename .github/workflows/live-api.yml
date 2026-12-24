@@ -9,7 +9,9 @@ name: Canli API
 
 on:
   schedule:
-    - cron: '0 6 * * 1'   # her pazartesi 06:00 UTC
+    # Her pazartesi 06:17 UTC. Saat basi GitHub'in en yogun anidir; zamanlanmis isler o
+    # zaman gecikir ya da dusebilir.
+    - cron: '17 6 * * 1'
   workflow_dispatch:
 
 permissions:

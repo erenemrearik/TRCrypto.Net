@@ -137,8 +137,24 @@ public sealed class PortfolioService(IBtcTurkRestClient client)
 
 ## Günlüklerde ne görünür
 
-| Değer | Nerede görünebilir |
-|---|---|
+Secret, API anahtarı, imza, parola ve dinleme tokeni hiçbir günlük düzeyinde yazılmaz. Birim
+testleri en ayrıntılı düzeyi yakalayıp bunu her borsa için denetler. `ToString()` da kimlik
+bilgisinin maskeli bir gösterimini döndürür.
+
+> [!WARNING]
+> **`1.0.0` ve önceki sürümler** `Debug` ve `Trace` düzeyinde API anahtarını ve imzayı
+> yazıyordu; secret'ı yazmıyordu. `1.0.1`'e yükseltin. Eski `Debug` günlüklerini paylaştıysanız
+> silin ve anahtarı yenileyin.
+
+Korumayı `LogSensitiveData` seçeneği sağlar ve kapalı gelir. Açarsanız istek başlıkları, sorgu
+ve ham yanıtlar yeniden yazılır. Yalnızca yerelde, sorun ararken açın ve çıktıyı paylaşmadan
+önce temizleyin:
+
+```csharp
+var client = new BtcTurkRestClient(options => options.LogSensitiveData = true);
+```
+
+---|---|
 | Secret | Kütüphane hiçbir günlük satırına yazmaz |
 | API anahtarı ve imza | `Debug` ve `Trace` düzeyinde **görünür** |
 

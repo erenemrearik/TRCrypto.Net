@@ -63,7 +63,7 @@ dotnet add package TRCrypto.BinanceTR
 dotnet add package TRCrypto.CoinTR
 ```
 
-Yayındaki sürüm `1.0.0`. Kırıcı bir değişiklik yalnızca ana sürümle gelir; her paket
+Yayındaki sürüm `1.0.1`. Kırıcı bir değişiklik yalnızca ana sürümle gelir; her paket
 yayından önce bir önceki sürüme karşı otomatik olarak denetlenir.
 
 ---

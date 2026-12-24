@@ -45,8 +45,8 @@ API anahtarınızda bu izni açmayın.
 
 - En az yetki ilkesi ve IP allow-list: [docs/credentials/README.md](docs/credentials/README.md)
 - Anahtarlar `dotnet user-secrets` veya bir secret store'da saklanmalıdır
-- Secret günlüğe yazılmaz. API anahtarı ve imza ise CryptoExchange.Net'in `Debug`
-  günlüğünde görünür; üretimde düzeyi `Information` ya da üstünde tutun.
+- `1.0.1`'den itibaren secret, API anahtarı ve imza hiçbir günlük düzeyinde yazılmaz. Önceki
+  sürümler anahtarı ve imzayı `Debug` düzeyinde yazıyordu.
   Ayrıntı: [docs/credentials/README.md](docs/credentials/README.md)
 
 ## Desteklenen sürümler

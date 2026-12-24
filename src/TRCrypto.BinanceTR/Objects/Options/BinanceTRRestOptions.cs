@@ -8,7 +8,11 @@ public class BinanceTRRestOptions : RestExchangeOptions<BinanceTREnvironment, Bi
     /// <summary>Yeni istemciler icin varsayilan secenekler.</summary>
     internal static BinanceTRRestOptions Default { get; set; } = new()
     {
-        Environment = BinanceTREnvironment.Live
+        Environment = BinanceTREnvironment.Live,
+
+        // Kutuphanenin varsayilani aciktir ve Debug gunlugune anahtari, imzayi ve dinleme
+        // tokenini yazar. Sorun ararken kullanici acikca acabilir.
+        LogSensitiveData = false
     };
 
     /// <summary>Yeni bir secenek nesnesi olusturur.</summary>

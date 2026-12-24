@@ -68,7 +68,7 @@ dotnet add package TRCrypto.BinanceTR
 dotnet add package TRCrypto.CoinTR
 ```
 
-The published version is `1.0.0`. A breaking change only ever comes with a major version, and
+The published version is `1.0.1`. A breaking change only ever comes with a major version, and
 every package is checked against the previous release before it ships.
 
 ---

@@ -55,6 +55,8 @@ bağımlılığın gerekip gerekmediğine, sonra yükseltmeye bakılır.
   derlenmez.
 - Paylaşılan seçenek nesnesi kurucuda `RegisterCapabilities()` ile kaydedilir. Unutulursa
   derleme ve yapısal testler geçer, ama her paylaşılan çağrı reddedilir.
+- CryptoExchange.Net'te `LogSensitiveData` açık gelir ve anahtarı `Debug` günlüğüne yazar. Yeni
+  adaptörün `Default` seçenekleri bunu kapatır ve `LogSecurityTests` taşır.
 - Akış mesajları gövde tipine göre yönlendirilir. Yeni tip için `AddTopicMapping`
   unutulursa abonelik başarılı görünür, mesaj gelmez.
 - `src/` altındaki her proje yayınlanır. Hazır olmayan adaptör `IsPackable=false` taşır;

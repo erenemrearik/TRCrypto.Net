@@ -8,7 +8,11 @@ public class ParibuRestOptions : RestExchangeOptions<ParibuEnvironment, ParibuCr
     /// <summary>Yeni istemciler icin varsayilan secenekler.</summary>
     internal static ParibuRestOptions Default { get; set; } = new()
     {
-        Environment = ParibuEnvironment.Live
+        Environment = ParibuEnvironment.Live,
+
+        // Kutuphanenin varsayilani aciktir ve Debug gunlugune anahtari, imzayi ve dinleme
+        // tokenini yazar. Sorun ararken kullanici acikca acabilir.
+        LogSensitiveData = false
     };
 
     /// <summary>Yeni bir secenek nesnesi olusturur.</summary>
