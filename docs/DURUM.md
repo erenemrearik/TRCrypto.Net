@@ -17,7 +17,7 @@
 | Binance TR | ✅ | ✅ | ✅ emir verme canlı denenmedi | ✅ canlı denenmedi | `1.0.1` |
 | CoinTR | ✅ | ✅ | yayımlanmadı | yok | `1.0.1` |
 | Paribu | ✅ | ✅ | yok | yok | yayınlanmadı |
-| Bitlo | ✅ | yok | yok | yok | yayınlanmadı |
+| Bitlo | ✅ | ✅ | yok | yok | yayınlanmadı |
 
 Temel kütüphane CryptoExchange.Net 13.7.0. Bitexen ve ICRYPEX şimdilik kapsam dışıdır.
 
@@ -29,8 +29,7 @@ Temel kütüphane CryptoExchange.Net 13.7.0. Bitexen ve ICRYPEX şimdilik kapsam
 
 | Yüzey | Durum |
 |---|---|
-| BtcTurk, Binance TR, CoinTR ve Paribu'nun herkese açık REST uçları ve akışları | ✅ Doğrulandı |
-| Bitlo'nun herkese açık REST uçları | ✅ 24 Aralık 2026 |
+| Beş borsanın herkese açık REST uçları ve akışları | ✅ Doğrulandı |
 | BtcTurk imzalama, bakiye, emir ve işlem okuma | ✅ Gerçek hesapta, 26 Ağustos 2026 |
 | Binance TR imzalama, hesap, emir ve işlem okuma | ✅ Gerçek hesapta, 24 Aralık 2026 |
 | BtcTurk ve Binance TR'de emir verme ve iptal | Denenmedi; gerçek emir gerektirir |
@@ -50,8 +49,8 @@ gerçek bir hesapta denenmeden kullanıcıya sunulmayacak.
 
 ```
 dotnet build -c Release   →  0 uyari, 0 hata, 5 hedef platform
-birim testleri            →  421/421 birim
-canli testler             →  Binance TR 20/20, Paribu 11/11, Bitlo 10/10
+birim testleri            →  442/442 birim
+canli testler             →  Binance TR 20/20, Paribu 11/11, Bitlo 13/13
                              BtcTurk'un kimlik isteyen 8 testi bu kosuda calistirilmadi
 ```
 
@@ -72,9 +71,9 @@ okunur ve çağıran kod hiçbir borsanın sembol biçimini görmez.
 uçlar, salt okunur bir anahtarla gerçek hesapta denendikten sonra eklenecek. İlk yayından
 önce `TRCrypto.Paribu.csproj` içindeki `IsPackable=false` kaldırılır.
 
-**2. Bitlo akışları ve hesap uçları.** Herkese açık REST yüzeyi tamamlandı. Akış STOMP
-protokolünü kullanıyor ve mesaj gövdeleri belgelenmemiş; önce canlı ölçülecek. Hesap uçları için
-API anahtarı Bitlo müşteri desteğinden isteniyor.
+**2. Bitlo hesap ve emir uçları.** Herkese açık yüzey tamamlandı. İmzalama belgeden yazıldı;
+uçlar gerçek hesapta denendikten sonra eklenecek. API anahtarı Bitlo müşteri desteğinden
+isteniyor.
 
 **3. CoinTR private uçları.** Bakiye, emir ve işlem geçmişi, imzalama gerçek bir hesapta kabul
 edildiğinde açılır.

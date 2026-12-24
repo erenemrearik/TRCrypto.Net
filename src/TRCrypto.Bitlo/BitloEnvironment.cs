@@ -10,11 +10,16 @@ public class BitloEnvironment : TradeEnvironment
     /// <summary>Mum verisi REST adresi.</summary>
     public string KlineBaseAddress { get; }
 
-    internal BitloEnvironment(string name, string restBaseAddress, string klineBaseAddress)
+    /// <summary>WebSocket akis adresi.</summary>
+    public string SocketBaseAddress { get; }
+
+    internal BitloEnvironment(
+        string name, string restBaseAddress, string klineBaseAddress, string socketBaseAddress)
         : base(name)
     {
         RestBaseAddress = restBaseAddress;
         KlineBaseAddress = klineBaseAddress;
+        SocketBaseAddress = socketBaseAddress;
     }
 
     /// <summary>Bagimlilik enjeksiyonu icin kurucu.</summary>
@@ -28,7 +33,8 @@ public class BitloEnvironment : TradeEnvironment
     public static BitloEnvironment Live { get; } = new(
         TradeEnvironmentNames.Live,
         BitloApiAddresses.Default.RestClientAddress,
-        BitloApiAddresses.Default.KlineClientAddress);
+        BitloApiAddresses.Default.KlineClientAddress,
+        BitloApiAddresses.Default.SocketClientAddress);
 
     /// <summary>Tanimli ortam adlari.</summary>
     public static string[] All => [Live.Name];
@@ -49,7 +55,9 @@ public class BitloEnvironment : TradeEnvironment
     /// <param name="name">Ortam adi.</param>
     /// <param name="restAddress">Piyasa verisi REST adresi.</param>
     /// <param name="klineAddress">Mum verisi REST adresi.</param>
+    /// <param name="socketAddress">WebSocket akis adresi.</param>
     /// <returns>Olusturulan ortam.</returns>
-    public static BitloEnvironment CreateCustom(string name, string restAddress, string klineAddress)
-        => new(name, restAddress, klineAddress);
+    public static BitloEnvironment CreateCustom(
+        string name, string restAddress, string klineAddress, string socketAddress)
+        => new(name, restAddress, klineAddress, socketAddress);
 }

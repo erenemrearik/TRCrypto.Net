@@ -3,7 +3,7 @@
   <PropertyGroup>
     <PackageId>TRCrypto.Bitlo</PackageId>
     <RootNamespace>TRCrypto.Bitlo</RootNamespace>
-    <Description>Bitlo REST API'si icin .NET client kutuphanesi; CryptoExchange.Net uzerine kuruludur. Bu paket resmi degildir ve Bitlo ile bir baglantisi yoktur.</Description>
+    <Description>Bitlo REST ve WebSocket API'si icin .NET client kutuphanesi; CryptoExchange.Net uzerine kuruludur. Bu paket resmi degildir ve Bitlo ile bir baglantisi yoktur.</Description>
 
     <!--
       Paket henuz yayinlanmaz. Yayin isi src altindaki her projeyi paketledigi icin bu

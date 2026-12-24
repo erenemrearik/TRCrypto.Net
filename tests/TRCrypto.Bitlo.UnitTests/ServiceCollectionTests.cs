@@ -13,6 +13,8 @@ public class ServiceCollectionTests
         using var provider = new ServiceCollection().AddTRCryptoBitlo().BuildServiceProvider();
 
         Assert.False(provider.GetRequiredService<IBitloRestClient>().SpotApi.Authenticated);
+        Assert.Same(
+            provider.GetRequiredService<IBitloSocketClient>(), provider.GetRequiredService<IBitloSocketClient>());
     }
 
     [Fact]

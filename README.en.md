@@ -45,7 +45,7 @@ exchange is an independent package that offers two surfaces:
 | [`TRCrypto.BinanceTR`](src/TRCrypto.BinanceTR/README.md) | ✅ | ✅ | ✅ | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.BinanceTR?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.BinanceTR) |
 | [`TRCrypto.CoinTR`](src/TRCrypto.CoinTR/README.md) | ✅ | ✅ | not yet | [![NuGet](https://img.shields.io/nuget/v/TRCrypto.CoinTR?style=flat-square&logo=nuget&logoColor=white&label=)](https://www.nuget.org/packages/TRCrypto.CoinTR) |
 | [`TRCrypto.Paribu`](src/TRCrypto.Paribu/README.md) | ✅ | ✅ | not yet | in development |
-| [`TRCrypto.Bitlo`](src/TRCrypto.Bitlo/README.md) | ✅ | not yet | not yet | in development |
+| [`TRCrypto.Bitlo`](src/TRCrypto.Bitlo/README.md) | ✅ | ✅ | not yet | in development |
 
 > [!WARNING]
 > **Placing and cancelling orders has not been tried live yet.** On BtcTurk and Binance TR,

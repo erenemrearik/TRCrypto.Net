@@ -1723,3 +1723,39 @@ değerini bir sonraki saate tamamlar ve istenen aralığın dışını ayıklar.
 
 Belge "yalnızca ilk 20 kayıt" der, canlı yanıt her yönde 50 kademe taşıdı. Kademe sayısı
 seçilemez. Paylaşılan yüzey üst sınırı 50 bildirir ve istenen sayıyı kendisi uygular.
+
+### D-63. Bitlo akışı yanlış kullanıma ses çıkarmaz
+
+Belgedeki akış adresi düz WebSocket bağlantısını HTTP 400 ile reddeder; çalışan yol, SockJS'in
+`/websocket` alt yoludur. Bağlandıktan sonra üç yanlışın üçü de sessizdir: STOMP oturumu açmadan
+abone olmak, tanınmayan pariteye abone olmak ve var olmayan bir kanala abone olmak. Geçerli
+abonelik de onaylanmaz, `receipt` başlığı yok sayılır.
+
+En tehlikelisi yeniden bağlanmadır. CryptoExchange.Net kopan bağlantıda yalnızca abonelikleri
+yeniden gönderir; oturum açılmazsa akış hata vermeden sonsuza kadar susar. Kütüphane her
+bağlantıda önce oturum açar. Abonelik metotları da ilk veri gelene kadar bekler: ticker'da ilk
+mesaj, defterde REST görüntüsü. `Yeniden_baglaninca_oturum_acilir_ve_defter_yenilenir` testi
+oturum adımı kaldırıldığında kırılır.
+
+Borsa 60 saniye trafik görmediği bağlantıyı kapatır. Kütüphanenin WebSocket ping'i, defteri boş
+bir paritede bağlantıyı 100 saniyelik denemede açık tuttu. Sessizlik olağan olduğu için
+`SocketNoDataTimeout` kapalıdır.
+
+### D-64. Bitlo emir defteri farklarını sırasız gönderebilir
+
+45 saniyelik iki ölçümde 2.725 mesajın 16'sı ve 322 mesajın 4'ü kendinden sonrakiyle yer
+değiştirmiş geldi. Hiçbir fark kaybolmadı ya da yinelenmedi. Farklar mutlak miktar taşıdığı için
+geliş sırasıyla uygulamak hatasız ama yanlış bir defter üretir.
+
+Kütüphane erken gelen farkı bekletir. Boşluk iki saniyede kapanmazsa REST'ten yeni görüntü alır.
+REST görüntüsü 50 kademeyle sınırlı olduğu için ötesine düşen farklar uygulanmaz; bilinen derinlik
+bir yönde 25 kademenin altına inerse görüntü yenilenir. `Sirasiz_gelen_fark_sirasi_gelince_uygulanir`
+ve `Bilinen_derinligin_otesindeki_fark_yok_sayilir` testleri bunu sabitler. Canlı test, aynı sıra
+numarasındaki akış ve REST defterlerini kademe kademe karşılaştırır.
+
+### D-65. Bitlo aynı 24 saat için iki farklı hacim bildirir
+
+BTC-TRY'de REST ticker'ı ve `/topic/ticker/all` 1,0096 BTC, belgelenmemiş
+`/topic/ticker/{parite}` kanalı 0,88 BTC bildirdi. 15 dakikalık mumların 24 saatlik toplamı 0,8791
+çıktı, yani ikinci değere uyuyor. Tek paritede bir kez ölçüldü ve nedeni bilinmiyor; bu yüzden
+değer düzeltilmez. Kütüphane belgelenen kanalı kullanır, böylece REST ile akış aynı sayıyı verir.
