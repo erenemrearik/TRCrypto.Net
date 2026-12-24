@@ -6,14 +6,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
-  <!--
-    GateIo.Net, kutuphanenin derlendigi surumden yeni bir CryptoExchange.Net ister; merkezi
-    sabitleme onu asagi cekip restore'u NU1109 ile durdururdu. Surum yalnizca bu ornekte
-    yukselir: adaptorler eski surumle derlenir, yenisiyle calisir. Iki paketi birlikte kuran
-    kullanicinin durumu da budur. GateIo.Net yukselince bu satir da yukseltilir.
-  -->
   <ItemGroup>
-    <PackageVersion Update="CryptoExchange.Net" Version="13.10.0" />
     <PackageVersion Include="GateIo.Net" Version="4.14.0" />
   </ItemGroup>
 

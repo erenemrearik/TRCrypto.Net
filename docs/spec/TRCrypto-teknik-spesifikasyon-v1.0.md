@@ -1585,6 +1585,18 @@ Hatayı derleyici değil, yeni API'nin kaynağını okumak buldu. Doğru değer 
 değil ölçümle seçildi (D-53) ve `Socket_emir_defteri_derinligi_sabit_100_kademedir`
 testiyle sabitlendi. Test düzeltmeden önce aynı istisnayla kırmızıydı.
 
+### 13.10.0: istek tanımı önbelleği sınırlandı
+
+13.7.0'dan bu yükseltme kaynak kodda değişiklik gerektirmedi. İki değişiklik ayrıca ölçüldü:
+
+- **`RequestDefinitionCache` en fazla 256 tanım tutar.** Önceden sınır yoktu. BtcTurk'ün
+  `/api/v1/order/{id}` ucunda emir numarası yolun parçası olduğu için sorgulanan her emir
+  kalıcı bir kayıt açıyordu: 1000 farklı emirden sonra önbellekte 13.7.0 ile 1000, 13.10.0
+  ile 256 kayıt kaldı. Sınır dolunca tanım her çağrıda yeniden kurulur; sonuç değişmez.
+- **Paylaşılan seçeneklerin parametre kuralları yeniden yazıldı.** Sürüm notu bunu yalnızca
+  bellek iyileştirmesi olarak anar. BtcTurk, Binance TR ve CoinTR'nin bildirdiği bütün
+  kurallar iki sürümde dökülüp karşılaştırıldı; fark yok.
+
 ---
 
 ## E.14 BtcTurk Emir Defteri Derinliği

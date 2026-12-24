@@ -19,7 +19,8 @@
 | Paribu | ✅ | ✅ | yok | yok | yayınlanmadı |
 | Bitlo | ✅ | ✅ | yok | yok | yayınlanmadı |
 
-Temel kütüphane CryptoExchange.Net 13.7.0. Bitexen ve ICRYPEX şimdilik kapsam dışıdır.
+Temel kütüphane CryptoExchange.Net 13.10.0; yayındaki 1.0.1 paketleri 13.7.0 ile
+derlenmiştir. Bitexen ve ICRYPEX şimdilik kapsam dışıdır.
 
 ---
 
@@ -60,7 +61,7 @@ gerçek bir hesapta denenmeden kullanıcıya sunulmayacak.
 
 ## Son doğrulama
 
-24 Aralık 2026, CryptoExchange.Net 13.7.0:
+24 Aralık 2026, CryptoExchange.Net 13.10.0:
 
 ```
 dotnet build -c Release   →  0 uyari, 0 hata, 5 hedef platform

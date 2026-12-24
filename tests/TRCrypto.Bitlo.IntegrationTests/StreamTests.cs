@@ -24,34 +24,31 @@ public sealed class StreamTests : IDisposable
     {
         // Iki kaynak ayni sira numarasini tasir; ayni numarada tum kademeler esit olmalidir.
         var books = new System.Collections.Concurrent.ConcurrentDictionary<long, BitloStreamOrderBook>();
-        var enough = new TaskCompletionSource();
         var result = await _client.SpotApi.SubscribeToOrderBookUpdatesAsync("BTC-TRY", x =>
-        {
-            books[x.Data.Sequence] = x.Data;
-            if (books.Count >= 10)
-                enough.TrySetResult();
-        });
+            books[x.Data.Sequence] = x.Data);
         Assert.True(result.Success, result.Error?.ToString());
-        await enough.Task.WaitAsync(_timeout);
 
-        var compared = 0;
-        for (var i = 0; i < 20 && compared < 3; i++)
+        // Durgun piyasada defter 40 saniyeden uzun sure degismeyebilir; sabit sayida guncelleme
+        // beklenmez. Uc farkli sira, ilk goruntunun ustune en az iki farkin uygulandigini gosterir.
+        var compared = new HashSet<long>();
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while (compared.Count < 3 && watch.Elapsed < TimeSpan.FromMinutes(3))
         {
             var expected = await _rest.SpotApi.ExchangeData.GetOrderBookAsync("BTC-TRY");
             Assert.True(expected.Success, expected.Error?.ToString());
             await Task.Delay(1500);
 
-            if (!books.TryGetValue(expected.Data.Sequence, out var actual))
+            if (!books.TryGetValue(expected.Data.Sequence, out var actual) || compared.Contains(actual.Sequence))
                 continue;
 
             // Akistaki defter, fiyat ilerledikce 50'den az kademe tasiyabilir.
             Assert.InRange(actual.Bids.Length, 25, 50);
             Assert.Equal(expected.Data.Bids.Take(actual.Bids.Length), actual.Bids);
             Assert.Equal(expected.Data.Asks.Take(actual.Asks.Length), actual.Asks);
-            compared++;
+            compared.Add(actual.Sequence);
         }
 
-        Assert.Equal(3, compared);
+        Assert.Equal(3, compared.Count);
     }
 
     [Fact]
