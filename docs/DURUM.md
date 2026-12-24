@@ -9,13 +9,13 @@
 
 ## Özet
 
-Üç paket NuGet'te kararlı sürümde: `1.0.0`. Dördüncü borsa Paribu geliştiriliyor.
+Üç paket NuGet'te kararlı sürümde: `1.0.1`. Dördüncü borsa Paribu geliştiriliyor.
 
 | Borsa | Piyasa verisi | WebSocket | Hesap ve emir | Kullanıcı akışı | NuGet |
 |---|---|---|---|---|---|
-| BtcTurk | ✅ | ✅ | ✅ emir verme canlı denenmedi | yok | `1.0.0` |
-| Binance TR | ✅ | ✅ | ✅ emir verme canlı denenmedi | ✅ canlı denenmedi | `1.0.0` |
-| CoinTR | ✅ | ✅ | yayımlanmadı | yok | `1.0.0` |
+| BtcTurk | ✅ | ✅ | ✅ emir verme canlı denenmedi | yok | `1.0.1` |
+| Binance TR | ✅ | ✅ | ✅ emir verme canlı denenmedi | ✅ canlı denenmedi | `1.0.1` |
+| CoinTR | ✅ | ✅ | yayımlanmadı | yok | `1.0.1` |
 | Paribu | ✅ | ✅ | yok | yok | yayınlanmadı |
 
 Temel kütüphane CryptoExchange.Net 13.7.0. Bitexen ve ICRYPEX şimdilik kapsam dışıdır.
@@ -48,8 +48,8 @@ gerçek bir hesapta denenmeden kullanıcıya sunulmayacak.
 
 ```
 dotnet build -c Release   →  0 uyari, 0 hata, 5 hedef platform
-birim testleri            →  362/362 birim
-canli testler             →  Binance TR 16/16, Paribu 11/11
+birim testleri            →  371/371 birim
+canli testler             →  Binance TR 20/20, Paribu 11/11
                              BtcTurk'un kimlik isteyen 8 testi bu kosuda calistirilmadi
 ```
 
@@ -104,24 +104,23 @@ testlerle denetleniyor; CryptoExchange.Net bu yolu zorunlu kılarsa gündeme gel
 
 ## Açık konular
 
-### İmzalı istekler `Debug` günlüğünde görünür
+### Haftalık canlı iş
 
-CryptoExchange.Net giden isteğin başlıklarını ve sorgusunu `Debug` düzeyinde yazar. Secret
-yazılmaz, ama **API anahtarı ve imza yazılır**. 24 Aralık 2026'da BtcTurk ve Binance TR
-istemcileriyle, sahte anahtarla ölçüldü. Kütüphanede bir maskeleme henüz yok; o zamana kadar
-üretimde günlük düzeyi `Information` ya da üstünde tutulmalıdır. CoinTR'de parola da istek
-başlığında gider; private uçlar açılmadan önce maskeleme çözülmüş olmalıdır. Kullanıcıya dönük anlatım:
-[credentials/README.md](credentials/README.md).
+**Zamanlayıcı durdu.** İş 19 Ekim 2026'dan beri kendiliğinden çalışmıyor; elle
+tetiklendiğinde çalışıyor. 28 Kasım'daki işler GitHub hesabının fatura kilidi yüzünden
+başlamamıştı; kilit kalktıktan sonra da zamanlama geri gelmedi. En olası neden bu kilit, ama
+GitHub bunu doğrulayan bir kayıt göstermiyor. Zamanlama satırı değiştirildi, çünkü GitHub iş
+dosyası `main` üzerinde değişince zamanlamayı yeniden kaydeder. Düzeldiği, 28 Aralık 2026
+Pazartesi çalışmasıyla anlaşılacak.
 
-### Haftalık canlı iş Binance TR'yi denetleyemiyor
-
-Binance TR, Türkiye dışından gelen isteklere `/not-support` sayfasını döndürür ve GitHub'ın
-makineleri yurt dışındadır. Testler bu sayfayı tanıyıp gerekçesiyle atlanır; başka her hata
-testi eskisi gibi kırar. Bu borsa her CryptoExchange.Net yükseltmesinde Türkiye'den, yerelde
+**Binance TR burada denetlenemiyor.** Borsa Türkiye dışına `/not-support` sayfasını döndürür
+ve GitHub'ın makineleri yurt dışındadır. Testler bu sayfayı tanıyıp gerekçesiyle atlanır; başka
+her hata testi kırar. Bu borsa her CryptoExchange.Net yükseltmesinde Türkiye'den, yerelde
 denetlenir. Kalıcı çözüm Türkiye'de çalışan bir self-hosted runner'dır.
 
-İş ayrıca 19 Ekim 2026'dan beri **hiç çalışmadı**. GitHub'da etkin görünüyor, nedeni
-bilinmiyor.
+**Kimlik isteyen testler de atlanıyor.** Depoda borsa anahtarı için GitHub secret'ı tanımlı
+değil. İş bu haliyle BtcTurk'ün canlı davranışını denetlemiyor, çünkü bu borsanın canlı
+testlerinin tamamı anahtar ister.
 
 ### Geliştirme makinesinin saati
 

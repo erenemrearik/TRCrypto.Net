@@ -3,6 +3,34 @@
 Bu dosyanın biçimi [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temel alır ve
 proje [Semantic Versioning](https://semver.org/lang/tr/) kullanır.
 
+## [1.0.1] - 24 Aralık 2026
+
+Güvenlik düzeltmesi. Bütün kullanıcıların yükseltmesi önerilir; genel API değişmedi.
+
+### Güvenlik
+
+- **API anahtarı ve imza artık günlüğe yazılmaz.** Günlük düzeyi `Debug` ya da `Trace` iken
+  imzalı isteklerin başlıkları ve sorgu dizesi olduğu gibi yazılıyordu. BtcTurk ve Binance
+  TR'de API anahtarı ile imza, Binance TR kullanıcı akışında ayrıca dinleme tokeni
+  görünüyordu. **Secret hiçbir sürümde yazılmadı.** `Information` ve üstü düzeylerde bu
+  satırlar üretilmez.
+
+  Önceki sürümlerden kalan `Debug` günlüklerinizi başkasıyla paylaştıysanız ya da ortak bir
+  sistemde sakladıysanız günlükleri silin ve anahtarı yenileyin.
+
+### Değişti
+
+- **Günlükler varsayılan olarak daha az ayrıntı taşır.** CryptoExchange.Net'in
+  `LogSensitiveData` seçeneği artık kapalı gelir. İstek gövdesi, sorgu, başlıklar ve ham
+  yanıtlar yazılmaz; hata satırları da ham yanıtı taşımaz. Yerelde sorun ararken açılabilir:
+
+  ```csharp
+  var client = new BtcTurkRestClient(options => options.LogSensitiveData = true);
+  ```
+
+- Paket README'leri yenilendi. BtcTurk'te emir verme ve iptalin canlı denenmediği artık
+  açıkça yazıyor
+
 ## [1.0.0] - 24 Aralık 2026
 
 İlk kararlı sürüm. Üç paket artık `--prerelease` olmadan kurulur:
