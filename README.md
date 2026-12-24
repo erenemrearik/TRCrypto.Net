@@ -51,6 +51,9 @@ borsa bağımsız bir pakettir ve iki yüzey sunar:
 **OKX TR için ayrı paket gerekmez.** Global OKX ile aynı API'yi kullanır; `JK.OKX.Net` ile
 TRCrypto yan yana çalışır: [rehber ve örnek](examples/TRCrypto.Examples.OkxTr/README.md)
 
+**Gate TR için de ayrı paket gerekmez.** `GateIo.Net` adres değiştirilerek Gate TR'ye bağlanır:
+[rehber ve örnek](examples/TRCrypto.Examples.GateTr/README.md)
+
 Binance TR'de ticker yalnızca WebSocket üzerinden gelir, çünkü borsa bu veriyi REST'te
 anahtarsız sunmaz. BtcTurk'ün kullanıcıya özel akışları henüz yoktur. Çekim ve yatırma uçları
 bilinçli olarak kapsam dışıdır. Neyin nasıl doğrulandığı: [docs/DURUM.md](docs/DURUM.md)
@@ -176,6 +179,7 @@ dotnet build -c Release
 dotnet run --project examples/TRCrypto.Examples.Console     # borsalara karsi canli dogrulama
 dotnet run --project examples/TRCrypto.Examples.Dashboard   # canli piyasa panosu, localhost:5180
 dotnet run --project examples/TRCrypto.Examples.OkxTr       # OKX TR ile yan yana
+dotnet run --project examples/TRCrypto.Examples.GateTr      # Gate TR ile yan yana
 ```
 
 Testler ve secret taraması kancası: [CONTRIBUTING.md](CONTRIBUTING.md)

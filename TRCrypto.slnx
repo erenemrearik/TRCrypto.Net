@@ -2,6 +2,7 @@
   <Folder Name="/examples/">
     <Project Path="examples/TRCrypto.Examples.Console/TRCrypto.Examples.Console.csproj" />
     <Project Path="examples/TRCrypto.Examples.Dashboard/TRCrypto.Examples.Dashboard.csproj" />
+    <Project Path="examples/TRCrypto.Examples.GateTr/TRCrypto.Examples.GateTr.csproj" />
     <Project Path="examples/TRCrypto.Examples.OkxTr/TRCrypto.Examples.OkxTr.csproj" />
   </Folder>
   <Folder Name="/src/">

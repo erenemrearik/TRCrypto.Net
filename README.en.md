@@ -56,6 +56,9 @@ exchange is an independent package that offers two surfaces:
 works side by side with TRCrypto:
 [guide and example, in Turkish](examples/TRCrypto.Examples.OkxTr/README.md)
 
+**Gate TR needs no separate package either.** `GateIo.Net` connects to it once the addresses are
+changed: [guide and example, in Turkish](examples/TRCrypto.Examples.GateTr/README.md)
+
 On Binance TR the ticker arrives only over WebSocket, because the exchange does not serve it
 over REST without a key. User-specific streams on BtcTurk do not exist yet. Deposits and
 withdrawals are deliberately out of scope. What was verified and how:
@@ -183,6 +186,7 @@ dotnet build -c Release
 dotnet run --project examples/TRCrypto.Examples.Console     # live check against the exchanges
 dotnet run --project examples/TRCrypto.Examples.Dashboard   # live market board, localhost:5180
 dotnet run --project examples/TRCrypto.Examples.OkxTr       # side by side with OKX TR
+dotnet run --project examples/TRCrypto.Examples.GateTr      # side by side with Gate TR
 ```
 
 Tests and the secret-scanning hook: [CONTRIBUTING.md](CONTRIBUTING.md)
