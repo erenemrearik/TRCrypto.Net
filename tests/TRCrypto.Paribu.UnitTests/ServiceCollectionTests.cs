@@ -24,4 +24,15 @@ public class ServiceCollectionTests
 
         Assert.True(provider.GetRequiredService<IParibuRestClient>().SpotApi.Authenticated);
     }
+
+    [Fact]
+    public void Akis_istemcisi_tekil_paylasilir()
+    {
+        // Borsa adres basina 8 baglantiya izin verir; istemciyi cogaltmak bu hakki tuketir.
+        using var provider = new ServiceCollection().AddTRCryptoParibu().BuildServiceProvider();
+
+        Assert.Same(
+            provider.GetRequiredService<IParibuSocketClient>(),
+            provider.GetRequiredService<IParibuSocketClient>());
+    }
 }

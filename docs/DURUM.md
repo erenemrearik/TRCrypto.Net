@@ -43,8 +43,9 @@ derinlik tanımının yeni API'de istisna fırlattığı ve borsanın 100 kademe
 sessizce kestiği bulundu (D-53); ikisi de testle sabitlendi. Derleme, 296 birim testi ve
 üç borsaya karşı canlı örnek geçti. Ayrıntı aşağıda.
 
-**Paribu geliştiriliyor.** Herkese açık dört REST ucu ve paylaşılan okuma yüzeyi canlı
-doğrulandı. Paket henüz yayınlanmıyor; sırada V2 akışları var.
+**Paribu geliştiriliyor.** Herkese açık dört REST ucu, dört WebSocket kanalı ve
+paylaşılan okuma yüzeyi canlı doğrulandı. Paket henüz yayınlanmıyor; hesap ve emir uçları,
+imzalama gerçek bir hesapta denendikten sonra yazılacak.
 
 ---
 
@@ -208,7 +209,7 @@ Bu borsanın diğerlerinden dört farkı var:
 | `docs/credentials/binance-tr.md` | Binance TR'de anahtar alma; imzalama şemasının BtcTurk'ten farkları |
 | `docs/credentials/cointr.md` | CoinTR'de anahtar alma; üç parçalı kimlik bilgisi ve dört borsanın imza karşılaştırması |
 | `docs/vendor/` | Üç borsanın resmi kaynaklı uç envanteri, istek limitleri, kline ve işlem geçmişi |
-| `docs/spec/` | Orijinal spesifikasyon + doğrulama ekleri (D-1…D-56) |
+| `docs/spec/` | Orijinal spesifikasyon + doğrulama ekleri (D-1…D-58) |
 
 ---
 
@@ -221,7 +222,7 @@ Bu borsanın diğerlerinden dört farkı var:
 | **Emir uçlarının canlı doğrulaması** | Gerçek emir vermeyi gerektirir; bilinçli olarak ertelendi. İmzalama ve okuma uçları canlı doğrulandı |
 | **Binance TR: emir verme, iptal ve kullanıcı akışı** | Kod hazır, canlı denenmedi; gerçek emir vermeyi gerektirir. İmzalama ve okuma uçları doğrulandı |
 | **Binance TR: REST ticker** | Borsa anahtarsız REST ticker sunmuyor; **socket üzerinden çalışıyor** |
-| **Paribu adaptörü** | Herkese açık REST tamamlandı ve canlı doğrulandı. WebSocket ve private uçlar yazılmadı |
+| **Paribu adaptörü** | Herkese açık REST ve WebSocket tamamlandı ve canlı doğrulandı. Private uçlar yazılmadı |
 | **BtcTurk: kullanıcıya özel socket akışları** | Giriş çalışıyor ama mesaj gövdeleri hesapta hareket olmadan gelmiyor. Binance TR'de bu boşluk kapandı |
 | **CoinTR: private uçlar** | İmzalama sağlayıcısı yazıldı ama canlı bir hesapla denenmedi. Yayımlanmamış bir yüzeyi bildirmek `Discover()` çıktısını yanıltıcı hale getirirdi; uçlar anahtar bağlandığında açılacak |
 | **`gitleaks` yerel taraması** | Araç makinede kurulu değil. Yapılandırma ve hook hazır; CI'da çalışacak |
@@ -234,7 +235,7 @@ Son çalıştırma (24 Aralık 2026, CryptoExchange.Net 13.7.0):
 
 ```
 dotnet build -c Release   →  0 uyari, 0 error, 5 TFM
-dotnet test  -c Release   →  340/340 birim · canli: Binance TR 16, Paribu 6 gecti; BtcTurk'un
+dotnet test  -c Release   →  362/362 birim · canli: Binance TR 16, Paribu 11 gecti; BtcTurk'un
                              kimlik isteyen 8 testi bu kosuda calistirilmadi
                              birim testler her PR'da, canli testler haftalik iste
 dotnet pack  -c Release   →  .nupkg + .snupkg
@@ -437,8 +438,7 @@ xunit.runner.visualstudio 4.0.2.
 
 **1. Paribu adaptörü (M6)**
 
-Herkese açık REST ve paylaşılan okuma yüzeyi tamamlandı. Sırada V2 WebSocket akışları var;
-ilk ölçümleri envanterde. Hesap ve emir uçları, imzalama gerçek bir hesapta denendikten
+Herkese açık REST, WebSocket akışları ve paylaşılan okuma yüzeyi tamamlandı. Hesap ve emir uçları, imzalama gerçek bir hesapta denendikten
 sonra açılır. Yayından önce `TRCrypto.Paribu.csproj` içindeki `IsPackable=false` kaldırılır.
 
 **2. CoinTR private uçları**
@@ -469,7 +469,7 @@ gündeme gelir.
 | 1 | BtcTurk | ✅ Tamamlandı |
 | 2 | Binance TR | ✅ Tamamlandı; okuma uçları canlı doğrulandı, emir verme denenmedi |
 | 3 | CoinTR | ✅ Herkese açık yüzey tamamlandı; private uçlar imza doğrulamasını bekliyor |
-| 4 | Paribu | Geliştiriliyor: herkese açık REST tamam |
+| 4 | Paribu | Geliştiriliyor: herkese açık REST ve WebSocket tamam |
 
 Liste 8 Eylül 2026'da güncellendi. Önceki planda yer alan Bitexen ve ICRYPEX şimdilik
 kapsam dışıdır; ileride yeniden değerlendirilebilir.

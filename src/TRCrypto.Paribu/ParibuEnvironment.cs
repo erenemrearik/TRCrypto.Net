@@ -7,10 +7,14 @@ public class ParibuEnvironment : TradeEnvironment
     /// <summary>REST API taban adresi.</summary>
     public string RestBaseAddress { get; }
 
-    internal ParibuEnvironment(string name, string restBaseAddress)
+    /// <summary>WebSocket adresi.</summary>
+    public string SocketBaseAddress { get; }
+
+    internal ParibuEnvironment(string name, string restBaseAddress, string socketBaseAddress)
         : base(name)
     {
         RestBaseAddress = restBaseAddress;
+        SocketBaseAddress = socketBaseAddress;
     }
 
     /// <summary>Bagimlilik enjeksiyonu icin kurucu.</summary>
@@ -23,7 +27,8 @@ public class ParibuEnvironment : TradeEnvironment
     /// <summary>Canli ortam.</summary>
     public static ParibuEnvironment Live { get; } = new(
         TradeEnvironmentNames.Live,
-        ParibuApiAddresses.Default.RestClientAddress);
+        ParibuApiAddresses.Default.RestClientAddress,
+        ParibuApiAddresses.Default.SocketClientAddress);
 
     /// <summary>Tanimli ortam adlari.</summary>
     public static string[] All => [Live.Name];
@@ -43,7 +48,8 @@ public class ParibuEnvironment : TradeEnvironment
     /// <summary>Ozel bir ortam olusturur.</summary>
     /// <param name="name">Ortam adi.</param>
     /// <param name="restAddress">REST taban adresi.</param>
+    /// <param name="socketAddress">WebSocket adresi.</param>
     /// <returns>Olusturulan ortam.</returns>
-    public static ParibuEnvironment CreateCustom(string name, string restAddress)
-        => new(name, restAddress);
+    public static ParibuEnvironment CreateCustom(string name, string restAddress, string socketAddress)
+        => new(name, restAddress, socketAddress);
 }

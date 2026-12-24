@@ -166,20 +166,60 @@ bilinmeyen bir kapsam 500 ve boş gövde döndürür. Borsa dakikada bir sorgu �
 24 Aralık'ta listedeki 475 pariteden 16'sı kaldırılmıştı ve hiçbirinin ticker'ı yoktu; dördü
 yalnızca `unlisted` taşıyordu, yani tek alana bakmak yetmez.
 
-## WebSocket V2 (beta): ilk ölçüm
+## WebSocket V2 (beta)
 
-Adres `wss://api.paribu.com/v1/wapi/stream`, anahtarsızdır. Kanallar `orderbook`,
-`book-ticker`, `match-price` ve `matches`; biçim `kanal:parite`. 24 saatlik özet kanalı
-yoktur. Belge biçimin değişebileceğini söyler. Henüz koda yazılmadı.
+Adres `wss://api.paribu.com/v1/wapi/stream`, anahtarsızdır. Dört kanalın dördü de
+uygulandı ve canlı doğrulandı. 24 saatlik özet kanalı yoktur. Belge, mesaj biçiminin
+değişebileceğini söyler.
 
-Belgede yazmayan ve uygulamayı doğrudan etkileyen davranışlar (24 Aralık 2026):
+```json
+{ "method": "subscribe", "channels": ["orderbook:btc_tl"], "id": "1" }
+```
+
+Her mesaj `{ "e", "E", "s", "r" }` zarfıyla gelir. Türü `r.t` belirler; `e` ayırt edici
+değildir, çünkü emir defteri, en iyi fiyat ve son fiyat mesajlarının üçü de
+`e = "orderbook"` taşır. `e` ile `E` ayrı alanlardır.
+
+| Kanal | `r.t` | Gövde |
+|---|---|---|
+| `orderbook` | `snapshot` · `diff` · `heartbeat` | `sq` sıra numarası, `b` ve `a` kademeleri; miktar `0` kademeyi siler |
+| `book-ticker` | `book-ticker` | `b`, `bq`, `a`, `aq`, `u`; boş taraf `""` |
+| `match-price` | `match-price` | `p` fiyat, `T` zaman |
+| `matches` | **`match`** | `i`, `p`, `q`, `S` (`BUY`/`SELL`), `T` |
+
+Son satıra dikkat: kanal adı ile mesaj türü aynı değildir. Aynı sanılırsa abonelik
+onaylanır ama işlem gelmez.
+
+### Emir defterini birleştirmek
+
+Görüntü 100 kademedir ve farklar 100 kademelik pencereyi korur. Bir fark yalnızca `sq` tam
+olarak bir sonrakiyse uygulanır. Küçükse yinelemedir ve atılır; büyükse arada bir fark
+kaybolmuştur ve defter yeni bir görüntüyle baştan kurulur. `heartbeat` sırayı ilerletmez,
+yineler; sakin bir paritede kayıp farkı ele veren odur.
+
+### Belgede yazmayan ya da belgeden sapan davranışlar (24 Aralık 2026)
 
 - Tek istekte birden çok kanal istenirse onay **aynı `id` ile parça parça** gelebilir (D-56).
-- Emir defterinin anlık görüntüsü **onaydan önce** gelebilir.
-- Zaten açık bir kanala yeniden abone olmak onay döndürür ama yeni anlık görüntü göndermez.
+- Emir defterinin görüntüsü **onaydan önce** gelebilir.
+- Zaten açık bir kanala yeniden abone olmak onay döndürür ama görüntü göndermez (D-58).
 - `id` metin olmalıdır. Sayı gönderilirse `3001 invalid JSON` döner ve hata `id` taşımaz;
   isteği bekleyen taraf yanıtı eşleyemez.
-- Tanınmayan parite `5004 market inventory unavailable` alır.
+
+### Hata kodları
+
+| Kod | Anlamı | Kalıcı mı |
+|---|---|---|
+| `2001` | Bilinmeyen kanal | Evet |
+| `2002` | Hatalı kanal biçimi; büyük harfli parite de bunu alır | Evet |
+| `2003` | Bilinmeyen parite | Evet |
+| `2005` | Bağlantı başına kanal sınırı aşıldı | Evet |
+| `3007` | Abonelik istekleri çok sık | Hayır |
+| `5004` | Akış ya da parite listesi geçici olarak ulaşılamaz | Hayır; bilinmeyen parite de zaman zaman bunu alır (D-57) |
+
+### Sınırlar
+
+Anahtarsız bağlantılar için: adres başına 8 bağlantı, bağlantı başına 128 kanal, saniyede 5
+abonelik isteği ve 5 dakikada 24 bağlantı denemesi.
 
 ## Kimlik doğrulama
 

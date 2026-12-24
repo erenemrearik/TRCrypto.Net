@@ -58,7 +58,7 @@ internal class ParibuRestClientSpotApiExchangeData : IParibuRestClientSpotApiExc
             ParibuExchange.RateLimiter.Rest, 1, false);
 
         var parameters = new Parameters(ParibuExchange.ParameterSettings);
-        parameters.Add("market", symbol == null ? null : NormalizeSymbol(symbol));
+        parameters.Add("market", symbol == null ? null : ParibuExchange.NormalizeSymbol(symbol));
 
         return await _baseClient.SendAsync<ParibuTicker[]>(request, parameters, ct).ConfigureAwait(false);
     }
@@ -69,7 +69,7 @@ internal class ParibuRestClientSpotApiExchangeData : IParibuRestClientSpotApiExc
         int? limit = null,
         CancellationToken ct = default)
     {
-        var market = NormalizeSymbol(symbol);
+        var market = ParibuExchange.NormalizeSymbol(symbol);
         ValidateLimit(limit, MaxOrderBookLimit);
 
         var request = _definitions.GetOrCreate(
@@ -89,7 +89,7 @@ internal class ParibuRestClientSpotApiExchangeData : IParibuRestClientSpotApiExc
         int limit = MaxTradeLimit,
         CancellationToken ct = default)
     {
-        var market = NormalizeSymbol(symbol);
+        var market = ParibuExchange.NormalizeSymbol(symbol);
         ValidateLimit(limit, MaxTradeLimit);
 
         // Bu ucun agirligi belgede yok; emir defteriyle ayni sayilir.
@@ -104,16 +104,6 @@ internal class ParibuRestClientSpotApiExchangeData : IParibuRestClientSpotApiExc
 
         return await _baseClient.SendAsync<ParibuTrade[]>(request, parameters, ct).ConfigureAwait(false);
     }
-
-    /// <summary>Sembolu denetler ve kucuk harfe cevirir.</summary>
-    /// <remarks>
-    /// Emir defteri ve islemler buyuk harfi kabul eder, ticker ayni sembol icin 500
-    /// dondurur. Tutarsizlik cagirana birakilmaz.
-    /// </remarks>
-    private static string NormalizeSymbol(string symbol)
-        => string.IsNullOrWhiteSpace(symbol)
-            ? throw new ArgumentException("Sembol bos olamaz.", nameof(symbol))
-            : symbol.ToLowerInvariant();
 
     /// <summary>
     /// Sinir disindaki degeri reddeder. Emir defteri ucu boyle bir degerde hata vermez:

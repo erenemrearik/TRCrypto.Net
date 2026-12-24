@@ -1638,7 +1638,7 @@ hesapta her işlemin emrinin listede olduğunu denetler.
 
 ---
 
-## E.16 Paribu Herkese Açık Uçlar
+## E.16 Paribu Herkese Açık Uçlar ve Akışlar
 
 ### D-55. `/initials/config`, `User-Agent` taşımayan isteği boş gövdeli 403 ile reddeder
 
@@ -1659,4 +1659,26 @@ gösterir. Canlı ölçümde dört kanallık istek aynı `id` ile iki onay aldı
 ardından emir defteri; anlık görüntü ise emir defteri onayından önce geldi.
 
 İlk onayı isteğin tamamının yanıtı sayan bir istemci, kalan kanalın başarısızlığını
-göremez. Akışlar koda yazılırken her kanal ayrı bir istekle abone edilecektir.
+göremez. Kütüphane bu yüzden her kanalı ayrı bir istekle açar.
+
+### D-57. Bilinmeyen parite, kalıcı hata yerine geçici hata kodu alabilir
+
+Belge bilinmeyen parite için `2003` (kalıcı, tekrar denemeyin), geçici erişim sorunu için
+`5004` (tekrar deneyin) tanımlar. Aynı `yok_tl` paritesi aynı gün önce `5004 market inventory
+unavailable`, sonra 16 denemenin 16'sında `2003 unknown market` aldı.
+
+İlk ölçüme bakılarak `5004` "bilinmeyen parite" olarak eşlenmişti. Bu eşleme, borsanın
+geçici bir sorununda geçerli bir pariteyi de kalıcı olarak yok gösterirdi. Yanlışı, bir kez
+geçmiş olan canlı testin ikinci çalıştırmada kırılması gösterdi; tek ölçümden kural
+çıkarılmaz. `Gecici_hata_bilinmeyen_parite_sayilmaz` testi doğru eşlemeyi sabitler.
+
+### D-58. Açık bir emir defteri kanalına yeniden abone olmak görüntü getirmez
+
+Borsa isteği onaylar ama yeni bir `snapshot` göndermez; yalnızca farklar akmaya devam eder.
+CryptoExchange.Net de aynı bağlantıda aynı kanala açılan ikinci abonelik için istek
+göndermez. İki davranış birleşince ikinci abone hata almadan sessiz kalırdı.
+
+Kütüphane görüntüsüz kalan ya da sıra atlayan aboneliği fark eder, kanalı kapatıp yeniden
+açar. Yeni görüntü aynı kanalı dinleyen bütün abonelere ulaşır.
+`Ayni_pariteye_ikinci_abone_de_defteri_alir` canlı testi, yenileme adımı kaldırıldığında
+zaman aşımına uğrar.
