@@ -434,27 +434,22 @@ xunit.runner.visualstudio 4.0.2.
 
 ## Sonraki adım
 
-**1. 1.0.0 sonrası temizlik**
-
-Paket doğrulama tabanı 1.0.0'a çekilir ve Binance TR'nin istisna dosyası silinir. Adımlar:
-[YAYIN.md](YAYIN.md).
-
-**2. Paribu adaptörü (M6)**
+**1. Paribu adaptörü (M6)**
 
 Uç envanteri hazır. Convention'lar üç borsada oturdu; aynı sıra izlenir:
 public REST, kimlik doğrulama, private REST, WebSocket, shared yüzey.
 
-**3. CoinTR private uçları**
+**2. CoinTR private uçları**
 
 Herkese açık yüzey tamamlandı. Bakiye, emir ve işlem geçmişi uçları imzalama gerçek bir
 hesapta kabul edildiğinde açılacak.
 
-**4. Toplu paket**
+**3. Toplu paket**
 
 `TRCrypto.Clients`, üç adaptörü tek bağımlılıkla getiren paket olarak planlanıyor.
 Henüz kodu yazılmadı ve NuGet'te yok.
 
-**5. Paylaşılan katmanı JKorf yapısına hizalamak (isteğe bağlı)**
+**4. Paylaşılan katmanı JKorf yapısına hizalamak (isteğe bağlı)**
 
 JKorf'un borsa kütüphaneleri 13'te paylaşılan kodu, `SharedApiBase`'den türeyen ayrı bir
 sınıfa taşıdı. Bizde paylaşılan kod API istemcisinin içinde kaldı ve seçenekler

@@ -28,14 +28,10 @@
     Ayni denetim bes hedef platformun API'lerinin birbiriyle tutarli oldugunu da dogrular.
 
     Taban surum her yayindan sonra az once yayinlanan surume cekilir (docs/YAYIN.md).
-    1.0.0 icin taban son on surumdur. Ona gore tek kirici fark Binance TR'nin GetOrdersAsync
-    ve GetUserTradesAsync metotlaridir (D-54); 1.0'dan once bilerek yapildi ve
-    src/TRCrypto.BinanceTR/CompatibilitySuppressions.xml icinde kayitlidir. Taban 1.0.0'a
-    cekilirken o dosya silinir.
   -->
   <PropertyGroup>
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>0.2.0-preview.1</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'netstandard2.1'))">
